@@ -1,0 +1,132 @@
+{
+  "building": {
+    "id": "demo-sf-001",
+    "address": "1000 Filbert St, San Francisco, CA 94133",
+    "parcel_id": "0093010",
+    "neighborhood": "Russian Hill",
+    "board_of_supervisors_district": "3",
+    "facts": [
+      {
+        "key": "soft_story_program_status",
+        "value": "Work Complete, CFC Issued",
+        "status": "documented",
+        "source_title": "San Francisco Soft-Story Properties (Mandatory Soft Story Program)",
+        "source_url": "https://data.sf.gov/Housing-and-Buildings/Soft-Story-Properties/beah-shgi",
+        "source_api": "https://data.sf.gov/resource/beah-shgi.json?parcel_number=0093010",
+        "source_published_at": "2019-12-02T22:30:44.000Z",
+        "source_checked_at": "2026-12-12",
+        "notes": "Listed under SF Mandatory Soft Story Program. Tier 4. Program inclusion does not prove present danger, noncompliance, or lack of retrofit."
+      },
+      {
+        "key": "soft_story_program_tier",
+        "value": "Tier 4",
+        "status": "documented",
+        "source_title": "San Francisco Soft-Story Properties (Mandatory Soft Story Program)",
+        "source_url": "https://data.sf.gov/Housing-and-Buildings/Soft-Story-Properties/beah-shgi",
+        "source_api": "https://data.sf.gov/resource/beah-shgi.json?parcel_number=0093010",
+        "source_published_at": "2019-12-02T22:30:44.000Z",
+        "source_checked_at": "2026-12-12",
+        "notes": "Tier IV: buildings in mapped liquefaction zones, or Group B/M occupancy on the first story, except Tier I. Program classification only."
+      },
+      {
+        "key": "data_as_of",
+        "value": "2026-10-07",
+        "status": "documented",
+        "source_title": "San Francisco Soft-Story Properties dataset",
+        "source_url": "https://data.sf.gov/Housing-and-Buildings/Soft-Story-Properties/beah-shgi",
+        "source_published_at": "2019-12-02T22:30:44.000Z",
+        "source_checked_at": "2026-12-12",
+        "notes": "Dataset data_as_of timestamp from DataSF row."
+      },
+      {
+        "key": "permit_records_checked",
+        "value": "Found: 5 permit rows associated with block 0093 / lot 010 / 1000 Filbert St.",
+        "status": "documented",
+        "source_title": "San Francisco Building Permits (DBI)",
+        "source_url": "https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9",
+        "source_api": "https://data.sf.gov/resource/i98e-djp9.json?$where=block%20%3D%20%270093%27%20AND%20lot%20%3D%20%27010%27",
+        "source_published_at": "2025-01-27T21:35:35.000Z",
+        "source_checked_at": "2026-12-12",
+        "notes": "A permit result found here means a permit exists in the checked source. It does not describe seismic work, retrofit quality, or current condition. Sample permits include sprinkler monitoring (2021-07-21), reroofing (2021-03-02), and unit remodels (2021). No permit in the checked set explicitly describes soft-story retrofit structural work."
+      },
+      {
+        "key": "soft_story_retrofit_permit_found",
+        "value": "Not found in the sources checked.",
+        "status": "unknown",
+        "source_title": "San Francisco Building Permits (DBI) - keyword check of returned descriptions",
+        "source_url": "https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9",
+        "source_api": "https://data.sf.gov/resource/i98e-djp9.json?$where=block%20%3D%20%270093%27%20AND%20lot%20%3D%20%27010%27",
+        "source_published_at": "2025-01-27T21:35:35.000Z",
+        "source_checked_at": "2026-12-12",
+        "notes": "Not found in the sources checked. Does not mean no retrofit work occurred; means no explicit soft-story retrofit permit description surfaced in the permit rows checked."
+      },
+      {
+        "key": "number_of_stories",
+        "value": "3",
+        "status": "documented",
+        "source_title": "San Francisco Building Permits (DBI) - existing_stories field",
+        "source_url": "https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9",
+        "source_api": "https://data.sf.gov/resource/i98e-djp9.json?$where=block%20%3D%20%270093%27%20AND%20lot%20%3D%20%27010%27",
+        "source_published_at": "2025-01-27T21:35:35.000Z",
+        "source_checked_at": "2026-12-12",
+        "notes": "Permit rows list existing_stories = 3 and proposed_stories = 3. Reflects permit application data, not an independent structural survey."
+      },
+      {
+        "key": "building_material",
+        "value": "Unknown",
+        "status": "unknown",
+        "source_title": "None",
+        "source_url": "",
+        "source_published_at": null,
+        "source_checked_at": "2026-12-12",
+        "notes": "Materials unknown unless directly documented. Permit construction_type references 'wood frame (5)' but this is permit classification data, not a verified materials conclusion."
+      },
+      {
+        "key": "reinforcement_and_connections",
+        "value": "Unknown",
+        "status": "unknown",
+        "source_title": "None",
+        "source_url": "",
+        "source_published_at": null,
+        "source_checked_at": "2026-12-12",
+        "notes": "Reinforcement and connections unknown unless directly documented elsewhere."
+      },
+      {
+        "key": "current_structural_condition",
+        "value": "Unknown",
+        "status": "unknown",
+        "source_title": "None",
+        "source_url": "",
+        "source_published_at": null,
+        "source_checked_at": "2026-12-12",
+        "notes": "Current structural condition unknown. Public records and camera images cannot establish condition."
+      },
+      {
+        "key": "soil_context",
+        "value": "Regional: San Francisco includes mapped liquefaction zones; property is listed Tier 4 (a tier that can include liquefaction-zone buildings). Not a site-specific geotechnical conclusion.",
+        "status": "estimated",
+        "source_title": "California Geological Survey Seismic Hazard Zoning Program / SF Soft-Story Tier definitions",
+        "source_url": "https://www.conservation.ca.gov/cgs/geohazards/seismic-hazard-zoning",
+        "source_published_at": null,
+        "source_checked_at": "2026-12-12",
+        "notes": "Regional estimated context only. Never a site-specific geotechnical report or conclusion."
+      }
+    ]
+  },
+  "scenario": {
+    "label": "Scenario A - Illustrative ground motion",
+    "input_type": "sample_record_or_synthetic",
+    "input_record_source": "Preloaded synthetic illustrative ground motion (not a verified historic record for this site)",
+    "input_units": "g (fraction of gravity), sampled at 0.02 s",
+    "assumptions": [
+      "5-story shear building, lumped mass at each floor",
+      "Linear elastic behavior only; no yielding, no collapse modeling",
+      "Fixed base, uniform story stiffness except the toggled ground-floor stiffness",
+      "Rayleigh damping, 5% of critical per mode",
+      "Ground motion applied as base acceleration",
+      "Newmark average-acceleration integration, dt = 0.02 s",
+      "Not validated for this specific building"
+    ],
+    "validation_note": "Not validated for this specific building. Illustrative model output only - not a structural safety assessment."
+  }
+}
