@@ -13,12 +13,11 @@ import os
 import sys
 import unittest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
-
-from physics import (  # noqa: E402
+from backend.physics import (  # noqa: E402
     ModelInputs, ModelResult, simulate, result_to_json, validate_inputs_no_silent_fill,
     build_mass_matrix, build_stiffness_matrix, build_damping_matrix,
     g_to_ms2, ms2_to_g, _newmark_step, _solve_linear, _synthetic_ground_motion,
+    natural_periods_s,
 )
 
 
@@ -122,6 +121,42 @@ class TestHandCheckedSimpleInput(unittest.TestCase):
         static = 10000.0 * 9.80665 / 1e7
         peak = max(abs(v) for v in all_disp)
         self.assertLess(peak, static * 5)  # within 5x of static
+
+    def test_one_floor_hand_checked_static_deflection(self):
+        """Hand-checked 1-DOF: with damping, a sustained step ground acceleration
+        settles to the static relative deflection u = -m*a_g/k.
+        m=10000 kg, ag=0.5 g -> m*ag = 4903.3 N, k=1e7 N/m -> u=-0.00049033 m."""
+        inputs = ModelInputs(
+            n_floors=1,
+            masses_kg=[10000.0],
+            story_heights_m=[3.0],
+            stiffness_n_per_m=[1e7],
+            damping_ratio=0.2,  # higher damping to settle faster
+            dt_s=0.005,
+            duration_s=10.0,
+            ground_accel_g=[0.5] * 2000,  # sustained 0.5 g step
+        )
+        res = simulate(inputs)
+        expected = -(10000.0 * 0.5 * 9.80665) / 1e7
+        final = res.outputs.relative_displacement_m[-1][0]
+        self.assertAlmostEqual(final, expected, places=4)
+
+    def test_natural_periods_hand_checked(self):
+        """Hand-checked natural periods for a 2-floor shear building.
+        m=[10000,10000] kg, k=[1e7,1e7] N/m.
+        Eigenvalues of M^-1 K: lambda1=(3-sqrt(5))/2 * k/m, lambda2=(3+sqrt(5))/2 * k/m.
+        k/m=1000. lambda1=381.966, lambda2=2618.034.
+        omega1=19.544, omega2=51.167. T1=0.3214s, T2=0.1228s."""
+        M = build_mass_matrix([10000.0, 10000.0])
+        K = build_stiffness_matrix(2, [1e7, 1e7])
+        periods = natural_periods_s(M, K)
+        self.assertEqual(len(periods), 2)
+        for p in periods:
+            self.assertTrue(math.isfinite(p))
+        # shortest period ~0.1228s, longest ~0.3214s
+        self.assertAlmostEqual(periods[0], 0.1228, places=3)
+        self.assertAlmostEqual(periods[1], 0.3214, places=3)
+
 
 
 class TestRepeatability(unittest.TestCase):

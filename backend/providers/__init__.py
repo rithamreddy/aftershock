@@ -11,7 +11,7 @@ from typing import List, Dict, Any, Optional
 from PIL import Image
 import numpy as np
 
-from models import BlueprintJSON, BlueprintElement, Geometry, ScaleInfo
+from ..models import BlueprintJSON, BlueprintSource, ImageInfo, BlueprintElement, Geometry
 
 
 class FloorplanProvider(ABC):
@@ -40,10 +40,8 @@ class FloorplanProvider(ABC):
                 notes=cand.get("notes", ""),
             ))
         return BlueprintJSON(
-            source=__import__("models", fromlist=["BlueprintSource"]).BlueprintSource(
-                filename=filename, source_status=source_status,
-            ),
-            image=__import__("models", fromlist=["ImageInfo"]).ImageInfo(
+            source=BlueprintSource(filename=filename, source_status=source_status),
+            image=ImageInfo(
                 original_width_px=image.width,
                 original_height_px=image.height,
             ),

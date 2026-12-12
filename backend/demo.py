@@ -11,9 +11,9 @@ import os
 from PIL import Image, ImageDraw
 from typing import Dict, Any, List
 
-from storage import RunStorage, default_storage
-from models import PropertyRecord, PropertyFact, RunJSON
-from pipeline import stage_ingest
+from .storage import RunStorage, default_storage
+from .models import PropertyRecord, PropertyFact, RunJSON
+from .pipeline import stage_ingest
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 BUILDING_JSON = os.path.join(DATA_DIR, "building.json")
@@ -84,10 +84,15 @@ def prepare_demo_run(storage: RunStorage = default_storage) -> Dict[str, Any]:
     storage.write_run(run)
 
     building = load_building()
+    # attach the verified public record to run metadata so the report includes it
+    run.user_metadata = run.user_metadata or {}
+    run.user_metadata["documented_public_record"] = building_to_report_sections(building)
+    storage.write_run(run)
+
     return {
         "run_id": run_id,
         "plan_path": DEMO_PNG,
-        "building": building.dict(),
+        "building": building.model_dump(),
     }
 
 

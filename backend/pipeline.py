@@ -13,15 +13,15 @@ from PIL import Image
 import io
 import math
 
-from models import (
+from .models import (
     BlueprintJSON, BlueprintElement, Geometry, ScaleInfo, ImageInfo,
     ComparisonJSON, ComparisonElement, ModelInputSpec, ModelOutputSpec,
     EvidenceFlag, AssumptionsJSON, AssumptionEntry, ReportJSON,
     ModelResultJSON, assert_no_prohibited,
 )
-from storage import RunStorage, default_storage
-from providers import default_provider, FloorplanProvider
-from physics import ModelInputs, simulate, result_to_json, g_to_ms2, validate_inputs_no_silent_fill
+from .storage import RunStorage, default_storage
+from .providers import default_provider, FloorplanProvider
+from .physics import ModelInputs, simulate, result_to_json, g_to_ms2, validate_inputs_no_silent_fill
 
 STAGE_NAMES = [
     "ingest", "render", "normalize", "parse", "review",
@@ -35,26 +35,37 @@ STAGE_NAMES = [
 
 def stage_ingest(storage: RunStorage, run_id: str, uploads: List[Dict[str, Any]],
                  user_metadata: Dict[str, Any]) -> Dict[str, Any]:
-    """uploads: list of {field, filename, content_bytes}. Save originals immutably."""
+    """uploads: list of {field, filename, content_bytes}. Save originals immutably.
+
+    Appends to run.input_files (deduplicated by hash) so files across multiple
+    requests survive instead of replacing earlier ones.
+    """
     run = storage.read_run(run_id)
     if run is None:
         raise ValueError(f"run {run_id} not found")
-    run.user_metadata = user_metadata
-    run.input_files = []
+    saved: List[Dict[str, Any]] = []
     for u in uploads:
         meta = storage.save_upload(run_id, u.get("field", "plan"), u["filename"], u["content_bytes"])
-        run.input_files.append(meta)
+        saved.append(meta)
+    # Re-read from disk so run.input_files reflects files appended by save_upload
+    # (save_upload writes to disk independently of this in-memory object).
+    run = storage.read_run(run_id)
+    run.user_metadata = user_metadata
     run.warnings = []
     run.errors = []
     storage.update_step(run_id, "ingest", "running")
     storage.write_run(run)
     storage.update_step(run_id, "ingest", "done")
-    return {"ingested": len(run.input_files), "files": run.input_files}
+    return {"ingested": len(run.input_files), "files": run.input_files, "saved": saved}
 
 
 # ---------------------------------------------------------------------------
-# Stage 2: render (PDF first page -> PNG, or load image)
+# Stage 2: render (image -> PNG; PDF rejected clearly, no blank placeholder)
 # ---------------------------------------------------------------------------
+
+def _looks_like_image(content: bytes) -> bool:
+    return content[:4] in (b"\x89PNG", b"\xff\xd8\xff", b"GIF8", b"RIFF") or content[:2] == b"BM"
+
 
 def stage_render(storage: RunStorage, run_id: str) -> Dict[str, Any]:
     run = storage.read_run(run_id)
@@ -72,27 +83,47 @@ def stage_render(storage: RunStorage, run_id: str) -> Dict[str, Any]:
     out_png = storage.run_dir(run_id) / "normalized" / "plan_rendered.png"
 
     if lower.endswith(".pdf"):
+        # Real first-page PDF rendering via PyMuPDF. Never a blank placeholder.
         try:
-            from pypdf import PdfReader
-            reader = PdfReader(str(src))
-            if len(reader.pages) == 0:
-                raise ValueError("PDF has no pages")
-            # pypdf cannot render to image; we record that PDF render needs pdftoppm/pdf2image.
-            # Fallback: create a placeholder and tell frontend PDF needs rendering tooling.
-            # For the hackathon we accept image uploads primarily; PDF is documented as
-            # "clearly reports unsupported PDF input" unless a renderer is wired.
-            img = Image.new("RGB", (1100, 850), "white")
-            img.save(out_png)
-            storage.update_step(run_id, "render", "done", warnings=[
-                "PDF page rendered to placeholder; vector text not extracted. Use image upload for geometry parsing."
-            ])
+            import fitz  # PyMuPDF
+        except ImportError:
+            storage.update_step(run_id, "render", "error",
+                                error="PDF uploads are not supported: PyMuPDF is not installed. "
+                                      "Upload a PNG/JPG image instead.")
+            return {"rendered": False, "error": "PDF rendering not supported; upload an image instead."}
+        try:
+            doc = fitz.open(str(src))
+            if doc.page_count == 0:
+                storage.update_step(run_id, "render", "error", error="PDF has no pages")
+                return {"rendered": False, "error": "PDF has no pages"}
+            page = doc[0]
+            # Render at 150 DPI
+            zoom = 150 / 72.0
+            mat = fitz.Matrix(zoom, zoom)
+            pix = page.get_pixmap(matrix=mat, alpha=False)
+            img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+            doc.close()
         except Exception as e:
             storage.update_step(run_id, "render", "error", error=str(e))
             return {"rendered": False, "error": str(e)}
-    else:
+        img.save(out_png)
+        storage.update_step(run_id, "render", "done", warnings=[
+            "PDF first page rendered to PNG via PyMuPDF for geometry parsing."
+        ])
+        return {"rendered": True, "output": str(out_png), "size": [img.width, img.height]}
+
+    if not _looks_like_image(src.read_bytes()):
+        storage.update_step(run_id, "render", "error",
+                            error=f"Unsupported file type for {plan_file['name']}. Upload PNG, JPG, or PDF.")
+        return {"rendered": False, "error": "Unsupported file type"}
+
+    try:
         img = Image.open(src)
         img = img.convert("RGB")
         img.save(out_png)
+    except Exception as e:
+        storage.update_step(run_id, "render", "error", error=str(e))
+        return {"rendered": False, "error": str(e)}
 
     storage.update_step(run_id, "render", "done")
     return {"rendered": True, "output": str(out_png), "size": [img.width, img.height]}
@@ -112,7 +143,6 @@ def stage_normalize(storage: RunStorage, run_id: str, rotate_deg: float = 0.0,
     if rotate_deg and abs(rotate_deg) > 0.5:
         img = img.rotate(rotate_deg, expand=True, fillcolor="white")
         transform.append(f"rotated {rotate_deg}deg")
-    # resize for processing, preserve aspect, record scale factor
     proc_w, proc_h = img.size
     scale = 1.0
     if max(proc_w, proc_h) > max_dim:
@@ -148,14 +178,12 @@ def stage_parse(storage: RunStorage, run_id: str, provider: Optional[FloorplanPr
     norm_png = storage.run_dir(run_id) / "normalized" / "plan.png"
     image = Image.open(norm_png).convert("RGB")
 
-    # determine source_status
     source_status = "user_uploaded"
     for f in run.input_files:
         if f["field"] in ("plan", "blueprint"):
             source_status = "prepared_demo" if f.get("demo") else "user_uploaded"
 
     bp = provider.to_blueprint(str(norm_png), image, norm_png.name, source_status)
-    # fill image info from normalized
     bp.image.original_width_px = image.width
     bp.image.original_height_px = image.height
     bp.image.transform = [f"provider {provider.name} v{provider.version}"]
@@ -167,12 +195,11 @@ def stage_parse(storage: RunStorage, run_id: str, provider: Optional[FloorplanPr
 
 
 # ---------------------------------------------------------------------------
-# Stage 5: review (human saves edits) — endpoint-driven; here we just persist
+# Stage 5: review (human saves edits)
 # ---------------------------------------------------------------------------
 
 def stage_review_save(storage: RunStorage, run_id: str, blueprint: BlueprintJSON) -> Dict[str, Any]:
-    assert_no_prohibited(json.dumps(blueprint.dict()), "blueprint review")
-    # recompute counters
+    assert_no_prohibited(json.dumps(blueprint.model_dump()), "blueprint review")
     confirmed = sum(1 for e in blueprint.elements if e.human_review == "accepted")
     added = sum(1 for e in blueprint.elements if e.human_review == "added")
     unresolved = sum(1 for e in blueprint.elements if e.human_review == "pending")
@@ -199,7 +226,7 @@ def stage_register(storage: RunStorage, run_id: str, scale_value: Optional[float
     run = storage.read_run(run_id)
     bp = storage.read_blueprint(run_id)
     if bp is None:
-        storage.update_step(run_id, "register", "blocked", error="no blueprint")
+        storage.update_step(run_id, "register", "blocked", error="no blueprint to register")
         return {"registered": False, "reason": "no blueprint"}
 
     flags: List[EvidenceFlag] = []
@@ -221,7 +248,6 @@ def stage_register(storage: RunStorage, run_id: str, scale_value: Optional[float
         ))
 
     if evidence_files:
-        # registration to exterior/interior evidence would need camera pose + markers
         flags.append(EvidenceFlag(
             flag="registration_unavailable", status="needs_review",
             evidence_basis="no camera pose / registration marker supplied",
@@ -236,80 +262,139 @@ def stage_register(storage: RunStorage, run_id: str, scale_value: Optional[float
             blocks_downstream=False,
         ))
 
+    storage.write_blueprint(run_id, bp)
     storage.update_step(run_id, "register", "done" if registered else "blocked")
     return {
         "registered": registered,
         "registration_quality": quality,
         "scale_status": bp.source.scale.status,
-        "flags": [f.dict() for f in flags],
+        "flags": [f.model_dump() for f in flags],
     }
 
 
 # ---------------------------------------------------------------------------
 # Stage 7: compare (conservative classifications)
+#
+# Rules:
+#   * Missing blueprint -> structured blocked result (never AttributeError).
+#   * Plan-only run (no evidence, no registration) -> all elements not_comparable.
+#   * documented_match requires supplied evidence + valid registration + actual comparison.
+#   * An unreviewed automated candidate is NOT automatically possible_discrepancy;
+#     it is simply unreviewed geometry.
 # ---------------------------------------------------------------------------
 
-def stage_compare(storage: RunStorage, run_id: str) -> ComparisonJSON:
+def stage_compare(storage: RunStorage, run_id: str,
+                  evidence_registered: bool = False,
+                  registration_quality: str = "Unknown") -> ComparisonJSON:
     run = storage.read_run(run_id)
     bp = storage.read_blueprint(run_id)
+
     comp = ComparisonJSON(schema_version="1.0")
-    comp.registered = bp.source.scale.status == "documented"
-    comp.registration_quality = "documented" if comp.registered else "Unknown"
+    comp.registered = bool(evidence_registered and registration_quality == "documented")
+    comp.registration_quality = registration_quality
 
     if bp is None:
-        storage.update_step(run_id, "compare", "blocked", error="no blueprint")
+        storage.update_step(run_id, "compare", "blocked", error="no blueprint to compare")
         return comp
 
+    has_evidence = bool(run.input_files and any(
+        f["field"] in ("evidence_images", "video") for f in run.input_files
+    ))
+
     for el in bp.elements:
-        if not comp.registered:
-            cls = "not_comparable"
-            basis = "scale or registration insufficient"
-        elif el.human_review in ("accepted", "edited", "added"):
+        # documented_match requires evidence + registration + actual comparison
+        if (has_evidence and comp.registered and el.human_review in ("accepted", "edited", "added")):
             cls = "documented_match"
-            basis = "human-confirmed plan element"
+            basis = "human-confirmed plan element consistent with registered evidence"
+            limitations = []
+        elif comp.registered and el.human_review in ("accepted", "edited", "added"):
+            # registered but no visual evidence for this element
+            cls = "not_seen"
+            basis = "registered view does not clearly show this element"
+            limitations = ["element not visible in supplied evidence"]
+        elif has_evidence and not comp.registered:
+            cls = "not_comparable"
+            basis = "insufficient registration/scale for evidence comparison"
+            limitations = ["registration or scale insufficient"]
+        elif not has_evidence:
+            # plan-only: not_comparable (never a structural conclusion)
+            cls = "not_comparable"
+            basis = "plan-only run; no supplied visual evidence to compare against"
+            limitations = ["no visual evidence supplied"]
         else:
-            cls = "possible_discrepancy"
-            basis = "automated candidate, not human-confirmed"
+            # unreviewed automated candidate with evidence but not human-confirmed
+            cls = "not_comparable"
+            basis = "automated candidate, not human-confirmed; comparison requires review"
+            limitations = ["automated candidate — not structural truth", "awaiting human review"]
+
         comp.elements.append(ComparisonElement(
             plan_element_id=el.id,
             evidence_source="",
-            classification=cls,  # type: ignore
+            classification=cls,  # type: ignore[arg-type]
             visibility_basis=basis,
             automated=el.source in ("cubic_candidate", "deterministic_baseline"),
             human_confirmed=el.human_review in ("accepted", "edited", "added"),
             confidence=el.confidence,
-            limitations=["automated candidate — not structural truth"] if el.source in ("cubic_candidate", "deterministic_baseline") else [],
+            limitations=limitations,
         ))
-        comp.summary[cls] += 1  # type: ignore
+        comp.summary[cls] += 1  # type: ignore[index]
     storage.write_comparison(run_id, comp)
     storage.update_step(run_id, "compare", "done")
     return comp
 
 
 # ---------------------------------------------------------------------------
-# Stage 8: model (educational physics, only if assumptions sufficient)
+# Stage 8: model (educational physics, strict vs illustrative_defaults modes)
 # ---------------------------------------------------------------------------
 
 def stage_model(storage: RunStorage, run_id: str, inputs: ModelInputSpec,
-                run_if_incomplete: bool = False) -> ModelResultJSON:
-    from physics import simulate as phys_simulate, ModelInputs as PhysInputs
+                mode: Optional[str] = None) -> ModelResultJSON:
 
     run = storage.read_run(run_id)
     bp = storage.read_blueprint(run_id)
 
-    warnings: List[str] = []
-    # Build assumption ledger entries
-    assumptions = list(inputs.assumptions)
+    mode = mode or inputs.mode
+    warnings: List[str] = list(inputs.assumptions)
+
+    # Assumption ledger entries (explicit, never silently filled as property-specific)
+    ledger: List[Dict[str, Any]] = []
     if bp and bp.source.scale.status != "documented":
-        assumptions.append("scale not documented — floor heights/masses are assumed defaults")
+        ledger.append({
+            "parameter": "scale", "value": None, "units": "px per unit",
+            "origin": "default", "evidence_status": "assumed",
+            "uncertainty_or_range": "unknown",
+            "transformation": "floor heights/masses use assumed defaults",
+            "limitation": "not site-measured; not property-specific",
+            "reviewer_note": "scale missing",
+        })
         warnings.append("scale_missing: model uses assumed floor heights and masses")
 
-    # Map assumption ledger to physics inputs
     n_floors = inputs.n_floors
-    # floor heights: use documented if available else assumed 3.0 m
     heights = list(inputs.story_heights_m) if inputs.story_heights_m else [3.0] * n_floors
     masses = list(inputs.masses_kg) if inputs.masses_kg else [20000.0] * n_floors
     stiffness = list(inputs.stiffness_n_per_m) if inputs.stiffness_n_per_m else [2e7] * n_floors
+
+    # Strict mode: block when required assumptions missing / not property-specific
+    if mode == "strict":
+        missing = []
+        if bp is None or bp.source.scale.status != "documented":
+            missing.append("scale")
+        if not inputs.ground_accel_g:
+            missing.append("ground motion")
+        if missing:
+            mres = ModelResultJSON(
+                inputs=inputs,
+                outputs=ModelOutputSpec(),
+                status="blocked",
+                warnings=[
+                    f"strict mode blocked: missing required assumptions: {', '.join(missing)} "
+                    "— not fabricated",
+                ],
+                run_time_s=0.0,
+            )
+            storage.write_model_result(run_id, mres)
+            storage.update_step(run_id, "model", "blocked")
+            return mres
 
     phys = ModelInputs(
         n_floors=n_floors,
@@ -328,36 +413,39 @@ def stage_model(storage: RunStorage, run_id: str, inputs: ModelInputSpec,
         calibration=inputs.calibration,
         hypothetical_stiffness_multiplier=inputs.hypothetical_stiffness_multiplier,
         validation_note=inputs.validation_note,
-        assumptions=assumptions,
+        assumptions=warnings,
     )
 
-    # if scale missing and run_if_incomplete False, block with clear gaps
-    if bp and bp.source.scale.status != "documented" and not run_if_incomplete:
+    if mode == "strict" and not inputs.ground_accel_g:
         mres = ModelResultJSON(
             inputs=inputs,
             outputs=ModelOutputSpec(),
             status="blocked",
-            warnings=["model blocked: scale/floor-height assumptions missing — not fabricated"],
+            warnings=["strict mode blocked: ground motion required — not fabricated"],
             run_time_s=0.0,
         )
-    else:
-        res = phys_simulate(phys)
-        mres = ModelResultJSON(
-            inputs=inputs,
-            outputs=ModelOutputSpec(**{
-                "time_s": res.outputs.time_s,
-                "relative_displacement_m": res.outputs.relative_displacement_m,
-                "story_drift_ratio": res.outputs.story_drift_ratio,
-                "ground_accel_ms2": res.outputs.ground_accel_ms2,
-                "peak_relative_displacement_m": res.outputs.peak_relative_displacement_m,
-                "peak_story_drift_ratio": res.outputs.peak_story_drift_ratio,
-                "n_steps": res.outputs.n_steps,
-                "dt_s": res.outputs.dt_s,
-            }),
-            status=res.status,
-            warnings=list(res.warnings) + warnings,
-            run_time_s=res.run_time_s,
-        )
+        storage.write_model_result(run_id, mres)
+        storage.update_step(run_id, "model", "blocked")
+        return mres
+
+    res = simulate(phys)
+    mres = ModelResultJSON(
+        inputs=inputs,
+        outputs=ModelOutputSpec(**{
+            "time_s": res.outputs.time_s,
+            "relative_displacement_m": res.outputs.relative_displacement_m,
+            "story_drift_ratio": res.outputs.story_drift_ratio,
+            "ground_accel_ms2": res.outputs.ground_accel_ms2,
+            "peak_relative_displacement_m": res.outputs.peak_relative_displacement_m,
+            "peak_story_drift_ratio": res.outputs.peak_story_drift_ratio,
+            "natural_periods_s": res.outputs.natural_periods_s,
+            "n_steps": res.outputs.n_steps,
+            "dt_s": res.outputs.dt_s,
+        }),
+        status=res.status,
+        warnings=list(res.warnings) + warnings,
+        run_time_s=res.run_time_s,
+    )
 
     storage.write_model_result(run_id, mres)
     storage.update_step(run_id, "model", "done" if mres.status == "ok" else "blocked")
@@ -369,7 +457,8 @@ def stage_model(storage: RunStorage, run_id: str, inputs: ModelInputSpec,
 # ---------------------------------------------------------------------------
 
 def stage_report(storage: RunStorage, run_id: str,
-                 follow_up_questions: Optional[List[str]] = None) -> ReportJSON:
+                 follow_up_questions: Optional[List[str]] = None,
+                 documented_public_record: Optional[List[Dict[str, Any]]] = None) -> ReportJSON:
     run = storage.read_run(run_id)
     bp = storage.read_blueprint(run_id)
     comp = storage.read_comparison(run_id)
@@ -383,10 +472,13 @@ def stage_report(storage: RunStorage, run_id: str,
         for f in run.input_files
     ]
 
-    # 2. documented public record (only if a property record is attached)
-    #    populated by caller via demo loader; here empty unless set
+    # 2. documented public record
+    if documented_public_record is not None:
+        rep.documented_public_record = documented_public_record
+    elif bp is None:
+        rep.documented_public_record = []
 
-    # 3. automatically interpreted (candidate geometry)
+    # 3. automatically interpreted (candidates — require human review)
     if bp:
         rep.automatically_interpreted = [
             {
@@ -418,21 +510,35 @@ def stage_report(storage: RunStorage, run_id: str,
         if bp.source.scale.status == "unknown":
             gaps.append({"flag": "scale_missing", "what_would_resolve": "user-supplied scale or known dimension", "blocks_downstream": True})
         for e in bp.elements:
-            if e.structural_role == "Unknown":
+            if e.structural_role == "unknown":
                 gaps.append({"element": e.id, "flag": "structural_role_unknown", "what_would_resolve": "documented structural drawings"})
-            if e.material == "Unknown":
+            if e.material == "unknown":
                 gaps.append({"element": e.id, "flag": "material_unknown", "what_would_resolve": "material documentation"})
     rep.unknowns_and_gaps = gaps
 
-    # 7. assumptions and units
+    # 7. assumptions and units (explicit, labeled, never property-specific unless documented)
     rep.assumptions_and_units = [
-        {"parameter": "floor_count", "value": inputs_n_floors(bp, model), "units": "floors", "origin": "assumed_or_user"},
-        {"parameter": "floor_height_m", "value": 3.0, "units": "m", "origin": "assumed_default"},
-        {"parameter": "floor_mass_kg", "value": 20000.0, "units": "kg", "origin": "assumed_default"},
-        {"parameter": "stiffness_n_per_m", "value": 2e7, "units": "N/m", "origin": "assumed_default"},
-        {"parameter": "damping_ratio", "value": 0.05, "units": "fraction of critical", "origin": "assumed_default"},
-        {"parameter": "dt_s", "value": model.inputs.dt_s if model else 0.02, "units": "s", "origin": "documented"},
-        {"parameter": "ground_motion", "value": model.inputs.ground_motion_source if model else "none", "units": "g", "origin": model.inputs.ground_motion_status if model else "unknown"},
+        {"parameter": "floor_count", "value": (model.inputs.n_floors if model else (len(bp.elements) if bp else 0)),
+         "units": "floors", "origin": "assumed_or_user", "evidence_status": "assumed",
+         "property_specific": bool(model and model.inputs.property_specific)},
+        {"parameter": "floor_height_m", "value": 3.0, "units": "m", "origin": "assumed_default",
+         "evidence_status": "estimated", "property_specific": False,
+         "limitation": "not site-measured"},
+        {"parameter": "floor_mass_kg", "value": 20000.0, "units": "kg", "origin": "assumed_default",
+         "evidence_status": "estimated", "property_specific": False,
+         "limitation": "not documented for this building"},
+        {"parameter": "stiffness_n_per_m", "value": 2e7, "units": "N/m", "origin": "assumed_default",
+         "evidence_status": "estimated", "property_specific": False,
+         "limitation": "hypothetical; sensitivity only"},
+        {"parameter": "damping_ratio", "value": 0.05, "units": "fraction of critical",
+         "origin": "assumed_default", "evidence_status": "assumed",
+         "limitation": "diagonal approximation, not exact Rayleigh"},
+        {"parameter": "dt_s", "value": (model.inputs.dt_s if model else 0.02), "units": "s",
+         "origin": "documented", "evidence_status": "documented"},
+        {"parameter": "ground_motion", "value": (model.inputs.ground_motion_source if model else "none"),
+         "units": "g", "origin": model.inputs.ground_motion_status if model else "unknown",
+         "evidence_status": model.inputs.ground_motion_status if model else "unknown",
+         "limitation": "synthetic illustrative input; not a verified record for this site"},
     ]
 
     # 8. illustrative model output
@@ -440,6 +546,7 @@ def stage_report(storage: RunStorage, run_id: str,
         rep.illustrative_model_output = {
             "status": "illustrative_only",
             "not_a_safety_assessment": True,
+            "property_specific": bool(model.inputs.property_specific),
             "peak_relative_displacement_m": model.outputs.peak_relative_displacement_m,
             "peak_story_drift_ratio": model.outputs.peak_story_drift_ratio,
             "dt_s": model.outputs.dt_s,
@@ -468,11 +575,5 @@ def stage_report(storage: RunStorage, run_id: str,
     storage.write_report(run_id, rep)
     storage.update_step(run_id, "report", "done")
     return rep
-
-
-def inputs_n_floors(bp: BlueprintJSON, model: Optional[ModelResultJSON]) -> int:
-    if model:
-        return model.inputs.n_floors
-    return len(bp.elements) if bp else 0
 
 import json  # noqa: E402

@@ -28,6 +28,7 @@ ElementType = Literal[
     "opening", "stair_candidate", "unknown_mark",
 ]
 GeometryKind = Literal["polyline", "rect", "point", "polygon"]
+ModelMode = Literal["strict", "illustrative_defaults"]
 
 PROHIBITED_TERMS = [
     "safe", "unsafe", "collapse", "collapse probability", "risk score",
@@ -61,7 +62,6 @@ def assert_no_prohibited(text: str, where: str = "") -> None:
     low = text.lower()
     negation_cues = ["not ", "no ", "never", "does not", "do not", "is not",
                      "are not", "cannot", "can not", "unable", "without", "nor"]
-    # crude sentence split
     sentences = [s.strip() for s in re.split(r"[.!?]+", low) if s.strip()]
     for sentence in sentences:
         for term in PROHIBITED_TERMS:
@@ -95,11 +95,11 @@ class BlueprintElement(BaseModel):
     human_review: ReviewStatus = "pending"
     notes: str = ""
     # structural-evidence layer (all unknown unless documented)
-    structural_role: str = "Unknown"
-    vertical_continuity: str = "Unknown"
-    material: str = "Unknown"
-    foundation_connection: str = "Unknown"
-    evidence_status: str = "Unknown"
+    structural_role: str = "unknown"
+    vertical_continuity: str = "unknown"
+    material: str = "unknown"
+    foundation_connection: str = "unknown"
+    evidence_status: str = "unknown"
 
 
 class ScaleInfo(BaseModel):
@@ -143,7 +143,7 @@ class BlueprintJSON(BaseModel):
 # ---------------------------------------------------------------------------
 
 class EvidenceFlag(BaseModel):
-    flag: str  # e.g. scale_missing, floor_count_unconfirmed, ...
+    flag: str
     status: Literal["clear", "needs_review", "unknown"] = "unknown"
     evidence_basis: str = ""
     resolves_with: str = ""
@@ -205,6 +205,8 @@ class ComparisonJSON(BaseModel):
 class ModelInputSpec(BaseModel):
     model_name: str = "educational_lumped_mass_shear_model"
     model_version: str = "1.0"
+    mode: ModelMode = "illustrative_defaults"
+    property_specific: bool = False
     n_floors: int = 3
     masses_kg: List[float] = Field(default_factory=lambda: [20000.0, 20000.0, 20000.0])
     story_heights_m: List[float] = Field(default_factory=lambda: [3.0, 3.0, 3.0])
@@ -225,20 +227,11 @@ class ModelInputSpec(BaseModel):
 
     @validator("ground_accel_g", each_item=True)
     def _finite(cls, v):
+        import math
         f = float(v)
-        if not math_isfinite(f):
+        if not math.isfinite(f):
             raise ValueError("ground accel must be finite")
         return f
-
-
-def math_isfinite(x) -> bool:
-    try:
-        return math.isfinite(float(x))
-    except (TypeError, ValueError):
-        return False
-
-
-import math  # noqa: E402  (used by validator above)
 
 
 class ModelOutputSpec(BaseModel):
@@ -248,6 +241,7 @@ class ModelOutputSpec(BaseModel):
     ground_accel_ms2: List[float] = Field(default_factory=list)
     peak_relative_displacement_m: List[float] = Field(default_factory=list)
     peak_story_drift_ratio: List[float] = Field(default_factory=list)
+    natural_periods_s: List[float] = Field(default_factory=list)
     n_steps: int = 0
     dt_s: float = 0.0
 
@@ -342,6 +336,5 @@ class ReportJSON(BaseModel):
     limitations_and_safety_boundary: List[str] = Field(default_factory=list)
 
     def assert_no_prohibited_language(self) -> None:
-        blob = self.json()
+        blob = self.model_dump_json()
         assert_no_prohibited(blob, "report")
-

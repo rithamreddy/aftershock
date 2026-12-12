@@ -5,15 +5,14 @@ from __future__ import annotations
 import threading
 import time
 from typing import Optional, Dict, Any, List
-from PIL import Image
 
-from storage import RunStorage, default_storage
-from pipeline import (
+from .storage import RunStorage, default_storage
+from .pipeline import (
     stage_ingest, stage_render, stage_normalize, stage_parse, stage_register,
     stage_compare, stage_model, stage_report, STAGE_NAMES,
 )
-from models import RunJSON, ModelInputSpec, BlueprintJSON
-from providers import default_provider
+from .models import RunJSON, ModelInputSpec, BlueprintJSON
+from .providers import default_provider
 
 
 class Worker:
@@ -58,7 +57,6 @@ class Worker:
 
     def _claim_next(self) -> Optional[str]:
         """Find the oldest queued/running run not yet complete."""
-        import os
         root = self.storage.root
         best = None
         best_time = None
@@ -123,24 +121,23 @@ class Worker:
             storage.update_step(run_id, "register", "error", error=str(e))
             return
 
-        # 7. compare
+        # 7. compare — plan-only unless evidence + registration present
         storage.update_step(run_id, "compare", "running")
         try:
-            stage_compare(storage, run_id)
+            has_evidence = any(f["field"] in ("evidence_images", "video") for f in run.input_files)
+            stage_compare(storage, run_id, evidence_registered=False, registration_quality="Unknown")
         except Exception as e:
             storage.update_step(run_id, "compare", "error", error=str(e))
             return
 
-        # 8. model
+        # 8. model — explicit illustrative defaults by default (not strict)
         storage.update_step(run_id, "model", "running")
         try:
-            # build default inputs from inputs stored in run metadata or defaults
-            model_inputs = ModelInputSpec()
-            # allow user-supplied settings in run.user_metadata
+            model_inputs = ModelInputSpec(mode="illustrative_defaults", property_specific=False)
             um = run.user_metadata or {}
             if "n_floors" in um:
                 model_inputs.n_floors = int(um["n_floors"])
-            stage_model(storage, run_id, model_inputs, run_if_incomplete=True)
+            stage_model(storage, run_id, model_inputs, mode="illustrative_defaults")
         except Exception as e:
             storage.update_step(run_id, "model", "error", error=str(e))
             return

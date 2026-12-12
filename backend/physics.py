@@ -93,6 +93,7 @@ class ModelOutputs:
     ground_accel_ms2: List[float] = field(default_factory=list)
     peak_relative_displacement_m: List[float] = field(default_factory=list)  # per floor
     peak_story_drift_ratio: List[float] = field(default_factory=list)  # per floor interface
+    natural_periods_s: List[float] = field(default_factory=list)  # undamped natural periods
     n_steps: int = 0
     dt_s: float = 0.0
 
@@ -158,6 +159,77 @@ def build_damping_matrix(
         mi = max(M[i][i], 1e-12)
         C[i][i] = 2.0 * damping_ratio * math.sqrt(kd * mi)
     return C
+
+
+def natural_periods_s(
+    M: List[List[float]],
+    K: List[List[float]],
+) -> List[float]:
+    """Undamped natural periods of the fixed-base shear building.
+
+    Solves the generalized symmetric eigenproblem K phi = omega^2 M phi via the
+    symmetric matrix A = M^{-1/2} K M^{-1/2} using the Jacobi eigenvalue
+    algorithm. Periods T = 2*pi/omega, returned shortest-to-longest.
+    Documented purely for educational reference; not a structural prediction.
+    """
+    n = len(M)
+    # A = M^{-1/2} K M^{-1/2} (symmetric)
+    A = [[0.0] * n for _ in range(n)]
+    for i in range(n):
+        mi = math.sqrt(max(M[i][i], 1e-12))
+        for j in range(n):
+            mj = math.sqrt(max(M[j][j], 1e-12))
+            A[i][j] = K[i][j] / (mi * mj)
+
+    # Jacobi eigenvalue algorithm on symmetric A
+    V = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]
+    B = [row[:] for row in A]
+    for _ in range(100):
+        # find largest off-diagonal
+        p, q, maxv = 0, 1, 0.0
+        for i in range(n):
+            for j in range(i + 1, n):
+                if abs(B[i][j]) > maxv:
+                    maxv = abs(B[i][j])
+                    p, q = i, j
+        if maxv < 1e-13:
+            break
+        app, aqq, apq = B[p][p], B[q][q], B[p][q]
+        if apq == 0.0:
+            continue
+        theta = (aqq - app) / (2.0 * apq)
+        t = 1.0 / (abs(theta) + math.sqrt(1.0 + theta * theta))
+        if theta < 0:
+            t = -t
+        c = 1.0 / math.sqrt(1.0 + t * t)
+        s = t * c
+        # rotate rows/cols p, q
+        for k in range(n):
+            bkp, bkq = B[k][p], B[k][q]
+            B[k][p] = c * bkp - s * bkq
+            B[k][q] = s * bkp + c * bkq
+        for k in range(n):
+            bpk, bqk = B[p][k], B[q][k]
+            B[p][k] = c * bpk - s * bqk
+            B[q][k] = s * bpk + c * bqk
+        for k in range(n):
+            vkp, vkq = V[k][p], V[k][q]
+            V[k][p] = c * vkp - s * vkq
+            V[k][q] = s * vkp + c * vkq
+        B[p][p] = c * c * app + s * s * aqq - 2.0 * s * c * apq
+        B[q][q] = s * s * app + c * c * aqq + 2.0 * s * c * apq
+        B[p][q] = 0.0
+        B[q][p] = 0.0
+
+    eigenvals = [max(B[i][i], 0.0) for i in range(n)]
+    eigenvals.sort(reverse=True)  # largest eigenvalue -> shortest period first
+    periods = []
+    for ev in eigenvals:
+        if ev <= 0:
+            periods.append(float("inf"))
+        else:
+            periods.append(2.0 * math.pi / math.sqrt(ev))
+    return periods
 
 
 # ---------------------------------------------------------------------------
@@ -250,6 +322,15 @@ def simulate(inputs: ModelInputs) -> ModelResult:
             raise ValueError(f"story_heights_m entries must be positive finite, got {h!r}")
     stiffness = inputs.stiffness_n_per_m[:n]
 
+    # Undamped natural periods (educational reference, not a prediction)
+    try:
+        periods = natural_periods_s(
+            build_mass_matrix(masses),
+            build_stiffness_matrix(n, stiffness),
+        )
+    except Exception:
+        periods = [float("inf")] * n
+
     # Ground motion: validate, resample to dt if needed, convert to m/s^2
     dt = inputs.dt_s
     n_steps = int(round(inputs.duration_s / dt))
@@ -308,6 +389,7 @@ def simulate(inputs: ModelInputs) -> ModelResult:
         ground_accel_ms2=ag_ms2,
         peak_relative_displacement_m=peak_disp,
         peak_story_drift_ratio=peak_drift,
+        natural_periods_s=periods,
         n_steps=n_steps,
         dt_s=dt,
     )
@@ -361,6 +443,7 @@ def result_to_json(result: ModelResult) -> dict:
             "ground_accel_ms2": result.outputs.ground_accel_ms2,
             "peak_relative_displacement_m": result.outputs.peak_relative_displacement_m,
             "peak_story_drift_ratio": result.outputs.peak_story_drift_ratio,
+            "natural_periods_s": result.outputs.natural_periods_s,
             "n_steps": result.outputs.n_steps,
             "dt_s": result.outputs.dt_s,
         },

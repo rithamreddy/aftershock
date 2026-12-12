@@ -8,16 +8,14 @@ import sys
 import unittest
 from fastapi.testclient import TestClient
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
-
-from storage import RunStorage
-from pipeline import (
+from backend.storage import RunStorage
+from backend.pipeline import (
     stage_ingest, stage_render, stage_normalize, stage_parse, stage_register,
     stage_compare, stage_model, stage_report,
 )
-from models import BlueprintJSON, BlueprintElement, Geometry, ModelInputSpec
-from providers import BaselineOpenCVProvider
-import demo
+from backend.models import BlueprintJSON, BlueprintElement, Geometry, ModelInputSpec
+from backend.providers import BaselineOpenCVProvider
+from backend import demo
 
 
 def make_plan_png(dirpath, name="plan.png"):
@@ -126,8 +124,8 @@ class TestPipeline(unittest.TestCase):
         stage_render(self.storage, run_id)
         stage_normalize(self.storage, run_id)
         stage_parse(self.storage, run_id, provider=BaselineOpenCVProvider())
-        spec = ModelInputSpec(n_floors=3)
-        res = stage_model(self.storage, run_id, spec, run_if_incomplete=False)
+        spec = ModelInputSpec(n_floors=3, mode="strict", property_specific=False)
+        res = stage_model(self.storage, run_id, spec, mode="strict")
         self.assertEqual(res.status, "blocked")
         self.assertTrue(any("scale" in w.lower() for w in res.warnings))
 
@@ -144,8 +142,8 @@ class TestPipeline(unittest.TestCase):
         stage_normalize(self.storage, run_id)
         stage_parse(self.storage, run_id, provider=BaselineOpenCVProvider())
         stage_register(self.storage, run_id, scale_value=100.0, scale_units="px")
-        spec = ModelInputSpec(n_floors=3, ground_accel_g=[0.2, 0.0, -0.2])
-        res = stage_model(self.storage, run_id, spec, run_if_incomplete=True)
+        spec = ModelInputSpec(n_floors=3, ground_accel_g=[0.2, 0.0, -0.2], mode="illustrative_defaults", property_specific=False)
+        res = stage_model(self.storage, run_id, spec, mode="illustrative_defaults")
         self.assertEqual(res.status, "ok")
         self.assertEqual(len(res.outputs.time_s), res.outputs.n_steps)
         self.assertTrue(len(res.outputs.relative_displacement_m) > 0)
@@ -163,8 +161,8 @@ class TestPipeline(unittest.TestCase):
         stage_normalize(self.storage, run_id)
         stage_parse(self.storage, run_id, provider=BaselineOpenCVProvider())
         stage_register(self.storage, run_id, scale_value=100.0, scale_units="px")
-        spec = ModelInputSpec(n_floors=2)
-        stage_model(self.storage, run_id, spec, run_if_incomplete=True)
+        spec = ModelInputSpec(n_floors=2, mode="illustrative_defaults", property_specific=False)
+        stage_model(self.storage, run_id, spec, mode="illustrative_defaults")
         rep = stage_report(self.storage, run_id)
         # should not raise (assert_no_prohibited_language called inside)
         self.assertTrue(len(rep.limitations_and_safety_boundary) > 0)
@@ -195,7 +193,7 @@ class TestDemo(unittest.TestCase):
 
 class TestAPI(unittest.TestCase):
     def setUp(self):
-        from main import app
+        from backend.main import app
         self.client = TestClient(app)
 
     def test_health(self):

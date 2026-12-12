@@ -88,6 +88,7 @@
   .toast{position:fixed;bottom:20px;right:20px;background:#1a1a1a;color:#fff;padding:10px 14px;
     border-radius:6px;font-size:13px;opacity:0;transition:opacity 0.3s;z-index:50;}
   .toast.show{opacity:1;}
+  .toast.error{background:#a33a3a;}
 </style>
 </head>
 <body>
@@ -172,7 +173,7 @@
           <button class="btn btn--small" onclick="app.reviewTool='door'" style="width:100%;margin-top:4px;">Door</button>
           <button class="btn btn--small" onclick="app.reviewTool='window'" style="width:100%;margin-top:4px;">Window</button>
           <button class="btn btn--small" onclick="app.reviewTool='unknown_mark'" style="width:100%;margin-top:4px;">Uncertain region</button>
-          <button class="btn btn--danger btn--small" onclick="app.reviewTool='delete'" style="width:100%;margin-top:6px;">Delete selected</button>
+          <button class="btn btn--danger btn--small" onclick="app.deleteSelected()" style="width:100%;margin-top:6px;">Delete selected</button>
           <div class="small hint" style="margin-top:8px;">Click an element to select; drag to move. Scale: enter below.</div>
           <div class="field">
             <label>Scale (px per known unit)</label>
