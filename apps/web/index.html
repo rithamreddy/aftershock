@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFTERSHOCK · Seismic risk from public records</title>
+  <meta name="description" content="AFTERSHOCK reads a building's public records, rebuilds it as a structural model, shakes it with a recorded earthquake and returns a 0–100 seismic risk score that shows its work." />
+  <meta name="theme-color" content="#0B0D10" />
+  <link rel="icon" href="/favicon.svg" />
+</head>
+<body>
+  <a class="skip" href="#story">Skip to content</a>
+  <div id="stage" aria-hidden="true"></div>
+  <div id="vignette"></div>
+  <div id="loader" role="status" aria-live="polite"><span class="ld-bar"><i></i></span><span class="ld-txt">Loading the building · 3.6 MB point cloud</span></div>
+
+  <header id="nav">
+    <a class="brand" href="#top" aria-label="AFTERSHOCK, back to top"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M2 20h6l3-9 4 15 4-21 3 15 2-4h6" fill="none" stroke="#FF4D4F" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>AFTERSHOCK</a>
+    <nav class="pipe" aria-label="How AFTERSHOCK works, step by step">
+      <ol>
+        <li><a href="#records" data-step="records">Records</a></li>
+        <li><a href="#model" data-step="model">Model</a></li>
+        <li><a href="#periods" data-step="modes">Periods</a></li>
+        <li><a href="#shake" data-step="replay">Shake</a></li>
+        <li><a href="#score" data-step="score">Score</a></li>
+        <li><a href="#retrofit" data-step="fix">Retrofit</a></li>
+      </ol>
+      <span class="pipe-now" aria-hidden="true"></span>
+    </nav>
+    <a class="nav-why" href="#why">Why it matters</a>
+  </header>
+  <div id="progress" aria-hidden="true"><b></b></div>
+
+  <main id="story">
+    <section class="ch hero" id="top" data-state="hero">
+      <h1>Every building leaves a paper trail. <span class="dim">We read it, rebuild the structure, and shake it.</span></h1>
+      <p class="lede">AFTERSHOCK gathers a building's public records, turns them into a structural model, runs that model through a recorded earthquake under the engineer's settings, and returns a 0–100 seismic risk score. Everything below is computed live in your browser from the equations shown.</p>
+      <div class="scroll-hint" aria-hidden="true">scroll</div>
+    </section>
+
+    <section class="ch facts" id="why" data-state="facts">
+      <div class="facts-wrap">
+        <h2 class="facts-h">The risk is known. The buildings aren't.</h2>
+        <dl class="factlist">
+          <div><dt>72%</dt><dd>chance of a magnitude 6.7+ earthquake striking the San Francisco Bay Area before 2043.<cite>USGS Fact Sheet 2016-3020</cite></dd></div>
+          <div><dt>34,000+</dt><dd>soft-story residential buildings left uninhabitable by the 1994 Northridge earthquake. Loma Prieta took out 7,700 more in 1989.<cite>Degenkolb Engineers</cite></dd></div>
+          <div><dt>85%</dt><dd>of insured California homes carried no earthquake policy from the state's insurer in 2024.<cite>California Earthquake Authority, 2024 · take-up 14.94%</cite></dd></div>
+          <div><dt>$152</dt><dd>and about 30 days to request one building's plans, with the owner's and architect's sign-off. So AFTERSHOCK starts from records anyone can read.<cite>sf.gov · CA Health &amp; Safety Code §19851</cite></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="ch" id="records" data-state="assemble">
+      <div class="card wide">
+        <h2>Every fact about the building, with where it came from.</h2>
+        <p>The assessor roll, the city's soft-story list, permits, footprints and plans are joined on the parcel. Each value carries its provenance, so nothing in the model is an unmarked guess.</p>
+        <div class="tscroll"><table class="ledger" id="ledger"><caption class="sr">Building record with sources</caption></table></div>
+        <p class="fine"><span class="pv documented">Documented</span> read from a public record · <span class="pv derived">Derived</span> computed from documented fields · <span class="pv representative">Representative</span> a matched stand-in plan · <span class="pv default">Default</span> a cited typical value</p>
+      </div>
+    </section>
+
+    <section class="ch" id="model" data-state="model">
+      <div class="card wide">
+        <h2>One mass per floor. One spring per story.</h2>
+        <p>Each floor becomes a lumped mass and each story a shear spring. The building's height sets a target period; the floor plans decide how stiff each story is.</p>
+        <div class="eq" data-n="1" data-tex="T_a = C_t\,h_n^{\,x}"><p class="gloss">ASCE 7 approximate period for a wood building: <span class="m" data-tex="C_t = 0.02,\ x = 0.75"></span>, height <span id="g-hn"></span>, so <b id="g-ta"></b>.</p></div>
+        <div class="eq" data-n="2" data-tex="k_i = k\cdot\operatorname{clamp}\!\left(\dfrac{\rho_i}{\rho_{\text{upper}}},\ 0.15,\ 1\right)"><p class="gloss"><span class="m" data-tex="k"></span> is the uniform stiffness that gives <span class="m" data-tex="T_a"></span>. <span class="m" data-tex="\rho_i"></span> is the share of each story's length that is solid wall, from its floor plan.</p></div>
+        <div class="rho" id="rho" role="img" aria-label="Wall density per story"></div>
+        <div class="mats">
+          <figure><figcaption>Stiffness <span class="m" data-tex="\mathbf{K}"></span>, MN/m</figcaption><table class="mat" id="matK"></table><p class="mnote" id="knote"></p></figure>
+          <figure><figcaption>Mass <span class="m" data-tex="\mathbf{M}"></span>, t</figcaption><table class="mat" id="matM"></table><p class="mnote" id="mnote"></p></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="ch" id="periods" data-state="modes">
+      <div class="card wide">
+        <h2>The soft story slows the whole building down.</h2>
+        <p>Solving the eigenproblem gives each mode's period and shape. A uniform building would sway at <span class="m" data-tex="T_a"></span>; the open ground floor stretches the first period, and almost all of the motion collects at the bottom.</p>
+        <div class="eq" data-n="3" data-tex="(\mathbf{K}-\omega_n^2\mathbf{M})\,\boldsymbol{\phi}_n = \mathbf{0},\qquad T_n = \dfrac{2\pi}{\omega_n}"><p class="gloss">Four floors give four modes. <span class="m" data-tex="\boldsymbol{\phi}_1"></span> is the first mode's shape, scaled so the roof is 1.</p></div>
+        <div class="modes"><table class="kv" id="periods-t"><caption class="sr">Natural periods</caption></table><svg id="mode1" viewBox="0 0 200 220" role="img" aria-label="First mode shape: displacement by floor"></svg></div>
+        <p class="fine">The model sways in mode 1, slowed 4× and exaggerated.</p>
+      </div>
+    </section>
+
+    <section class="ch" id="shake" data-state="replay">
+      <div class="card wide">
+        <h2>A recorded earthquake, solved every 5 milliseconds.</h2>
+        <p>The ground acceleration drives the base; the equation of motion is stepped forward with Newmark's average-acceleration method. Each story is coloured by its drift damage state.</p>
+        <div class="eq" data-n="4" data-tex="\mathbf{M}\ddot{\mathbf{u}} + \mathbf{C}\dot{\mathbf{u}} + \mathbf{K}\mathbf{u} = -\mathbf{M}\boldsymbol{\iota}\,a_g(t)"><p class="gloss"><span class="m" data-tex="\mathbf{u}"></span> is each floor's displacement relative to the ground; <span class="m" data-tex="\boldsymbol{\iota}"></span> is a vector of ones, so every floor feels the ground acceleration <span class="m" data-tex="a_g"></span>.</p></div>
+        <div class="eq" data-n="5" data-tex="\mathbf{C} = a_0\mathbf{M} + a_1\mathbf{K},\qquad \gamma=\tfrac12,\ \ \beta=\tfrac14,\ \ \Delta t = 0.005\,\text{s}"><p class="gloss">Rayleigh damping at 5% in modes 1 and 2: <span id="g-ray"></span>.</p></div>
+        <div class="eq" data-n="6" data-tex="\theta_i = \dfrac{\lvert u_i - u_{i-1}\rvert}{h_i}"><p class="gloss">Interstory drift: how far a story leans, as a share of its height.</p></div>
+        <div class="hud" aria-live="off"><div><small>time</small><span id="h-t">–</span></div><div><small>ground accel.</small><span id="h-ag">–</span></div><div><small>roof displacement</small><span id="h-u">–</span></div><div><small>ground-story drift</small><span id="h-th">–</span></div></div>
+        <canvas class="seis" id="seis" role="img" aria-label="Ground acceleration and ground-story drift over time"></canvas>
+        <p class="fine" id="s-rec"></p>
+      </div>
+    </section>
+
+    <section class="ch scorech" id="score" data-state="score">
+      <div class="card scorecard">
+        <div class="score-top">
+          <div class="score-num"><span id="s-score">–</span><small>out of 100</small></div>
+          <div class="score-side">
+            <h2>Seismic Risk Score: <span id="s-tier">–</span></h2>
+            <div class="tier"><div class="tbar"><i id="tmark"></i></div><div class="tlbl"><span>Low</span><span>Moderate</span><span>High</span><span>Very high</span></div></div>
+            <p>Half comes from the FEMA P-154 screening form, half from the simulated chance of extensive damage in the worst story.</p>
+          </div>
+        </div>
+        <div class="eq" data-n="7" data-tex="P_{\text{ext}} = \Phi\!\left(\dfrac{\ln(\theta_{\max}/\theta_{\text{ext}})}{\beta}\right)"><p class="gloss">Hazus lognormal fragility: the chance the worst story reaches extensive damage at its peak drift.</p></div>
+        <div class="eq" data-n="8" data-tex="\text{score} = \operatorname{round}\!\Big(100\,\big(\tfrac12\,\operatorname{clamp}(1 - S/3,\,0,\,1) + \tfrac12\,P_{\text{ext}}\big)\Big)"><p class="gloss"><span class="m" data-tex="S"></span> is the FEMA P-154 final score; lower <span class="m" data-tex="S"></span> means higher collapse risk.</p></div>
+        <table class="kv" id="worked"><caption class="sr">Worked score</caption></table>
+      </div>
+    </section>
+
+    <section class="ch" id="retrofit" data-state="fix">
+      <div class="card wide">
+        <h2>Stiffen the ground story. Run it again.</h2>
+        <div class="delta" id="delta" aria-live="off"></div>
+        <p>Same record, same settings, with the ground story tripled in stiffness: steel moment frames or plywood shear walls in the garage bays. The drift drops where it was worst.</p>
+        <div class="eq" data-n="9" data-tex="k_1' = \min(3\,k_1,\ k)"><p class="gloss" id="g-fix"></p></div>
+        <table class="kv" id="fixT"><caption class="sr">Before and after the retrofit</caption></table>
+        <p class="fine">Solid: retrofitted. Faint ghost: as is. A starting point for an engineer, not a design.</p>
+      </div>
+    </section>
+
+    <section class="ch closing" id="end" data-state="end">
+      <div class="closing-in">
+        <h2>Send the engineer to the right building first.</h2>
+        <p class="lede">Records you can check, a model you can read, and a score that shows its work. AFTERSHOCK tells a city where to look before the next earthquake does.</p>
+        <ul class="gets">
+          <li><b>Every input sourced.</b> Each value links to the dataset row it came from, tagged by how it was obtained.</li>
+          <li><b>Every number computed.</b> Periods, drifts and the score come from published methods: ASCE 7, FEMA P-154, Hazus.</li>
+          <li><b>Every scenario yours.</b> The engineer picks the record, the intensity, the site and the retrofit.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>Built for the BlindSpot Hackathon.</p>
+    <p>Records: DataSF Assessor roll, Soft-Story Properties, building permits, building footprints. Floor plans: CubiCasa5K (CC BY-NC 4.0), used as representative plans. Ground motion: 2023 Kahramanmaraş earthquake, station KO.KHMN N-S (KOERI via EIDA). Methods: ASCE 7, FEMA P-154 (2015), Hazus Earthquake Model.</p>
+  </footer>
+  <script type="module" src="/src/home/main.ts"></script>
+</body>
+</html>
