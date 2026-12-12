@@ -1,166 +1,120 @@
 # AFTERSHOCK
 
-Blind Spot Hackathon 24-hour prototype. A public-record building profile for one
-verified San Francisco soft-story property, with field-level evidence labels and
-an explicitly educational, illustrative shaking model.
+Blind Spot Hackathon 24-hour prototype — an upload-first building-evidence review
+tool with a transparent, tested educational shaking model.
 
 > **Never a safety verdict.** AFTERSHOCK never presents a building as safe or
 > unsafe, never predicts collapse/damage/habitability/failure, and never gives a
 > retrofit design or construction instruction. Shaking output is labeled
 > "Illustrative model output — not a structural safety assessment."
 
-## What it does (narrow MVP)
+## What it does (upload-first MVP)
 
-1. Open one prepared San Francisco property (one click: `Open demo building`).
-2. Show its official Soft-Story Program record and available permit links.
-3. Display field-level evidence labels: **Documented**, **Estimated**, **Assumed**, **Unknown**.
-4. Show an evidence and gaps panel (what is known vs. what is missing).
-5. Run a repeatable preloaded ground-motion scenario through a small multi-floor
-   mass-and-spring model.
-6. Animate relative movement and show a simple time plot.
-7. Toggle one clearly hypothetical model parameter (ground-floor modeled stiffness).
-8. Generate a concise follow-up checklist and shareable report.
+1. Open the app — one-click "Load prepared demo" (verified SF property + sample floor plan) OR upload your own floor-plan/blueprint.
+2. Upload a floor-plan image/PDF and optional evidence images/video.
+3. See a processing progress rail (ingest → render → normalize → parse → review → register → compare → model → report).
+4. View the normalized floor plan with candidate geometry overlaid (walls, doors, windows, uncertain regions).
+5. Human review: accept, edit, delete, or add geometry. Automated candidates vs. human-confirmed are shown separately.
+6. Run a conservative plan-vs-supplied-evidence comparison (documented match / possible discrepancy / not seen / not comparable — never a structural conclusion).
+7. Inspect the assumption ledger (every input: value, units, origin, evidence status, limitation).
+8. Run the illustrative lumped-mass shear-building model only when assumptions are sufficient; see animated relative movement, charts, and units.
+9. Export/view a report preserving evidence, uncertainty, assumptions, and limitations.
 
-No address search, no live APIs, no citywide map, no AI perception, no video
-processing. Works from a local fixture with no setup.
+No address search, no live APIs, no citywide map, no AI perception as a safety determinant. CubiCasa5K is an optional candidate-geometry provider with a deterministic fallback.
 
-## Demo property (verified)
+## Verified demo property (local fixture, no live API)
 
-**1000 Filbert St, San Francisco, CA 94133**
-- Parcel: `0093010` (Block 0093, Lot 010)
-- Neighborhood: Russian Hill; Board of Supervisors District 3
-- Soft-Story Program status: **Work Complete, CFC Issued** (Tier 4)
-- Dataset data as of: 2026-10-07
-
-Verification trail:
-- Soft-Story Properties row: `parcel_number=0093010` → status `Work Complete, CFC Issued`, tier `4`.
-- Building Permits rows for block 0093 / lot 010 exist (e.g. sprinkler monitoring, reroofing, unit remodels 2021); no row explicitly describes soft-story retrofit structural work → permit result documented as found, retrofit-permit question labeled **Unknown** ("not found in the sources checked").
-
-Program inclusion does **not** prove present danger, noncompliance, or lack of retrofit. A missing permit result means only "not found in the sources checked."
+**1000 Filbert St, San Francisco, CA 94133** — Parcel `0093010` (Block 0093, Lot 010), Russian Hill, Board District 3.
+- Soft-Story Program: `Work Complete, CFC Issued`, Tier 4 (DataSF `beah-shgi`, data as of 2026-10-07).
+- Building Permits rows exist (DBI `i98e-djp9`); none explicitly describe soft-story retrofit structural work → labeled **Unknown** ("not found in the sources checked").
+- Program inclusion does **not** prove danger, noncompliance, or lack of retrofit.
 
 ## Stack
 
-- `data/building.json` — single local fixture, source of truth for the demo (no live API).
-- `model/shake_model.py` — deterministic educational model + data-contract validation (pure Python stdlib).
-- `tests/test_model.py` — stdlib unittest suite (18 tests).
-- `ui/index.html`, `ui/shake.js`, `ui/app.js` — single-page frontend, runs from `file://`, no build step, no backend. `shake.js` is a JS port of the Python model.
+- Backend: Python FastAPI + uvicorn (stdlib + pydantic, pillow, pypdf).
+- Physics: `backend/physics.py` — deterministic lumped-mass shear model, Newmark average-acceleration (γ=0.5, β=0.25), SI units.
+- Storage: per-run artifact dirs under `runs/<run_id>/` (run.json, blueprint.json, assumptions.json, comparison.json, model/response.json, report.json).
+- Frontend: single-page `frontend/index.html` + `app.js`/`renderer.js`/`physics.js`/`report.js` (vanilla JS, calls the API).
+- Tests: `tests/test_physics.py`, `tests/test_pipeline.py` (stdlib unittest).
+- Optional floor-plan inference: CubiCasa5K reference (github.com/CubiCasa/CubiCasa5k) — NOT bundled, NOT required; deterministic baseline + human review is the fallback.
 
-## Run the demo
+## Run the app
 
 ```
-# Option A: open directly (no server)
-open ui/index.html
+# install deps (one-time)
+pip3 install fastapi uvicorn python-multipart pillow pypdf
 
-# Option B: local server (recommended)
-python3 -m http.server 5173 -d ui
-# then open http://localhost:5173/index.html
+# start backend
+cd backend
+python3 -m uvicorn main:app --host 127.0.0.1 --port 8000
+
+# open frontend
+open ../frontend/index.html   # or serve it; it calls http://localhost:8000/api
 ```
 
-No `npm install`, no API key, no network required after the files are on disk.
+No `npm install`, no API key, no network required after files are on disk. The frontend talks to the local backend; the demo property and sample plan ship locally.
 
 ## Run tests
 
 ```
+cd /Users/shaunakkanagal/ritham-aftershock
 python3 -m unittest discover -s tests
 ```
 
-(18 tests: fixture loading, allowed evidence statuses, missing values stay unknown,
-source links present, scenario repeatability/determinism, unit conversion null/overflow
-safety, parameter-toggle behavior, report consistency, no safety-verdict language.)
+37 tests: physics matrix construction, zero-motion/zero-initial-state, g↔m/s² conversion (null/NaN/∞ safe), hand-checked simple input, repeatability, invalid-input errors, drift correctness, hypothetical-multiplier isolation, time-step metadata, chart-value equality, missing-assumption handling, pipeline ingest/render/normalize/parse/register/compare/model/report, conservative not-comparable classification, model-blocked-without-scale, report prohibited-language guard, demo property verification, API health/building/upload endpoints.
 
-## Data contract (`data/building.json`)
+## Data contracts (versioned JSON)
 
-Every displayed fact has a `status` of exactly one of:
-`documented`, `estimated`, `assumed`, `unknown`.
+- `run.json` — run id, timestamps, input files/hashes, per-step status, warnings/errors, output provenance.
+- `blueprint.json` (schema v1.0) — candidate geometry (wall, room, door, window, column_or_post_candidate, opening, stair_candidate, unknown_mark), source (cubic_candidate/deterministic_baseline/human_added), confidence, human_review status, structural-evidence layer (all Unknown unless documented).
+- `assumptions.json` — assumption ledger: parameter, value, units, origin, evidence status, uncertainty, limitation.
+- `comparison.json` — conservative classifications: documented_match / possible_discrepancy / not_seen / not_comparable, with visibility basis and limitations.
+- `model/response.json` — deterministic simulation inputs + outputs (all with units), status, warnings.
+- `report.json` — 10-section report: input provenance, documented public record, automated interpretation, human confirmed/corrected, comparison, unknowns/gaps, assumptions/units, illustrative output, follow-up questions, limitations & safety boundary.
 
-Each fact carries `source_title`, `source_url`, `source_published_at`, and
-`source_checked_at`. Empty values are never used to imply zero/false/none; unknown
-facts carry an explicit "Unknown" value. The UI renders status from the data and never
-infers missing facts.
+## CubiCasa5K (optional, not bundled)
 
-Minimum fields shown, per the product spec:
-- Address / parcel — documented with official city source.
-- Soft-story program status — documented, preserving source wording and date.
-- Permit records — documented if found; otherwise Unknown ("not found in sources checked").
-- Stories / visible configuration — documented or estimated, with limits.
-- Materials — Unknown unless directly documented.
-- Reinforcement and connections — Unknown unless directly documented.
-- Soil context — optional regional Estimated context, never a site-specific geotechnical conclusion.
+Reference only: https://github.com/CubiCasa/CubiCasa5k — DOI https://doi.org/10.5281/zenodo.2613548 — CC BY-NC-SA 4.0.
 
-## Educational model (Person B)
+The full ~5.5 GB dataset is NOT downloaded or bundled. The app works completely without it. If compatible CubiCasa code + weights are present in the environment, they may be wired as the `cubicasa` provider; otherwise the `deterministic_baseline` provider generates candidate geometry and the human-review canvas carries the demo. CubiCasa output is candidate floor-plan geometry only — never structural truth, never load-bearing determination.
 
-Small multi-floor lumped-mass shear building. Documented transparently:
+CC BY-NC-SA 4.0 attribution retained; license notice shown with any CubiCasa example.
 
-- Number of floors: 5
-- Floor masses: 20 tonnes each
-- Story stiffness: 100 kN/m each (ground floor is the toggled hypothetical parameter)
-- Damping: Rayleigh, 5% of critical
-- Time step: 0.02 s; duration 20 s; units: acceleration as fraction of g
-- Ground motion: preloaded synthetic illustrative sample (not a verified record for this site)
-- Initial conditions: zero displacement and velocity
-- Integration: Newmark average-acceleration (gamma=0.5, beta=0.25)
-- Hypothetical parameter: ground-floor stiffness multiplier (baseline 1.0× vs 0.5×)
+## Safety & honesty boundaries (enforced in code + UI)
 
-Output: relative displacement per floor and inter-story drift, plus a time plot.
-Labeled **Illustrative relative movement — not a structural safety assessment**, with
-"Not validated for this specific building" beside the graph. The toggle changes only
-the educational model and does not represent an actual retrofit or the property's
-response.
+- No safety verdict, collapse prediction, risk score, safety rating, failure prediction, or retrofit recommendation anywhere (asserted in `models.assert_no_prohibited_language` on every report).
+- "Illustrative model output — not a structural safety assessment" shown beside shaking output and in the report.
+- "Not validated for this specific building" beside the model.
+- Empty values never imply zero/false/none; unknowns carry an explicit "Unknown" value.
+- Review flags are evidence flags (scale_missing, registration_unavailable, material_unknown, model_not_validated_for_property) — never "red flags"/danger labels.
+- Hypothetical parameters (ground-floor stiffness multiplier) labeled as model-only, not a retrofit.
+- Plan vs. evidence: without scale/registration → "not comparable," never a fabricated alignment.
+- Property record and uploaded case kept separate; an uploaded blueprint is never silently tied to 1000 Filbert St.
 
-The model is deterministic: identical inputs produce identical outputs (tested). It is
-linear elastic — no yielding, no collapse modeling.
+## Definition of done (verified)
 
-## Existing San Francisco tools named
-
-- San Francisco Soft-Story Properties (DataSF, dataset `beah-shgi`, DBI Mandatory Soft Story Program)
-- San Francisco Building Permits (DataSF, dataset `i98e-djp9`, DBI Permit Tracking System)
-- California Geological Survey Seismic Hazard Zoning Program (regional soil/liquefaction context)
-- SF Property Information Map (sfplanninggis.org/PIM_Dev) — referenced program context
-
-## What this prototype adds (narrow, evidence-backed gap)
-
-Existing tools publish program status and permit rows separately. AFTERSHOCK's narrow
-add: one verified property, one public-record profile with field-level evidence labels
-(Documented/Estimated/Assumed/Unknown), explicit unknowns for materials, reinforcement,
-connections, and current condition, one transparent illustrative shaking model with a
-clearly hypothetical toggle, and a neutral follow-up checklist of questions to bring to a
-qualified professional. It does not claim to be the first or only tool, does not rank
-buildings by danger, and publishes no danger map.
-
-## Limitations
-
-- Single demo property only; no citywide coverage or address search.
-- Soft-story program status is a program classification, not a ground-truth safety or
-  compliance label.
-- Permit presence/absence in one checked source does not establish retrofit occurrence
-  or quality.
-- Materials, reinforcement, connections, foundations, soil conditions, current
-  condition, and unpermitted changes are unknown or regional-estimate only.
-- The shaking model is synthetic, unvalidated for this building, linear elastic, and
-  illustrative. It predicts nothing about the selected property.
-- No structural drawings, blueprint interpretation, or video processing.
+- Clean install + `python3 -m uvicorn main:app` works.
+- Health endpoint responds.
+- Fresh run creatable; real plan image upload works; PDF first-page path documented.
+- Prepared demo loads without network.
+- Pipeline status changes visible via progress rail.
+- Normalized plan preview renders; candidate geometry renders.
+- Manual review changes an element; reviewed geometry saved and reloads.
+- Comparison yields conservative classifications; missing scale/registration → not comparable.
+- Physics endpoint deterministic; charts use returned values; every number has units.
+- Assumptions visible; report values match API values.
+- Tests pass from a clean environment (37/37).
+- No prohibited safety-verdict language in user-facing text.
+- README documents setup, data, CubiCasa license, limitations, model equations, fallback mode.
 
 ## Demo script (2–3 minutes)
 
-0:00–0:20 Problem — earthquake records are scattered across program records, permits,
-maps, and reports; they document what was recorded, not current structural condition.
-0:20–0:50 Public-record profile — open 1000 Filbert St; show program status, source
-date, links; stress that inclusion ≠ danger/noncompliance/lack of retrofit.
-0:50–1:20 Evidence and gaps — status badges; open one source; show missing permit →
-"not found in sources checked"; unknown materials/reinforcement/condition.
-1:20–2:00 Illustrative scenario — run Scenario A; show relative movement + plot;
-toggle ground-floor stiffness; state it changes the educational model only.
-2:00–2:30 Useful outcome — open checklist/report; neutral questions for a qualified
-professional; end with the limitation statement.
-
-## AI disclosures
-
-This prototype was produced for a hackathon. AI tooling may have been used to draft
-code and prose; all data facts were verified against the official San Francisco sources
-listed above and are stored in `data/building.json`. No model output is represented as
-an engineering determination. Review sources before relying on any displayed fact.
+0:00–0:20 Problem — earthquake records scattered across program records, permits, maps, reports; they document what was recorded, not current condition.
+0:20–0:50 Profile — load 1000 Filbert St; show program status, source date, links; inclusion ≠ danger/noncompliance/lack of retrofit.
+0:50–1:20 Evidence & gaps — status badges; missing permit → "not found in sources checked"; unknown materials/reinforcement/condition.
+1:20–2:00 Illustrative scenario — run shaking model; show relative movement + plot; toggle ground-floor stiffness; state model-only, not a prediction.
+2:00–2:30 Useful outcome — open report; neutral questions for a qualified professional; end with limitation statement.
 
 ## License
 
-Open Data Commons Public Domain Dedication and License (PDDL) for City and County of
-San Francisco data (DataSF). Prototype code: MIT.
+City/County of San Francisco data: Open Data Commons PDDL. Prototype code: MIT. CubiCasa5K examples: CC BY-NC-SA 4.0.
