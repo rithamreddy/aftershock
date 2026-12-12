@@ -1,0 +1,29 @@
+{
+  "building": {
+    "id": "demo-sf-001",
+    "address": "",
+    "parcel_id": null,
+    "facts": [
+      { "key": "address", "value": "", "status": "unknown", "source_title": "", "source_url": "", "source_published_at": null, "source_checked_at": null, "notes": "Placeholder: awaiting verified fixture from Role A." },
+      { "key": "soft_story_program_status", "value": "", "status": "unknown", "source_title": "", "source_url": "", "source_published_at": null, "source_checked_at": null, "notes": "Placeholder: awaiting verified fixture from Role A." },
+      { "key": "permit_records", "value": "", "status": "unknown", "source_title": "", "source_url": "", "source_published_at": null, "source_checked_at": null, "notes": "Placeholder: awaiting verified fixture from Role A." },
+      { "key": "stories", "value": "", "status": "unknown", "source_title": "", "source_url": "", "source_published_at": null, "source_checked_at": null, "notes": "Placeholder: awaiting verified fixture from Role A." },
+      { "key": "materials", "value": "", "status": "unknown", "source_title": "", "source_url": "", "source_published_at": null, "source_checked_at": null, "notes": "Unknown unless documented. Never inferred from photos." },
+      { "key": "reinforcement_connections", "value": "", "status": "unknown", "source_title": "", "source_url": "", "source_published_at": null, "source_checked_at": null, "notes": "Unknown unless documented." },
+      { "key": "soil_context", "value": "", "status": "unknown", "source_title": "", "source_url": "", "source_published_at": null, "source_checked_at": null, "notes": "Regional context only, not a site-specific geotechnical report." }
+    ]
+  },
+  "scenario": {
+    "label": "Illustrative scenario",
+    "input_type": "synthetic",
+    "input_record_source": "",
+    "input_units": "model units (normalized)",
+    "assumptions": [
+      "Three floors, each a single lumped mass of 1 model unit.",
+      "Ground story is modeled at half the stiffness of upper stories.",
+      "About 5% damping, linear-elastic springs; nothing yields or breaks.",
+      "Ground motion is a synthetic wave, not a recorded earthquake."
+    ],
+    "validation_note": "Not validated for this specific building"
+  }
+}
