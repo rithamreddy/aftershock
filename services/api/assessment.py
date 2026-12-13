@@ -16,6 +16,7 @@ import os
 from functools import lru_cache
 from typing import Dict, List, Optional
 
+from . import site_checks
 from .physics import build_mass_matrix, build_stiffness_matrix, natural_periods_s
 
 G = 9.80665
@@ -476,6 +477,13 @@ def tier1_checklist(f: Dict, walls_by_story: List[List[Dict]], heights: List[flo
                        "Walls with garage doors or large openings are braced with plywood or tied to adjacent walls",
                        status, ev, basis))
 
+    # items public data can settle (services/api/site_checks.py); None leaves the item Unknown
+    fv = lambda k: (f.get(k) or {}).get("value")
+    permits = fv("seismic_permits") or []
+    public = {"Adjacent buildings": site_checks.adjacent_buildings(fv("footprint"), fv("height_m"), fv("block_lot")),
+              "Hillside site": site_checks.hillside_site(fv("footprint")),
+              "Wood sills": site_checks.wood_sills(permits),
+              "Cripple walls": site_checks.cripple_walls(permits)}
     for group, name, rule in (
         ("Basic configuration", "Load path", "Complete load path from roof to foundation"),
         ("Basic configuration", "Adjacent buildings", "Gap to neighbors > 4% of height (pounding)"),
@@ -490,7 +498,8 @@ def tier1_checklist(f: Dict, walls_by_story: List[List[Dict]], heights: List[flo
         ("Connections", "Wood posts", "Posts positively tied to the foundation"),
         ("Connections", "Girder/column connection", "Positive connection between girders and posts"),
     ):
-        items.append(_item(group, name, rule, "U", "needs_site_check", "Not visible in public records"))
+        found = public.get(name)
+        items.append(_item(group, name, rule, *(found or ("U", "needs_site_check", "Not visible in public records"))))
 
     counts = {s: sum(1 for i in items if i["status"] == s) for s in ("C", "NC", "U")}
     return {"standard": "ASCE 41-17 Tier 1 checklist, W1a building type, Life Safety (screening)",

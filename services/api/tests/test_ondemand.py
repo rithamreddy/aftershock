@@ -32,5 +32,18 @@ class TestOnDemand(unittest.TestCase):
         self.assertIsNone(assessment.building_file("sf-9999-999"))
 
 
+class TestPermitChecks(unittest.TestCase):
+    def test_sills_need_a_completed_bolting_permit(self):
+        from services.api import site_checks as sc
+        done = {"permit_number": "9008337", "description": "install foundation bolt at front mudsill, plywood wall",
+                "status": "complete", "completed_date": "1990-07-25"}
+        self.assertEqual(sc.wood_sills([done])[0], "C")
+        self.assertIsNone(sc.wood_sills([{**done, "status": "issued", "completed_date": None}]))
+        self.assertIsNone(sc.wood_sills([{**done, "description": "replace deadbolt on front door"}]))
+        self.assertIsNone(sc.cripple_walls([done]))
+        self.assertIsNone(sc.hillside_site(None))
+        self.assertIsNone(sc.adjacent_buildings(None, 10, "1371/024"))
+
+
 if __name__ == "__main__":
     unittest.main()

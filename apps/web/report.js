@@ -103,7 +103,7 @@ function render(A, b, S) {
   const L = { NC: "Not met", U: "Unknown", C: "Met" };
   if (t?.items?.length) {
     $("cnt").textContent = `${t.counts.NC} not met · ${t.counts.U} unknown · ${t.counts.C} met`;
-    $("chk").innerHTML = ["NC", "U", "C"].flatMap((s) => t.items.filter((i) => i.status === s)).map((i) => `<tr><td>${esc(i.item)}</td><td><span class="st ${i.status}">${L[i.status]}</span></td><td><small>${esc(i.status === "U" ? i.requirement : i.basis)}</small></td><td><small>${EV[i.evidence] || ""}</small></td></tr>`).join("");
+    $("chk").innerHTML = ["NC", "U", "C"].flatMap((s) => t.items.filter((i) => i.status === s)).map((i) => `<tr><td>${esc(i.item)}</td><td><span class="st ${i.status}">${L[i.status]}</span></td><td><small>${esc(i.status === "U" && i.basis === "Not visible in public records" ? i.requirement : i.basis)}</small></td><td><small>${EV[i.evidence] || ""}</small></td></tr>`).join("");
   } else document.querySelector(".chk").hidden = true;
   const onDemand = /^Built on request/.test(b.generated_by?.selection_reason || "");
   $("scope").textContent = A.scope + (A.applicable ? " Floor plans are representative stand-ins; wall finishes and floor weights are assumed." : "")
