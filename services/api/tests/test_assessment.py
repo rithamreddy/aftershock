@@ -72,6 +72,24 @@ class TestBuilding(unittest.TestCase):
         self.assertGreater(more["median_capacity_sa_g"], base["median_capacity_sa_g"])
         self.assertGreater(more["stories"][0]["peak_strength_kN"], base["stories"][0]["peak_strength_kN"])
 
+    def test_findings_for_every_wood_sample(self):
+        with open(a.os.path.join(a.DATA_DIR, "buildings", "index.json")) as fh:
+            ids = [b["id"] for b in json.load(fh) if b["structural_system"].upper() in a.WOOD_TYPES]
+        for bid in ids:
+            r = a.assess_building(bid)
+            self.assertTrue(r["actions"], bid)
+            sev = [w["severity"] for w in r["weaknesses"]]
+            self.assertEqual(sev, sorted(sev, key=["major", "moderate", "minor"].index), bid)
+            assert_no_prohibited(json.dumps(r["weaknesses"] + r["actions"]), bid)
+        hero = a.assess_building("sf-1371-024")
+        self.assertEqual(hero["weaknesses"][0]["id"], "weak_ground_floor")
+        self.assertIn("Price out strengthening the ground floor", [x["title"] for x in hero["actions"]])
+        retro = a.assess_building("sf-0481-001")
+        self.assertNotIn("Price out strengthening the ground floor", [x["title"] for x in retro["actions"]])
+        self.assertNotIn("major", [w["severity"] for w in retro["weaknesses"]])  # retrofit not in the wall model
+        modern = a.assess_building("sf-3578-090")  # 2003: outside P-807 scope
+        self.assertNotIn("large_drift", [w["id"] for w in modern["weaknesses"]])
+
     def test_non_wood_not_applicable(self):
         r = a.assess_building("sf-0621-008")
         self.assertFalse(r["applicable"])

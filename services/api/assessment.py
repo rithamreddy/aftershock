@@ -377,6 +377,7 @@ def tier1_checklist(f: Dict, walls_by_story: List[List[Dict]], heights: List[flo
 
     lf = f.get("local_frame", {}).get("value") or {}
     span = {"x": lf.get("depth_m"), "y": lf.get("width_m")}
+    torsion = None
     if span["x"] and span["y"]:
         worst = max((_cr_offset(walls_by_story[i], d, finishes, span[d]), i, d)
                     for i in range(stories) for d in ("x", "y"))
@@ -385,6 +386,7 @@ def tier1_checklist(f: Dict, walls_by_story: List[List[Dict]], heights: List[flo
                            "C" if worst[0] <= 0.2 else "NC", "representative",
                            f"Largest offset {worst[0]:.0%} at story {worst[1] + 1} "
                            f"({worst[2]}-direction walls); mass center taken at the footprint centroid"))
+        torsion = {"offset": worst[0], "story": worst[1] + 1, "direction": worst[2]}
 
     def zone(field, name, rule):
         v = (f.get(field) or {}).get("value")
@@ -424,7 +426,8 @@ def tier1_checklist(f: Dict, walls_by_story: List[List[Dict]], heights: List[flo
             v = story_shear[i] / N_PER_LB / (2.0 * length_ft) if length_ft else 1e9  # Ms = 2.0 (LS)
             if v > worst_v:
                 worst_v, where_v = v, f"story {i + 1}, {d}-direction"
-    limit = min(MATERIALS[finishes["exterior"]]["tier1_limit_plf"],
+    # the strongest finish is the lateral system the limit applies to (plywood over gypsum, etc.)
+    limit = max(MATERIALS[finishes["exterior"]]["tier1_limit_plf"],
                 MATERIALS[finishes["interior"]]["tier1_limit_plf"])
     items.append(_item("Seismic-force-resisting system", "Shear stress check",
                        f"Quick-check wall shear below {limit} lb/ft for the wall finishes",
@@ -480,11 +483,144 @@ def tier1_checklist(f: Dict, walls_by_story: List[List[Dict]], heights: List[flo
     counts = {s: sum(1 for i in items if i["status"] == s) for s in ("C", "NC", "U")}
     return {"standard": "ASCE 41-17 Tier 1 checklist, W1a building type, Life Safety (screening)",
             "period_s": round(t_emp, 3), "sa_g": round(sa, 3), "c_factor": c_factor,
-            "base_shear_kN": round(base_shear / 1000, 1), "counts": counts, "items": items}
+            "base_shear_kN": round(base_shear / 1000, 1), "counts": counts, "items": items,
+            "shear_check": {"v_plf": round(worst_v), "limit_plf": limit, "where": where_v},
+            "torsion": torsion}
 
 
 # ---------------------------------------------------------------------------
-# 5. Building entry point
+# 5. Plain-language weaknesses and next steps
+# ---------------------------------------------------------------------------
+
+WHAT_IF_PLYWOOD_M = 40.0
+
+
+def _story1_ratio(ws: Dict) -> Optional[Dict]:
+    """Weakest story-1 / story-2 strength ratio over both directions."""
+    best = None
+    for d in ws["directions"].values():
+        st = d.get("stories") or []
+        if len(st) > 1 and st[1]["peak_strength_kN"]:
+            r = st[0]["peak_strength_kN"] / st[1]["peak_strength_kN"]
+            if best is None or r < best["ratio"]:
+                best = {"ratio": r, "direction": d["direction"]}
+    return best
+
+
+def findings(out: Dict, f: Dict, what_if: Optional[Dict]) -> Dict:
+    """Weaknesses (worst first) and next steps, each traceable to a check above."""
+    val = lambda k: (f.get(k) or {}).get("value")
+    nc = {i["item"]: i for i in out["tier1"]["items"] if i["status"] == "NC"}
+    unknown = [i["item"] for i in out["tier1"]["items"] if i["status"] == "U"]
+    ws = out["weak_story"]
+    gov = ws["directions"].get(ws["governing_direction"] or "", {})
+    ratio = _story1_ratio(ws)
+    year = val("year_built")
+    weak = []
+
+    def add(key, title, detail, severity, check):
+        weak.append({"id": key, "title": title, "detail": detail, "severity": severity, "check": check})
+
+    if "Weak story" in nc or "Soft story" in nc:
+        add("weak_ground_floor", "Weak, flexible ground floor",
+            f"The ground floor has {ratio['ratio']:.0%} of the wall strength of the floor above "
+            f"({ratio['direction']}-direction). ASCE 41 asks for at least 80%.", "major",
+            "ASCE 41 Tier 1: weak story, soft story")
+    if "Openings" in nc:
+        opening = ((val("floor_plans") or [{}])[0].get("openings_front_ratio") or 0)
+        add("open_front", "Open garage front",
+            f"The street wall is {opening:.0%} open at the ground floor and no seismic permit is on file.",
+            "major", "ASCE 41 Tier 1: openings")
+    lv = gov.get("levels", {}).get("bse1n")
+    retrofitted = val("retrofit_status") == "completed"
+    if lv and lv["p_exceed"] >= 0.5 and (year or 0) < 1978 and not retrofitted:  # P-807 scope
+        add("large_drift", "Large sway expected in design-level shaking",
+            f"Scaled to this site's design shaking ({lv['sa_g']:.2f} g), three recorded earthquakes give a "
+            f"{lv['p_exceed']:.0%} chance that a story leans past {ws['drift_limit_pct']:g}% "
+            f"(about {ws['drift_limit_pct'] / 100 * out['inputs']['story_height_m'] * 100:.0f} cm).",
+            "major" if lv["p_exceed"] >= 0.8 else "moderate", "FEMA P-807 weak-story analysis")
+    if "Shear stress check" in nc:
+        sc = out["tier1"]["shear_check"]
+        add("overloaded_walls", "Walls carry far more force than they are rated for",
+            f"The ASCE 41 quick check puts {sc['v_plf']:,} lb on each foot of wall ({sc['where']}). "
+            f"The limit for these wall finishes is {sc['limit_plf']:,} lb/ft.", "moderate",
+            "ASCE 41 Tier 1: shear stress check")
+    if "Torsion" in nc:
+        tq = out["tier1"]["torsion"]
+        add("twist", "Building can twist as it sways",
+            f"On story {tq['story']} the walls' center of stiffness sits {tq['offset']:.0%} of the plan "
+            "away from the center of the floor (limit 20%), so the floor rotates as it sways.",
+            "moderate", "ASCE 41 Tier 1: torsion")
+    if "Stucco (exterior plaster) shear walls" in nc or "Gypsum wallboard or plaster shear walls" in nc:
+        add("brittle_finishes", "Old wall finishes hold the building up",
+            f"Built in {year}, the walls are likely {out['inputs']['finishes']['exterior'].lower()} and "
+            f"{out['inputs']['finishes']['interior'].lower()}. FEMA P-807 tests show these lose most "
+            "of their strength past 1-2% drift.", "moderate", "ASCE 41 Tier 1: stucco, plaster walls")
+    for item, title in (("Liquefaction", "Liquefaction hazard zone"), ("Slope failure", "Landslide hazard zone")):
+        if item in nc:
+            add(item.lower().replace(" ", "_"), title,
+                f"The site is inside a state-mapped {item.lower()} zone (CGS).", "major", f"ASCE 41 Tier 1: {item.lower()}")
+    if "Narrow wood shear walls" in nc:
+        add("narrow_walls", "Narrow wall piers", nc["Narrow wood shear walls"]["basis"] + ".", "minor",
+            "ASCE 41 Tier 1: narrow wood shear walls")
+    if "Overturning" in nc:
+        add("overturning", "Tall for its footprint", nc["Overturning"]["basis"] + ".", "moderate",
+            "ASCE 41 Tier 1: overturning")
+    if "Redundancy" in nc:
+        add("redundancy", "Few lines of walls", nc["Redundancy"]["basis"] + ".", "moderate",
+            "ASCE 41 Tier 1: redundancy")
+    if retrofitted:
+        for w in weak:
+            if w["id"] == "weak_ground_floor":
+                w.update(title="Retrofit not counted in the wall model", severity="moderate",
+                         detail=f"Without the permitted retrofit, the ground floor has {ratio['ratio']:.0%} of the "
+                                "wall strength of the floor above. Its drawings would show how much the retrofit added.")
+    rank = {"major": 0, "moderate": 1, "minor": 2}
+    weak.sort(key=lambda w: rank[w["severity"]])
+
+    ids = {w["id"] for w in weak}
+    act = []
+
+    def step(who, title, detail, because):
+        act.append({"who": who, "title": title, "detail": detail, "because": because})
+
+    if ids:
+        step("Engineer", "Get an ASCE 41 evaluation, starting with the ground floor",
+             "A licensed structural engineer can confirm or rule out each weakness listed here.",
+             [w["id"] for w in weak if w["severity"] == "major"] or [weak[0]["id"]])
+    if val("soft_story_listed") and val("retrofit_status") != "completed":
+        step("Owner", "Check the city soft-story program status",
+             f"San Francisco lists this building in its Mandatory Soft Story Program as "
+             f"\"{val('soft_story_status') or 'listed'}\" (tier {val('soft_story_tier') or '?'}).",
+             ["weak_ground_floor"] if "weak_ground_floor" in ids else [])
+    if what_if and ratio and val("retrofit_status") != "completed" and ("weak_ground_floor" in ids or "open_front" in ids):
+        r2 = _story1_ratio(what_if)
+        g2 = what_if["directions"].get(what_if["governing_direction"] or "", {}).get("levels", {}).get("bse1n")
+        step("Engineer", "Price out strengthening the ground floor",
+             f"In this model, {WHAT_IF_PLYWOOD_M:g} m of added plywood wall raises the ground floor from "
+             f"{ratio['ratio']:.0%} to {r2['ratio']:.0%} of the floor above"
+             + (f" and lowers the chance of passing {ws['drift_limit_pct']:g}% drift at design shaking "
+                f"from {lv['p_exceed']:.0%} to {g2['p_exceed']:.0%}" if lv and g2 else "")
+             + ". An engineer sizes the real design.", ["weak_ground_floor", "open_front"])
+    if val("retrofit_status") == "completed":
+        step("Owner", "Pull the retrofit drawings from the permit file",
+             "The completed retrofit is not in this model. Its drawings would let the model include the new walls.",
+             [])
+    if "liquefaction" in ids or "slope_failure" in ids:
+        step("Engineer", "Order a geotechnical report",
+             "A soil study shows how the ground under the building would behave.", [w for w in ("liquefaction", "slope_failure") if w in ids])
+    step("Owner", "Request the building's drawings from SF DBI",
+         "The wall layout here is a representative stand-in. Real drawings would replace it and firm up every number.",
+         [])
+    if unknown:
+        step("Inspector", f"Site visit to settle {len(unknown)} unknown checklist items",
+             "Public records cannot show: " + ", ".join(i.lower() for i in unknown[:6])
+             + (f" and {len(unknown) - 6} more" if len(unknown) > 6 else "") + ".", [])
+    return {"weaknesses": weak, "actions": act}
+
+
+# ---------------------------------------------------------------------------
+# 6. Building entry point
 # ---------------------------------------------------------------------------
 
 WOOD_TYPES = {"W1", "W1A", "W2"}
@@ -505,9 +641,19 @@ def assess_building(building_id: str, added_plywood_m: float = 0.0) -> Dict:
            "demand": {**demand, "source": "USGS design maps (ASCE 41-13 BSE-2N), "
                       "site coefficients from ASCE 7-10 tables 11.4-1 and 11.4-2"}}
     system = (val("structural_system") or "").upper()
+    out["facts"] = {k: val(k) for k in ("stories", "year_built", "structural_system",
+                                         "soft_story_status", "retrofit_status")}
     if system not in WOOD_TYPES:
         out["applicable"] = False
         out["note"] = f"Structural system {system or 'unknown'}: FEMA P-807 and the W1a checklist cover wood frames only."
+        out["weaknesses"] = []
+        out["actions"] = [
+            {"who": "Engineer", "title": "Get an ASCE 41 evaluation for this building type",
+             "detail": f"An engineer can run the ASCE 41 Tier 1 checklist for {system or 'this'} buildings, "
+                       "which this screening does not cover.", "because": []},
+            {"who": "Owner", "title": "Request the building's drawings from SF DBI",
+             "detail": "Drawings let an engineer check the actual structure.", "because": []},
+        ]
         return out
 
     plans = val("floor_plans") or []
@@ -543,6 +689,10 @@ def assess_building(building_id: str, added_plywood_m: float = 0.0) -> Dict:
                                      "which are lower than engineered shear walls.")
     out["tier1"] = tier1_checklist(f, walls_by_story, heights, [m * G for m in masses], finishes,
                                    demand, added_plywood_m)
+    what_if = None
+    if not added_plywood_m:
+        what_if = weak_story_analysis(walls_by_story, masses, heights, finishes, demand, WHAT_IF_PLYWOOD_M)
+    out.update(findings(out, f, what_if))
     if val("retrofit_status") == "completed":
         out["retrofit_note"] = ("Permit records show completed soft-story work. Its design is not in "
                                 "the data, so the walls above do not include it; use the added-plywood "
