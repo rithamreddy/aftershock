@@ -29,7 +29,7 @@ The frontend is `frontend/index.html` (open directly or serve; it calls
 python3 -m unittest discover -s tests
 ```
 
-Result: **37 tests, 0 failures** (from clean environment).
+Result: **41 tests, 0 failures** (from clean environment).
 
 Test files:
 - `tests/test_physics.py` — Person B scientific acceptance gate

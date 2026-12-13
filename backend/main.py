@@ -24,6 +24,7 @@ from .pipeline import (
 )
 from .worker import worker
 from . import demo
+from .address_search import search_address as address_search_fn
 
 app = FastAPI(title="AFTERSHOCK", version="1.0.0")
 
@@ -123,6 +124,33 @@ def health():
     return {"status": "ok", "service": "aftershock",
             "worker_alive": worker._thread.is_alive() if worker._thread else False,
             "pdf_support": True}
+
+
+@app.get("/api/address/search")
+def address_search(q: str):
+    """Search San Francisco addresses by query string.
+
+    Queries the local prepared index first (offline, instant), then the DataSF
+    assessor roll for address → block/lot, enriching with soft-story program
+    status and permit history. Every field carries provenance and source URL.
+    Returns a graceful empty result on failure; never scrapes listing sites.
+    """
+    if not q or not q.strip():
+        return {"query": "", "results": [], "source_urls": [], "cached": False}
+    try:
+        return address_search_fn(q.strip())
+    except Exception as exc:  # pragma: no cover - network failure path
+        return {
+            "query": q.strip(),
+            "results": [],
+            "source_urls": [
+                "https://data.sf.gov/resource/wv5m-vpq2.json",
+                "https://data.sf.gov/resource/beah-shgi.json",
+                "https://data.sf.gov/resource/i98e-djp9.json",
+            ],
+            "cached": False,
+            "error": f"search unavailable: {exc}",
+        }
 
 
 @app.get("/api/building")

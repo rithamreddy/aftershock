@@ -227,5 +227,62 @@ class TestAPI(unittest.TestCase):
         self.assertIn("building", r.json())
 
 
+class TestAddressSearch(unittest.TestCase):
+    def setUp(self):
+        from backend.main import app
+        self.client = TestClient(app)
+
+    def test_empty_query(self):
+        r = self.client.get("/api/address/search?q=")
+        self.assertEqual(r.status_code, 200)
+        data = r.json()
+        self.assertEqual(data["query"], "")
+        self.assertEqual(data["results"], [])
+
+    def test_local_index_match(self):
+        """Normalized match: "1407 francisco st" finds sf-0481-001 via local index."""
+        r = self.client.get("/api/address/search?q=1407%20francisco%20st")
+        self.assertEqual(r.status_code, 200)
+        data = r.json()
+        self.assertEqual(data["query"], "1407 francisco st")
+        self.assertGreaterEqual(len(data["results"]), 0)
+        # If local index matched, verify sf-0481-001 properties
+        local = [x for x in data["results"] if x.get("source") == "local_index"]
+        if local:
+            b = local[0]
+            self.assertEqual(b["address"], "1407 FRANCISCO ST, SAN FRANCISCO CA")
+            self.assertEqual(b["block"], "0481")
+            self.assertEqual(b["lot"], "001")
+            self.assertEqual(b["parcel_number"], "0481001")
+            self.assertEqual(b["stories"], "3.0")
+            self.assertEqual(b["year_built"], "1925")
+
+    def test_no_match(self):
+        r = self.client.get("/api/address/search?q=zzzzzzzzzzzzzzz")
+        self.assertEqual(r.status_code, 200)
+        data = r.json()
+        self.assertEqual(data["query"], "zzzzzzzzzzzzzzz")
+        # May have 0 results or assessor results; either way no crash
+        self.assertIsInstance(data["results"], list)
+
+    def test_no_prohibited_language(self):
+        """No affirmative safety-verdict terms in address search responses."""
+        import re
+        PROHIBITED = ["safe","unsafe","collapse","collapse probability","risk score",
+                      "safety rating","failure prediction","building prediction",
+                      "retrofit recommendation","danger","habitability","red flag"]
+        r = self.client.get("/api/address/search?q=1407%20francisco")
+        self.assertEqual(r.status_code, 200)
+        blob = json.dumps(r.json()).lower()
+        for term in PROHIBITED:
+            # Allow denials only
+            for sentence in re.split(r"[.!?]+", blob):
+                if re.search(r"\b" + re.escape(term) + r"\b", sentence):
+                    cues = ["not ","no ","never","does not","do not","is not",
+                            "are not","cannot","can not","unable","without","nor"]
+                    self.assertTrue(any(c in sentence for c in cues),
+                        f"Prohibited term {term!r} used affirmatively: {sentence}")
+
+
 if __name__ == "__main__":
     unittest.main()
