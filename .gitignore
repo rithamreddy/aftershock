@@ -7,3 +7,4 @@ data/address_cache/
 dist/
 .env
 .venv/
+services/data/
