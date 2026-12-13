@@ -4,14 +4,14 @@ Checked: December 12-13, 2026. Verification level: **excerpt** = read the search
 
 ## A. The problem (Myanmar earthquake, March 28, 2025)
 
-| ID | Source | Org / date | URL | Type | Claim supported | Verification |
-|---|---|---|---|---|---|---|
-| S1 | M 7.7 - 2025 Mandalay, Burma (Myanmar) Earthquake, impact page | USGS, 2025 | https://earthquake.usgs.gov/earthquakes/eventpage/us7000pn9s/impact | Government | At least 3,791 deaths; about 55,000 homes damaged or destroyed | excerpt |
-| S2 | M7.7 Mandalay, Burma (Myanmar) Earthquake | USGS, 2025-04-03 | https://www.usgs.gov/news/featured-story/m77-mandalay-burma-myanmar-earthquake | Government | Event summary: shallow M7.7 near Mandalay | excerpt |
-| S3 | Global Rapid Post-Disaster Damage Estimation (GRADE) Report: Myanmar Earthquake | World Bank, 2025 | https://documents1.worldbank.org/curated/en/099050525010539325/pdf/P507337-f483c42a-89b3-42c3-939e-d7e93126d55b.pdf | Agency report | About US$10.97B direct damage; residential buildings the largest share (45%) | excerpt |
-| S4 | Post Earthquake Building Damage Assessment Report (March-June 2025) | UN-Habitat Myanmar, 2025 | https://unhabitatmyanmar.org/wp-content/uploads/2025/09/Post-Disaster-Rapid-Damage-Assessment-PDRA-Report_UN-Habitat-Myanmar.pdf | NGO report | Post-quake assessments expanded to 23,000+ buildings; inspection happened after the shaking | excerpt |
-| S5 | Building Damage Assessment of the March 2025 Myanmar Earthquake | UNU-INWEH, 2025-06-16 | https://unu.edu/inweh/collection/building-damage-assessment-march-2025-myanmar-earthquake | Research brief | Damage linked partly to weak planning and building-code enforcement | excerpt |
-| S6 | Earthquake compounds Myanmar's humanitarian crisis as the death toll passes 2,000 | Associated Press, 2025-03-31 | https://apnews.com/ee151c1f08d1dd36c3cc01c3c83fa870 | News | Early report of the Mandalay preschool collapse (50 children, two teachers), a UN-sourced early figure | excerpt; re-check before using |
+| ID | Source | Org / date | URL | Type | Claim supported |
+|---|---|---|---|---|---|
+| S1 | M 7.7 - 2025 Mandalay, Burma (Myanmar) Earthquake, impact page | USGS, 2025 | https://earthquake.usgs.gov/earthquakes/eventpage/us7000pn9s/impact | Government | At least 3,791 deaths; about 55,000 homes damaged or destroyed |
+| S2 | M7.7 Mandalay, Burma (Myanmar) Earthquake | USGS, 2025-04-03 | https://www.usgs.gov/news/featured-story/m77-mandalay-burma-myanmar-earthquake | Government | Event summary: shallow M7.7 near Mandalay |
+| S3 | Global Rapid Post-Disaster Damage Estimation (GRADE) Report: Myanmar Earthquake | World Bank, 2025 | https://documents1.worldbank.org/curated/en/099050525010539325/pdf/P507337-f483c42a-89b3-42c3-939e-d7e93126d55b.pdf | Agency report | About US$10.97B direct damage; residential buildings the largest share (45%) |
+| S4 | Post Earthquake Building Damage Assessment Report (March-June 2025) | UN-Habitat Myanmar, 2025 | https://unhabitatmyanmar.org/wp-content/uploads/2025/09/Post-Disaster-Rapid-Damage-Assessment-PDRA-Report_UN-Habitat-Myanmar.pdf | NGO report | Post-quake assessments expanded to 23,000+ buildings; inspection happened after the shaking |
+| S5 | Building Damage Assessment of the March 2025 Myanmar Earthquake | UNU-INWEH, 2025-06-16 | https://unu.edu/inweh/collection/building-damage-assessment-march-2025-myanmar-earthquake | Research brief | Damage linked partly to weak planning and building-code enforcement |
+| S6 | Earthquake compounds Myanmar's humanitarian crisis as the death toll passes 2,000 | Associated Press, 2025-03-31 | https://apnews.com/ee151c1f08d1dd36c3cc01c3c83fa870 | News | Early report of the Mandalay preschool collapse (50 children, two teachers), a UN-sourced early figure |
 
 ## B. Existing screening methods
 
