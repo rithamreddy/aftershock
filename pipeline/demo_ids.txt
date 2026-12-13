@@ -1,0 +1,12 @@
+# AFTERSHOCK demo buildings (spec v2 section 4.3). Format: block/lot  demo_role  # reason
+# Shortlisted with scripts/select_candidates.py, then hand-checked with scripts/check_candidates.py
+# (every permit description read). Records as retrieved 2026-12-12; assessor roll year 2025.
+
+1371/024   hero_unretrofitted  # 4950 California St: soft-story list "Non-Compliant" (Tier 4), wood, 3 stories, 12 units, built 1923; no seismic permit in DBI or PermitSF
+0481/001   hero_retrofitted    # 1407 Francisco St: soft-story "Work Complete, CFC Issued", wood, 3 stories, 12 units, built 1925; retrofit permit 201505186538 complete 2015-06-30; same site class (D) and height (12.4 m) as the unretrofitted hero
+3578/090   hero_modern         # 3650 18th St: wood, 4 stories, 6 units, built 2003 (after the 1997 UBC benchmark for W1A), 12.0 m tall, not on the soft-story list
+0537/001B  extra               # 2435 Union St: soft-story retrofitted (permit 201608316517 complete 2017-05-12), wood, 3 stories, 12 units, built 1925
+0220/034   extra               # 1335 Clay St: soft-story "Non-Compliant"; 2015 retrofit permit suspended, revision permit issued 2025 but not complete -> in_progress
+1291/015   extra               # 1450-1448 Cole St: pre-1940 wood (1907), not on the soft-story list, 2 stories, 4 units, 2,750 ft2 -> W1
+0621/008   extra               # 1624 Sacramento St: assessor class B reinforced concrete, built 1908, 4 stories, 15 units -> C1 (Hazus C1M)
+0443A/015  extra               # 98 Cervantes Blvd: Marina, inside the CGS liquefaction zone, soft-story retrofitted, wood, 3 stories, 12 units, built 1925
