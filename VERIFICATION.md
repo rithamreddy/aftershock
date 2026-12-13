@@ -9,7 +9,7 @@ runtime status. Regenerate by running the commands below from a clean shell.
 
 ```
 cd /Users/shaunakkanagal/ritham-aftershock
-pip3 install fastapi uvicorn python-multipart pillow pypdf PyMuPDF numpy
+pip3 install fastapi uvicorn python-multipart pillow pypdf PyMuPDF numpy httpx
 ```
 
 Verified Python version: 3.13.
@@ -113,7 +113,24 @@ M u¨(t) + C u˙(t) + K u(t) = -M · 1 · a_g(t)
 - Zero initial displacement/velocity
 - Damping documented as "diagonal approximation, not exact Rayleigh"
 
-## 8. CubiCasa runtime inference
+## 8. Address search endpoint result (against live server)
+
+All **4 address search tests PASS**:
+
+| # | Check | Result |
+|---|-------|--------|
+| 1 | Empty query returns empty results | PASS |
+| 2 | "1407 francisco st" → sf-0481-001 (block 0481, lot 001, 3 stories, 1925) | PASS |
+| 3 | No-match query returns empty results (no crash) | PASS |
+| 4 | No prohibited safety-verdict language in responses | PASS |
+
+Live API verification:
+- `GET /api/address/search?q=1407%20francisco%20st` → 200, 1 result:
+  1407 FRANCISCO ST, block 0481, lot 001, soft-story Tier 3 "Work Complete, CFC Issued"
+- All fields carry provenance and source URLs (DataSF assessor roll, soft-story,
+  permits datasets)
+
+## 9. CubiCasa runtime inference
 
 **CubiCasa runtime inference did NOT execute.** The `CubiCasaProvider` exists as a
 CubiCasa-compatible provider interface referencing the official repository
@@ -124,7 +141,7 @@ the `deterministic_baseline` provider (PIL/numpy line detection) plus the
 human-review canvas. The README and UI state this clearly: no claim is made that
 CubiCasa runtime inference is active.
 
-## 9. Safety boundary
+## 10. Safety boundary
 
 - No screen presents a safety verdict, collapse prediction, risk score, or
   engineering prescription (asserted via `assert_no_prohibited_language` on every
@@ -134,7 +151,7 @@ CubiCasa runtime inference is active.
 - "Not validated for this specific building" shown beside the model.
 - Unknown values never converted to zero/false/safe.
 
-## 10. Verified demo property
+## 11. Verified demo property
 
 1000 Filbert St, San Francisco, CA 94133 — Parcel 0093010 (Block 0093, Lot 010),
 Russian Hill, Board District 3. Soft-Story Program: Work Complete, CFC Issued,
