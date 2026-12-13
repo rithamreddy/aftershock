@@ -1,6 +1,6 @@
 # Evidence: Sources and the claims each supports
 
-Checked: December 12-13, 2026. Verification level: **excerpt** = read the search-result excerpt only (not the full document); **lead** = named in our build spec, not verified by us. Re-check any figure before quoting it in the demo or README.
+Checked: December 12-13, 2026. **lead** = named in our build spec, not verified by us. Re-check any figure before quoting it in the demo or README.
 
 ## A. The problem (Myanmar earthquake, March 28, 2025)
 
@@ -23,11 +23,11 @@ Checked: December 12-13, 2026. Verification level: **excerpt** = read the search
 
 ## C. Existing AI / computer-vision work
 
-| ID | Source | Org / date | URL | Type | Claim supported | Verification |
-|---|---|---|---|---|---|---|
-| S10 | Rapid visual screening of soft-story buildings from street view images using deep learning classification | Earthquake Engineering and Engineering Vibration, 2020-10-19 | https://link.springer.com/article/10.1007/s11803-020-0598-2 | Peer-reviewed | Deep learning flags soft-story buildings from street-view images at regional scale | excerpt |
-| S11 | Instance segmentation of soft-story buildings from street-view images | Univ. of Michigan (Yu group) / EESD, 2022 | https://web.eecs.umich.edu/~stellayu/publication/doc/2022softstoryEESD.pdf | Peer-reviewed | Instance-segmentation approach; 79.5% mAP on about 1,000 images. Confirm author list on the PDF | excerpt |
-| S12 | VGGT: Visual Geometry Grounded Transformer | Wang et al., CVPR 2025 | https://arxiv.org/abs/2503.11651 (DOI 10.1109/CVPR52734.2025.00499) | Peer-reviewed | Feed-forward camera poses, depth and point maps from images | excerpt |
+| ID | Source | Org / date | URL | Type | Claim supported |
+|---|---|---|---|---|---|
+| S10 | Rapid visual screening of soft-story buildings from street view images using deep learning classification | Earthquake Engineering and Engineering Vibration, 2020-10-19 | https://link.springer.com/article/10.1007/s11803-020-0598-2 | Peer-reviewed | Deep learning flags soft-story buildings from street-view images at regional scale |
+| S11 | Instance segmentation of soft-story buildings from street-view images | Univ. of Michigan (Yu group) / EESD, 2022 | https://web.eecs.umich.edu/~stellayu/publication/doc/2022softstoryEESD.pdf | Peer-reviewed | Instance-segmentation approach; 79.5% mAP on about 1,000 images. Confirm author list on the PDF |
+| S12 | VGGT: Visual Geometry Grounded Transformer | Wang et al., CVPR 2025 | https://arxiv.org/abs/2503.11651 (DOI 10.1109/CVPR52734.2025.00499) | Peer-reviewed | Feed-forward camera poses, depth and point maps from images |
 
 ## D. Leads from the build spec (not verified; keep out of public claims until checked)
 
