@@ -105,6 +105,13 @@ function render(A, b, S) {
     $("cnt").textContent = `${t.counts.NC} not met · ${t.counts.C} met`;
     $("chk").innerHTML = ["NC", "U", "C"].flatMap((s) => t.items.filter((i) => i.status === s)).map((i) => `<tr><td>${esc(i.item)}</td><td><span class="st ${i.status}">${L[i.status]}</span></td><td><small>${esc(i.status === "U" && i.basis === "Not visible in public records" ? i.requirement : i.basis)}</small></td><td><small>${EV[i.evidence] || ""}</small></td></tr>`).join("");
   } else document.querySelector(".chk").hidden = true;
+  const h = A.history, c = h?.complaints, v = h?.violations;
+  if (c && v && (c.total || v.items)) {
+    $("hcnt").textContent = `${c.total} complaint${c.total === 1 ? "" : "s"}${c.since ? ` since ${c.since}` : ""}, ${c.open} open · ${v.items} violation item${v.items === 1 ? "" : "s"}, ${v.open_items} open`;
+    const rows = [...c.recent.map((r) => ({ ...r, kind: "Complaint" })), ...v.recent.map((r) => ({ ...r, kind: "Violation" }))].sort((a, b) => b.date.localeCompare(a.date));
+    $("hrows").innerHTML = rows.map((r) => `<tr><td><small>${esc(r.date)}</small></td><td>${r.kind}</td><td><small>${esc(r.text || "—")}</small></td><td><span class="st ${r.open ? "U" : "C"}">${r.open ? "Open" : "Closed"}</span></td></tr>`).join("");
+    $("hist").hidden = false;
+  }
   const onDemand = /^Built on request/.test(b.generated_by?.selection_reason || "");
   $("scope").textContent = onDemand ? `Records for this address were gathered automatically on ${b.generated_by.built_at} and not checked by hand.` : "";
 }

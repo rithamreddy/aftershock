@@ -45,5 +45,25 @@ class TestPermitChecks(unittest.TestCase):
         self.assertIsNone(sc.adjacent_buildings(None, 10, "1371/024"))
 
 
+class TestBuildingHistory(unittest.TestCase):
+    def test_counts_and_open_items(self):
+        from unittest import mock
+        from services.api import site_checks as sc
+        cmp = [{"complaint_number": "2", "date_filed": "2026-01-23T00:00:00.000", "receiving_division": "Housing Inspection Services", "status": "Active"},
+               {"complaint_number": "1", "date_filed": "2011-05-16T00:00:00.000", "receiving_division": "Building Inspection", "status": "Not Active"}]
+        nov = [{"complaint_number": "9", "date_filed": "2020-02-01T00:00:00.000", "nov_category_description": "building section", "status": "active"},
+               {"complaint_number": "9", "date_filed": "2020-02-01T00:00:00.000", "nov_category_description": "plumbing and electrical section", "status": "not active"}]
+        fake = mock.Mock(quote=lambda v: f"'{v}'", dataset_page=lambda d: d,
+                         query=lambda ds, **kw: (cmp if ds == sc.COMPLAINTS else nov, None))
+        with mock.patch.object(sc, "_pipeline", return_value=(None, None, fake)):
+            h = sc.building_history("1371/024")
+        self.assertEqual((h["complaints"]["total"], h["complaints"]["open"], h["complaints"]["since"]), (2, 1, "2011"))
+        self.assertEqual((h["violations"]["notices"], h["violations"]["items"], h["violations"]["open_items"]), (1, 2, 1))
+        self.assertEqual(h["complaints"]["recent"][0], {"date": "2026-01-23", "text": "Housing Inspection Services", "open": True})
+        self.assertIsNone(sc.building_history(None))
+        with mock.patch.object(sc, "_pipeline", side_effect=OSError):
+            self.assertIsNone(sc.building_history("1371/024"))
+
+
 if __name__ == "__main__":
     unittest.main()
