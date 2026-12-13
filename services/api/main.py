@@ -24,6 +24,7 @@ from .pipeline import (
 )
 from .worker import worker
 from . import demo
+from .assessment import assess_building
 from .address_search import search_address as address_search_fn
 
 app = FastAPI(title="AFTERSHOCK", version="1.0.0")
@@ -148,6 +149,7 @@ def address_search(q: str):
                 if q_lower and q_lower not in addr:
                     continue
                 results.append({
+                    "building_id": b.get("id"),
                     "address": b.get("address", ""),
                     "block": str(b.get("block", "")),
                     "lot": str(b.get("lot", "")),
@@ -182,6 +184,20 @@ def address_search(q: str):
 def building_record():
     """Verified San Francisco soft-story property public record (local fixture)."""
     return demo.load_building().model_dump()
+
+
+@app.get("/api/assessment/{building_id}")
+def building_assessment(building_id: str, added_plywood_m: float = 0.0):
+    """ASCE 41 Tier 1 checklist + FEMA P-807-style weak-story screening for a prepared building."""
+    if not re.fullmatch(r"sf-[0-9a-z-]{3,40}", building_id):
+        raise HTTPException(status_code=404, detail="unknown building")
+    if not 0 <= added_plywood_m <= 200:
+        raise HTTPException(status_code=422, detail="added_plywood_m must be 0-200")
+    try:
+        # rounded so the cache holds a few variants, not one per slider pixel
+        return assess_building(building_id, round(added_plywood_m * 2) / 2)
+    except FileNotFoundError:
+        raise HTTPException(status_code=404, detail="unknown building")
 
 
 @app.get("/api/demo")
