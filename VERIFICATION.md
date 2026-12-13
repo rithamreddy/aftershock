@@ -20,8 +20,7 @@ Verified Python version: 3.13.
 python3 -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-The frontend is `frontend/index.html` (open directly or serve; it calls
-`http://localhost:8000/api`).
+The homepage is in `apps/web/` (`npm install && npm run dev`).
 
 ## 3. Test command and count
 
