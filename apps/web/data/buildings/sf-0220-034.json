@@ -1,0 +1,2801 @@
+{
+ "schema_version": 1,
+ "id": "sf-0220-034",
+ "address": "1335 Clay St, San Francisco, CA 94109",
+ "demo_role": "extra",
+ "generated_by": {
+  "pipeline_version": "0.2.0",
+  "built_at": "2026-12-12",
+  "selection_reason": "1335 Clay St: soft-story \"Non-Compliant\"; 2015 retrofit permit suspended, revision permit issued 2025 but not complete -> in_progress"
+ },
+ "fields": {
+  "block_lot": {
+   "value": "0220/034",
+   "provenance": "documented",
+   "source_id": "assessor_roll",
+   "source_record_url": "https://data.sf.gov/resource/wv5m-vpq2.json?%24limit=50000&%24where=block%3D%270220%27+AND+lot%3D%27034%27+AND+closed_roll_year%3D%272025%27",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "Closed roll year 2025 (latest in wv5m-vpq2)."
+  },
+  "code_level": {
+   "value": "pre",
+   "provenance": "derived",
+   "source_id": "assessor_roll",
+   "source_record_url": "https://data.sf.gov/resource/wv5m-vpq2.json?%24limit=50000&%24where=block%3D%270220%27+AND+lot%3D%27034%27+AND+closed_roll_year%3D%272025%27",
+   "retrieved_at": "2026-12-12",
+   "rule": "Rule 4.4-4 (Hazus convention, high seismicity California): built before 1941 -> pre; 1941-1975 -> moderate; after 1975 -> high; a completed retrofit raises one level",
+   "note": null
+  },
+  "construction_class": {
+   "value": "D: Wood or Steel Frame",
+   "provenance": "documented",
+   "source_id": "assessor_roll",
+   "source_record_url": "https://data.sf.gov/resource/wv5m-vpq2.json?%24limit=50000&%24where=block%3D%270220%27+AND+lot%3D%27034%27+AND+closed_roll_year%3D%272025%27",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "Code meaning from the Assessor's Construction Type Key (2026-27 roll workbook)."
+  },
+  "floor_area_m2": {
+   "value": 1283.18,
+   "provenance": "derived",
+   "source_id": "assessor_roll",
+   "source_record_url": "https://data.sf.gov/resource/wv5m-vpq2.json?%24limit=50000&%24where=block%3D%270220%27+AND+lot%3D%27034%27+AND+closed_roll_year%3D%272025%27",
+   "retrieved_at": "2026-12-12",
+   "rule": "Rule 4.4-7: assessor property_area (ft2) x 0.092903",
+   "note": "Assessor property_area 13812 ft2."
+  },
+  "floor_plans": {
+   "value": [
+    {
+     "story": 1,
+     "plan_id": "typology-garage-ground-floor",
+     "source": "typology:garage_ground_floor",
+     "description": "Soft-story typology: back and side walls, street wall 80% open, one 2.5 x 5.0 m stair core; wall thickness from the matched plan. Representative, not this building's plan.",
+     "walls": [
+      {
+       "x1": -7.676,
+       "y1": 15.418,
+       "x2": 7.676,
+       "y2": 15.418,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -7.676,
+       "y1": -15.418,
+       "x2": -7.676,
+       "y2": 15.418,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 7.676,
+       "y1": -15.418,
+       "x2": 7.676,
+       "y2": 15.418,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -7.676,
+       "y1": -15.418,
+       "x2": -6.141,
+       "y2": -15.418,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 6.141,
+       "y1": -15.418,
+       "x2": 7.676,
+       "y2": -15.418,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -1.25,
+       "y1": 10.418,
+       "x2": 1.25,
+       "y2": 10.418,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -1.25,
+       "y1": 10.418,
+       "x2": -1.25,
+       "y2": 15.418,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.25,
+       "y1": 10.418,
+       "x2": 1.25,
+       "y2": 15.418,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      }
+     ],
+     "wall_length_x_m": 20.922,
+     "wall_length_y_m": 71.673,
+     "wall_density_x": 0.007772,
+     "wall_density_y": 0.026592,
+     "openings_front_ratio": 0.8,
+     "gross_wall_length_x_m": 20.922,
+     "gross_wall_length_y_m": 71.673
+    },
+    {
+     "story": 2,
+     "plan_id": "cubicasa5k-12769-x5",
+     "source": "cubicasa5k:12769",
+     "description": "CubiCasa5K plan 12769 (86 m2 by its own dimension labels) as 5 unit(s) in a 1 x 5 grid, each scaled x0.97 to fit the 15.4 x 30.8 m footprint rectangle. Representative, not this building's plan.",
+     "walls": [
+      {
+       "x1": -4.895,
+       "y1": -15.341,
+       "x2": 7.481,
+       "y2": -15.341,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 7.482,
+       "y1": -15.341,
+       "x2": 7.482,
+       "y2": -9.329,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.994
+      },
+      {
+       "x1": -6.122,
+       "y1": -9.328,
+       "x2": 7.481,
+       "y2": -9.328,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.879
+      },
+      {
+       "x1": -6.125,
+       "y1": -11.84,
+       "x2": -6.125,
+       "y2": -9.331,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 1.495
+      },
+      {
+       "x1": -6.122,
+       "y1": -11.838,
+       "x2": -4.895,
+       "y2": -11.838,
+       "thickness_m": 0.381,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.894,
+       "y1": -11.837,
+       "x2": -4.894,
+       "y2": -15.339,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.659
+      },
+      {
+       "x1": -7.559,
+       "y1": -15.341,
+       "x2": -4.972,
+       "y2": -15.341,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -6.888,
+       "y1": -11.946,
+       "x2": -6.2,
+       "y2": -11.946,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.021,
+       "y1": -9.989,
+       "x2": -0.021,
+       "y2": -9.251,
+       "thickness_m": 0.375,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.802,
+       "y1": -9.251,
+       "x2": 0.802,
+       "y2": -9.989,
+       "thickness_m": 0.364,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.692,
+       "y1": -11.145,
+       "x2": 0.692,
+       "y2": -9.989,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.693,
+       "y1": -11.147,
+       "x2": 1.821,
+       "y2": -11.147,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.822,
+       "y1": -11.145,
+       "x2": 1.822,
+       "y2": -9.251,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.698
+      },
+      {
+       "x1": -0.388,
+       "y1": -11.688,
+       "x2": -0.102,
+       "y2": -11.688,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.175,
+       "y1": -12.719,
+       "x2": -0.175,
+       "y2": -15.418,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.503,
+       "y1": -15.418,
+       "x2": 1.503,
+       "y2": -12.717,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.689
+      },
+      {
+       "x1": -0.248,
+       "y1": -13.444,
+       "x2": 1.576,
+       "y2": -13.444,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.577,
+       "y1": -13.184,
+       "x2": 3.147,
+       "y2": -13.184,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.783
+      },
+      {
+       "x1": 3.148,
+       "y1": -14.56,
+       "x2": 3.148,
+       "y2": -13.184,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.069,
+       "y1": -15.418,
+       "x2": 3.069,
+       "y2": -14.561,
+       "thickness_m": 0.309,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.146,
+       "y1": -13.112,
+       "x2": 3.146,
+       "y2": -9.251,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 1.562
+      },
+      {
+       "x1": 3.219,
+       "y1": -12.144,
+       "x2": 7.559,
+       "y2": -12.144,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.895,
+       "y1": -9.174,
+       "x2": 7.481,
+       "y2": -9.174,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 7.482,
+       "y1": -9.173,
+       "x2": 7.482,
+       "y2": -3.161,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.994
+      },
+      {
+       "x1": -6.122,
+       "y1": -3.161,
+       "x2": 7.481,
+       "y2": -3.161,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.879
+      },
+      {
+       "x1": -6.125,
+       "y1": -5.673,
+       "x2": -6.125,
+       "y2": -3.163,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 1.495
+      },
+      {
+       "x1": -6.122,
+       "y1": -5.671,
+       "x2": -4.895,
+       "y2": -5.671,
+       "thickness_m": 0.381,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.894,
+       "y1": -5.67,
+       "x2": -4.894,
+       "y2": -9.172,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.659
+      },
+      {
+       "x1": -7.559,
+       "y1": -9.173,
+       "x2": -4.972,
+       "y2": -9.173,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -6.888,
+       "y1": -5.778,
+       "x2": -6.2,
+       "y2": -5.778,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.021,
+       "y1": -3.821,
+       "x2": -0.021,
+       "y2": -3.084,
+       "thickness_m": 0.375,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.802,
+       "y1": -3.084,
+       "x2": 0.802,
+       "y2": -3.821,
+       "thickness_m": 0.364,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.692,
+       "y1": -4.978,
+       "x2": 0.692,
+       "y2": -3.822,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.693,
+       "y1": -4.98,
+       "x2": 1.821,
+       "y2": -4.98,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.822,
+       "y1": -4.977,
+       "x2": 1.822,
+       "y2": -3.084,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.698
+      },
+      {
+       "x1": -0.388,
+       "y1": -5.52,
+       "x2": -0.102,
+       "y2": -5.52,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.175,
+       "y1": -6.552,
+       "x2": -0.175,
+       "y2": -9.251,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.503,
+       "y1": -9.251,
+       "x2": 1.503,
+       "y2": -6.549,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.689
+      },
+      {
+       "x1": -0.248,
+       "y1": -7.276,
+       "x2": 1.576,
+       "y2": -7.276,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.577,
+       "y1": -7.016,
+       "x2": 3.147,
+       "y2": -7.016,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.783
+      },
+      {
+       "x1": 3.148,
+       "y1": -8.393,
+       "x2": 3.148,
+       "y2": -7.017,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.069,
+       "y1": -9.251,
+       "x2": 3.069,
+       "y2": -8.394,
+       "thickness_m": 0.309,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.146,
+       "y1": -6.945,
+       "x2": 3.146,
+       "y2": -3.084,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 1.562
+      },
+      {
+       "x1": 3.219,
+       "y1": -5.977,
+       "x2": 7.559,
+       "y2": -5.977,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.895,
+       "y1": -3.006,
+       "x2": 7.481,
+       "y2": -3.006,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 7.482,
+       "y1": -3.006,
+       "x2": 7.482,
+       "y2": 3.006,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.994
+      },
+      {
+       "x1": -6.122,
+       "y1": 3.006,
+       "x2": 7.481,
+       "y2": 3.006,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.879
+      },
+      {
+       "x1": -6.125,
+       "y1": 0.495,
+       "x2": -6.125,
+       "y2": 3.004,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 1.495
+      },
+      {
+       "x1": -6.122,
+       "y1": 0.496,
+       "x2": -4.895,
+       "y2": 0.496,
+       "thickness_m": 0.381,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.894,
+       "y1": 0.498,
+       "x2": -4.894,
+       "y2": -3.005,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.659
+      },
+      {
+       "x1": -7.559,
+       "y1": -3.006,
+       "x2": -4.972,
+       "y2": -3.006,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -6.888,
+       "y1": 0.389,
+       "x2": -6.2,
+       "y2": 0.389,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.021,
+       "y1": 2.346,
+       "x2": -0.021,
+       "y2": 3.084,
+       "thickness_m": 0.375,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.802,
+       "y1": 3.084,
+       "x2": 0.802,
+       "y2": 2.346,
+       "thickness_m": 0.364,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.692,
+       "y1": 1.19,
+       "x2": 0.692,
+       "y2": 2.345,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.693,
+       "y1": 1.188,
+       "x2": 1.821,
+       "y2": 1.188,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.822,
+       "y1": 1.19,
+       "x2": 1.822,
+       "y2": 3.083,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.698
+      },
+      {
+       "x1": -0.388,
+       "y1": 0.647,
+       "x2": -0.102,
+       "y2": 0.647,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.175,
+       "y1": -0.385,
+       "x2": -0.175,
+       "y2": -3.084,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.503,
+       "y1": -3.084,
+       "x2": 1.503,
+       "y2": -0.382,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.689
+      },
+      {
+       "x1": -0.248,
+       "y1": -1.109,
+       "x2": 1.576,
+       "y2": -1.109,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.577,
+       "y1": -0.849,
+       "x2": 3.147,
+       "y2": -0.849,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.783
+      },
+      {
+       "x1": 3.148,
+       "y1": -2.226,
+       "x2": 3.148,
+       "y2": -0.85,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.069,
+       "y1": -3.084,
+       "x2": 3.069,
+       "y2": -2.226,
+       "thickness_m": 0.309,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.146,
+       "y1": -0.777,
+       "x2": 3.146,
+       "y2": 3.084,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 1.562
+      },
+      {
+       "x1": 3.219,
+       "y1": 0.19,
+       "x2": 7.559,
+       "y2": 0.19,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.895,
+       "y1": 3.161,
+       "x2": 7.481,
+       "y2": 3.161,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 7.482,
+       "y1": 3.161,
+       "x2": 7.482,
+       "y2": 9.173,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.994
+      },
+      {
+       "x1": -6.122,
+       "y1": 9.173,
+       "x2": 7.481,
+       "y2": 9.173,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.879
+      },
+      {
+       "x1": -6.125,
+       "y1": 6.662,
+       "x2": -6.125,
+       "y2": 9.171,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 1.495
+      },
+      {
+       "x1": -6.122,
+       "y1": 6.664,
+       "x2": -4.895,
+       "y2": 6.664,
+       "thickness_m": 0.381,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.894,
+       "y1": 6.665,
+       "x2": -4.894,
+       "y2": 3.163,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.659
+      },
+      {
+       "x1": -7.559,
+       "y1": 3.161,
+       "x2": -4.972,
+       "y2": 3.161,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -6.888,
+       "y1": 6.556,
+       "x2": -6.2,
+       "y2": 6.556,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.021,
+       "y1": 8.513,
+       "x2": -0.021,
+       "y2": 9.251,
+       "thickness_m": 0.375,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.802,
+       "y1": 9.251,
+       "x2": 0.802,
+       "y2": 8.513,
+       "thickness_m": 0.364,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.692,
+       "y1": 7.357,
+       "x2": 0.692,
+       "y2": 8.513,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.693,
+       "y1": 7.355,
+       "x2": 1.821,
+       "y2": 7.355,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.822,
+       "y1": 7.357,
+       "x2": 1.822,
+       "y2": 9.251,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.698
+      },
+      {
+       "x1": -0.388,
+       "y1": 6.814,
+       "x2": -0.102,
+       "y2": 6.814,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.175,
+       "y1": 5.783,
+       "x2": -0.175,
+       "y2": 3.084,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.503,
+       "y1": 3.084,
+       "x2": 1.503,
+       "y2": 5.785,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.689
+      },
+      {
+       "x1": -0.248,
+       "y1": 5.058,
+       "x2": 1.576,
+       "y2": 5.058,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.577,
+       "y1": 5.318,
+       "x2": 3.147,
+       "y2": 5.318,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.783
+      },
+      {
+       "x1": 3.148,
+       "y1": 3.941,
+       "x2": 3.148,
+       "y2": 5.318,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.069,
+       "y1": 3.084,
+       "x2": 3.069,
+       "y2": 3.941,
+       "thickness_m": 0.309,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.146,
+       "y1": 5.39,
+       "x2": 3.146,
+       "y2": 9.251,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 1.562
+      },
+      {
+       "x1": 3.219,
+       "y1": 6.358,
+       "x2": 7.559,
+       "y2": 6.358,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.895,
+       "y1": 9.328,
+       "x2": 7.481,
+       "y2": 9.328,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 7.482,
+       "y1": 9.329,
+       "x2": 7.482,
+       "y2": 15.341,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.994
+      },
+      {
+       "x1": -6.122,
+       "y1": 15.341,
+       "x2": 7.481,
+       "y2": 15.341,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.879
+      },
+      {
+       "x1": -6.125,
+       "y1": 12.829,
+       "x2": -6.125,
+       "y2": 15.339,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 1.495
+      },
+      {
+       "x1": -6.122,
+       "y1": 12.831,
+       "x2": -4.895,
+       "y2": 12.831,
+       "thickness_m": 0.381,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.894,
+       "y1": 12.832,
+       "x2": -4.894,
+       "y2": 9.33,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.659
+      },
+      {
+       "x1": -7.559,
+       "y1": 9.329,
+       "x2": -4.972,
+       "y2": 9.329,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -6.888,
+       "y1": 12.724,
+       "x2": -6.2,
+       "y2": 12.724,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.021,
+       "y1": 14.681,
+       "x2": -0.021,
+       "y2": 15.418,
+       "thickness_m": 0.375,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.802,
+       "y1": 15.418,
+       "x2": 0.802,
+       "y2": 14.681,
+       "thickness_m": 0.364,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.692,
+       "y1": 13.524,
+       "x2": 0.692,
+       "y2": 14.68,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.693,
+       "y1": 13.522,
+       "x2": 1.821,
+       "y2": 13.522,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.822,
+       "y1": 13.525,
+       "x2": 1.822,
+       "y2": 15.418,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.698
+      },
+      {
+       "x1": -0.388,
+       "y1": 12.982,
+       "x2": -0.102,
+       "y2": 12.982,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.175,
+       "y1": 11.95,
+       "x2": -0.175,
+       "y2": 9.251,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.503,
+       "y1": 9.251,
+       "x2": 1.503,
+       "y2": 11.952,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.689
+      },
+      {
+       "x1": -0.248,
+       "y1": 11.226,
+       "x2": 1.576,
+       "y2": 11.226,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.577,
+       "y1": 11.486,
+       "x2": 3.147,
+       "y2": 11.486,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.783
+      },
+      {
+       "x1": 3.148,
+       "y1": 10.109,
+       "x2": 3.148,
+       "y2": 11.485,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.069,
+       "y1": 9.251,
+       "x2": 3.069,
+       "y2": 10.108,
+       "thickness_m": 0.309,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.146,
+       "y1": 11.557,
+       "x2": 3.146,
+       "y2": 15.418,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 1.562
+      },
+      {
+       "x1": 3.219,
+       "y1": 12.525,
+       "x2": 7.559,
+       "y2": 12.525,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      }
+     ],
+     "wall_length_x_m": 189.836,
+     "wall_length_y_m": 89.73,
+     "wall_density_x": 0.073077,
+     "wall_density_y": 0.037156,
+     "openings_front_ratio": null,
+     "gross_wall_length_x_m": 198.145,
+     "gross_wall_length_y_m": 140.214,
+     "match": {
+      "plan_area_m2": 85.97,
+      "target_area_m2": 85.55,
+      "plan_aspect": 2.451,
+      "target_aspect": 2.489,
+      "label_scale_m_per_px": 0.010005,
+      "fit_scale": 0.9719,
+      "rotated_90": false,
+      "score": 0.0202,
+      "units_per_floor": 5,
+      "grid": "1x5"
+     }
+    },
+    {
+     "story": 3,
+     "plan_id": "cubicasa5k-12769-x5",
+     "source": "cubicasa5k:12769",
+     "description": "CubiCasa5K plan 12769 (86 m2 by its own dimension labels) as 5 unit(s) in a 1 x 5 grid, each scaled x0.97 to fit the 15.4 x 30.8 m footprint rectangle. Representative, not this building's plan.",
+     "walls": [
+      {
+       "x1": -4.895,
+       "y1": -15.341,
+       "x2": 7.481,
+       "y2": -15.341,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 7.482,
+       "y1": -15.341,
+       "x2": 7.482,
+       "y2": -9.329,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.994
+      },
+      {
+       "x1": -6.122,
+       "y1": -9.328,
+       "x2": 7.481,
+       "y2": -9.328,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.879
+      },
+      {
+       "x1": -6.125,
+       "y1": -11.84,
+       "x2": -6.125,
+       "y2": -9.331,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 1.495
+      },
+      {
+       "x1": -6.122,
+       "y1": -11.838,
+       "x2": -4.895,
+       "y2": -11.838,
+       "thickness_m": 0.381,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.894,
+       "y1": -11.837,
+       "x2": -4.894,
+       "y2": -15.339,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.659
+      },
+      {
+       "x1": -7.559,
+       "y1": -15.341,
+       "x2": -4.972,
+       "y2": -15.341,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -6.888,
+       "y1": -11.946,
+       "x2": -6.2,
+       "y2": -11.946,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.021,
+       "y1": -9.989,
+       "x2": -0.021,
+       "y2": -9.251,
+       "thickness_m": 0.375,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.802,
+       "y1": -9.251,
+       "x2": 0.802,
+       "y2": -9.989,
+       "thickness_m": 0.364,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.692,
+       "y1": -11.145,
+       "x2": 0.692,
+       "y2": -9.989,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.693,
+       "y1": -11.147,
+       "x2": 1.821,
+       "y2": -11.147,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.822,
+       "y1": -11.145,
+       "x2": 1.822,
+       "y2": -9.251,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.698
+      },
+      {
+       "x1": -0.388,
+       "y1": -11.688,
+       "x2": -0.102,
+       "y2": -11.688,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.175,
+       "y1": -12.719,
+       "x2": -0.175,
+       "y2": -15.418,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.503,
+       "y1": -15.418,
+       "x2": 1.503,
+       "y2": -12.717,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.689
+      },
+      {
+       "x1": -0.248,
+       "y1": -13.444,
+       "x2": 1.576,
+       "y2": -13.444,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.577,
+       "y1": -13.184,
+       "x2": 3.147,
+       "y2": -13.184,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.783
+      },
+      {
+       "x1": 3.148,
+       "y1": -14.56,
+       "x2": 3.148,
+       "y2": -13.184,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.069,
+       "y1": -15.418,
+       "x2": 3.069,
+       "y2": -14.561,
+       "thickness_m": 0.309,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.146,
+       "y1": -13.112,
+       "x2": 3.146,
+       "y2": -9.251,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 1.562
+      },
+      {
+       "x1": 3.219,
+       "y1": -12.144,
+       "x2": 7.559,
+       "y2": -12.144,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.895,
+       "y1": -9.174,
+       "x2": 7.481,
+       "y2": -9.174,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 7.482,
+       "y1": -9.173,
+       "x2": 7.482,
+       "y2": -3.161,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.994
+      },
+      {
+       "x1": -6.122,
+       "y1": -3.161,
+       "x2": 7.481,
+       "y2": -3.161,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.879
+      },
+      {
+       "x1": -6.125,
+       "y1": -5.673,
+       "x2": -6.125,
+       "y2": -3.163,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 1.495
+      },
+      {
+       "x1": -6.122,
+       "y1": -5.671,
+       "x2": -4.895,
+       "y2": -5.671,
+       "thickness_m": 0.381,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.894,
+       "y1": -5.67,
+       "x2": -4.894,
+       "y2": -9.172,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.659
+      },
+      {
+       "x1": -7.559,
+       "y1": -9.173,
+       "x2": -4.972,
+       "y2": -9.173,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -6.888,
+       "y1": -5.778,
+       "x2": -6.2,
+       "y2": -5.778,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.021,
+       "y1": -3.821,
+       "x2": -0.021,
+       "y2": -3.084,
+       "thickness_m": 0.375,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.802,
+       "y1": -3.084,
+       "x2": 0.802,
+       "y2": -3.821,
+       "thickness_m": 0.364,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.692,
+       "y1": -4.978,
+       "x2": 0.692,
+       "y2": -3.822,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.693,
+       "y1": -4.98,
+       "x2": 1.821,
+       "y2": -4.98,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.822,
+       "y1": -4.977,
+       "x2": 1.822,
+       "y2": -3.084,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.698
+      },
+      {
+       "x1": -0.388,
+       "y1": -5.52,
+       "x2": -0.102,
+       "y2": -5.52,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.175,
+       "y1": -6.552,
+       "x2": -0.175,
+       "y2": -9.251,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.503,
+       "y1": -9.251,
+       "x2": 1.503,
+       "y2": -6.549,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.689
+      },
+      {
+       "x1": -0.248,
+       "y1": -7.276,
+       "x2": 1.576,
+       "y2": -7.276,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.577,
+       "y1": -7.016,
+       "x2": 3.147,
+       "y2": -7.016,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.783
+      },
+      {
+       "x1": 3.148,
+       "y1": -8.393,
+       "x2": 3.148,
+       "y2": -7.017,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.069,
+       "y1": -9.251,
+       "x2": 3.069,
+       "y2": -8.394,
+       "thickness_m": 0.309,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.146,
+       "y1": -6.945,
+       "x2": 3.146,
+       "y2": -3.084,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 1.562
+      },
+      {
+       "x1": 3.219,
+       "y1": -5.977,
+       "x2": 7.559,
+       "y2": -5.977,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.895,
+       "y1": -3.006,
+       "x2": 7.481,
+       "y2": -3.006,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 7.482,
+       "y1": -3.006,
+       "x2": 7.482,
+       "y2": 3.006,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.994
+      },
+      {
+       "x1": -6.122,
+       "y1": 3.006,
+       "x2": 7.481,
+       "y2": 3.006,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.879
+      },
+      {
+       "x1": -6.125,
+       "y1": 0.495,
+       "x2": -6.125,
+       "y2": 3.004,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 1.495
+      },
+      {
+       "x1": -6.122,
+       "y1": 0.496,
+       "x2": -4.895,
+       "y2": 0.496,
+       "thickness_m": 0.381,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.894,
+       "y1": 0.498,
+       "x2": -4.894,
+       "y2": -3.005,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.659
+      },
+      {
+       "x1": -7.559,
+       "y1": -3.006,
+       "x2": -4.972,
+       "y2": -3.006,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -6.888,
+       "y1": 0.389,
+       "x2": -6.2,
+       "y2": 0.389,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.021,
+       "y1": 2.346,
+       "x2": -0.021,
+       "y2": 3.084,
+       "thickness_m": 0.375,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.802,
+       "y1": 3.084,
+       "x2": 0.802,
+       "y2": 2.346,
+       "thickness_m": 0.364,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.692,
+       "y1": 1.19,
+       "x2": 0.692,
+       "y2": 2.345,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.693,
+       "y1": 1.188,
+       "x2": 1.821,
+       "y2": 1.188,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.822,
+       "y1": 1.19,
+       "x2": 1.822,
+       "y2": 3.083,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.698
+      },
+      {
+       "x1": -0.388,
+       "y1": 0.647,
+       "x2": -0.102,
+       "y2": 0.647,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.175,
+       "y1": -0.385,
+       "x2": -0.175,
+       "y2": -3.084,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.503,
+       "y1": -3.084,
+       "x2": 1.503,
+       "y2": -0.382,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.689
+      },
+      {
+       "x1": -0.248,
+       "y1": -1.109,
+       "x2": 1.576,
+       "y2": -1.109,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.577,
+       "y1": -0.849,
+       "x2": 3.147,
+       "y2": -0.849,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.783
+      },
+      {
+       "x1": 3.148,
+       "y1": -2.226,
+       "x2": 3.148,
+       "y2": -0.85,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.069,
+       "y1": -3.084,
+       "x2": 3.069,
+       "y2": -2.226,
+       "thickness_m": 0.309,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.146,
+       "y1": -0.777,
+       "x2": 3.146,
+       "y2": 3.084,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 1.562
+      },
+      {
+       "x1": 3.219,
+       "y1": 0.19,
+       "x2": 7.559,
+       "y2": 0.19,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.895,
+       "y1": 3.161,
+       "x2": 7.481,
+       "y2": 3.161,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 7.482,
+       "y1": 3.161,
+       "x2": 7.482,
+       "y2": 9.173,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.994
+      },
+      {
+       "x1": -6.122,
+       "y1": 9.173,
+       "x2": 7.481,
+       "y2": 9.173,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.879
+      },
+      {
+       "x1": -6.125,
+       "y1": 6.662,
+       "x2": -6.125,
+       "y2": 9.171,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 1.495
+      },
+      {
+       "x1": -6.122,
+       "y1": 6.664,
+       "x2": -4.895,
+       "y2": 6.664,
+       "thickness_m": 0.381,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.894,
+       "y1": 6.665,
+       "x2": -4.894,
+       "y2": 3.163,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.659
+      },
+      {
+       "x1": -7.559,
+       "y1": 3.161,
+       "x2": -4.972,
+       "y2": 3.161,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -6.888,
+       "y1": 6.556,
+       "x2": -6.2,
+       "y2": 6.556,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.021,
+       "y1": 8.513,
+       "x2": -0.021,
+       "y2": 9.251,
+       "thickness_m": 0.375,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.802,
+       "y1": 9.251,
+       "x2": 0.802,
+       "y2": 8.513,
+       "thickness_m": 0.364,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.692,
+       "y1": 7.357,
+       "x2": 0.692,
+       "y2": 8.513,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.693,
+       "y1": 7.355,
+       "x2": 1.821,
+       "y2": 7.355,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.822,
+       "y1": 7.357,
+       "x2": 1.822,
+       "y2": 9.251,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.698
+      },
+      {
+       "x1": -0.388,
+       "y1": 6.814,
+       "x2": -0.102,
+       "y2": 6.814,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.175,
+       "y1": 5.783,
+       "x2": -0.175,
+       "y2": 3.084,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.503,
+       "y1": 3.084,
+       "x2": 1.503,
+       "y2": 5.785,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.689
+      },
+      {
+       "x1": -0.248,
+       "y1": 5.058,
+       "x2": 1.576,
+       "y2": 5.058,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.577,
+       "y1": 5.318,
+       "x2": 3.147,
+       "y2": 5.318,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.783
+      },
+      {
+       "x1": 3.148,
+       "y1": 3.941,
+       "x2": 3.148,
+       "y2": 5.318,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.069,
+       "y1": 3.084,
+       "x2": 3.069,
+       "y2": 3.941,
+       "thickness_m": 0.309,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.146,
+       "y1": 5.39,
+       "x2": 3.146,
+       "y2": 9.251,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 1.562
+      },
+      {
+       "x1": 3.219,
+       "y1": 6.358,
+       "x2": 7.559,
+       "y2": 6.358,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.895,
+       "y1": 9.328,
+       "x2": 7.481,
+       "y2": 9.328,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 7.482,
+       "y1": 9.329,
+       "x2": 7.482,
+       "y2": 15.341,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.994
+      },
+      {
+       "x1": -6.122,
+       "y1": 15.341,
+       "x2": 7.481,
+       "y2": 15.341,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 0.879
+      },
+      {
+       "x1": -6.125,
+       "y1": 12.829,
+       "x2": -6.125,
+       "y2": 15.339,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 1.495
+      },
+      {
+       "x1": -6.122,
+       "y1": 12.831,
+       "x2": -4.895,
+       "y2": 12.831,
+       "thickness_m": 0.381,
+       "external": true,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -4.894,
+       "y1": 12.832,
+       "x2": -4.894,
+       "y2": 9.33,
+       "thickness_m": 0.16,
+       "external": true,
+       "openings_m": 2.659
+      },
+      {
+       "x1": -7.559,
+       "y1": 9.329,
+       "x2": -4.972,
+       "y2": 9.329,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -6.888,
+       "y1": 12.724,
+       "x2": -6.2,
+       "y2": 12.724,
+       "thickness_m": 0.16,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.021,
+       "y1": 14.681,
+       "x2": -0.021,
+       "y2": 15.418,
+       "thickness_m": 0.375,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.802,
+       "y1": 15.418,
+       "x2": 0.802,
+       "y2": 14.681,
+       "thickness_m": 0.364,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.692,
+       "y1": 13.524,
+       "x2": 0.692,
+       "y2": 14.68,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 0.693,
+       "y1": 13.522,
+       "x2": 1.821,
+       "y2": 13.522,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.822,
+       "y1": 13.525,
+       "x2": 1.822,
+       "y2": 15.418,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.698
+      },
+      {
+       "x1": -0.388,
+       "y1": 12.982,
+       "x2": -0.102,
+       "y2": 12.982,
+       "thickness_m": 0.14,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": -0.175,
+       "y1": 11.95,
+       "x2": -0.175,
+       "y2": 9.251,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.503,
+       "y1": 9.251,
+       "x2": 1.503,
+       "y2": 11.952,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.689
+      },
+      {
+       "x1": -0.248,
+       "y1": 11.226,
+       "x2": 1.576,
+       "y2": 11.226,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 1.577,
+       "y1": 11.486,
+       "x2": 3.147,
+       "y2": 11.486,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.783
+      },
+      {
+       "x1": 3.148,
+       "y1": 10.109,
+       "x2": 3.148,
+       "y2": 11.485,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.069,
+       "y1": 9.251,
+       "x2": 3.069,
+       "y2": 10.108,
+       "thickness_m": 0.309,
+       "external": false,
+       "openings_m": 0.0
+      },
+      {
+       "x1": 3.146,
+       "y1": 11.557,
+       "x2": 3.146,
+       "y2": 15.418,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 1.562
+      },
+      {
+       "x1": 3.219,
+       "y1": 12.525,
+       "x2": 7.559,
+       "y2": 12.525,
+       "thickness_m": 0.15,
+       "external": false,
+       "openings_m": 0.0
+      }
+     ],
+     "wall_length_x_m": 189.836,
+     "wall_length_y_m": 89.73,
+     "wall_density_x": 0.073077,
+     "wall_density_y": 0.037156,
+     "openings_front_ratio": null,
+     "gross_wall_length_x_m": 198.145,
+     "gross_wall_length_y_m": 140.214,
+     "match": {
+      "plan_area_m2": 85.97,
+      "target_area_m2": 85.55,
+      "plan_aspect": 2.451,
+      "target_aspect": 2.489,
+      "label_scale_m_per_px": 0.010005,
+      "fit_scale": 0.9719,
+      "rotated_90": false,
+      "score": 0.0202,
+      "units_per_floor": 5,
+      "grid": "1x5"
+     }
+    }
+   ],
+   "provenance": "representative",
+   "source_id": "floor_plans",
+   "source_record_url": "https://zenodo.org/records/2613548",
+   "retrieved_at": "2026-12-12",
+   "rule": "Spec 4.5, adapted for multi-unit floors: units per floor k = round(units / stories) (1-8); every columns x rows = k layout is tried and the CubiCasa5K plan with the closest area to (floor_area_m2 / stories) / k and the closest aspect ratio to the cell is chosen (score = |ln(area ratio)| + |ln(aspect ratio)|); metric scale from the plan's own dimension labels; each unit scaled uniformly to fit its cell, odd columns mirrored. Ground floor of a soft-story-listed building uses the garage typology, otherwise the upper plan. Wall lengths are net of door and window openings; density = sum(length x thickness) / (floor_area_m2 / stories).",
+   "note": "Real permit plans cannot be copied without owner and architect consent (CA Health & Safety Code 19851); these are stand-ins."
+  },
+  "footprint": {
+   "value": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -122.4150556,
+       37.7929094
+      ],
+      [
+       -122.4150554,
+       37.7929095
+      ],
+      [
+       -122.4150529,
+       37.7928972
+      ],
+      [
+       -122.4150386,
+       37.7928256
+      ],
+      [
+       -122.415038,
+       37.7928228
+      ],
+      [
+       -122.415038,
+       37.7928228
+      ],
+      [
+       -122.4150517,
+       37.7928216
+      ],
+      [
+       -122.4150589,
+       37.7928115
+      ],
+      [
+       -122.4150589,
+       37.7928115
+      ],
+      [
+       -122.4150765,
+       37.7928102
+      ],
+      [
+       -122.4150846,
+       37.7928161
+      ],
+      [
+       -122.4151647,
+       37.7928066
+      ],
+      [
+       -122.4151749,
+       37.7927973
+      ],
+      [
+       -122.4151749,
+       37.7927973
+      ],
+      [
+       -122.4151903,
+       37.7927954
+      ],
+      [
+       -122.4152018,
+       37.7927997
+      ],
+      [
+       -122.415209,
+       37.7927993
+      ],
+      [
+       -122.4152117,
+       37.7928147
+      ],
+      [
+       -122.4152253,
+       37.792892
+      ],
+      [
+       -122.4152068,
+       37.7928942
+      ],
+      [
+       -122.4152088,
+       37.7929067
+      ],
+      [
+       -122.4152088,
+       37.7929067
+      ],
+      [
+       -122.4152029,
+       37.7929073
+      ],
+      [
+       -122.4152153,
+       37.7929676
+      ],
+      [
+       -122.4152227,
+       37.7929662
+      ],
+      [
+       -122.4152245,
+       37.7929775
+      ],
+      [
+       -122.4152447,
+       37.7929758
+      ],
+      [
+       -122.4152636,
+       37.7930554
+      ],
+      [
+       -122.4152659,
+       37.7930651
+      ],
+      [
+       -122.4152658,
+       37.7930651
+      ],
+      [
+       -122.415121,
+       37.7930836
+      ],
+      [
+       -122.4150878,
+       37.7929204
+      ],
+      [
+       -122.4150794,
+       37.7929212
+      ],
+      [
+       -122.4150772,
+       37.7929073
+      ],
+      [
+       -122.4150556,
+       37.7929094
+      ]
+     ]
+    ]
+   },
+   "provenance": "documented",
+   "source_id": "footprints",
+   "source_record_url": "https://data.sf.gov/resource/ynuv-fyni.json?%24limit=50000&%24where=mblr%3D%27SF0220034%27",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "Footprints come from the city's 2010 LiDAR-based 3D model."
+  },
+  "hazus_type": {
+   "value": "W1",
+   "provenance": "derived",
+   "source_id": "assessor_roll",
+   "source_record_url": "https://data.sf.gov/resource/wv5m-vpq2.json?%24limit=50000&%24where=block%3D%270220%27+AND+lot%3D%27034%27+AND+closed_roll_year%3D%272025%27",
+   "retrieved_at": "2026-12-12",
+   "rule": "Rule 4.4-3 with Hazus 6.1 Table 5-1 height bands: W1A -> W1 (W1A maps to Hazus W1: Hazus has no multi-unit wood type)",
+   "note": null
+  },
+  "height_m": {
+   "value": 12.49,
+   "provenance": "documented",
+   "source_id": "footprints",
+   "source_record_url": "https://data.sf.gov/resource/ynuv-fyni.json?%24limit=50000&%24where=mblr%3D%27SF0220034%27",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "Median LiDAR height of the roof above ground (2010)."
+  },
+  "landslide_zone": {
+   "value": false,
+   "provenance": "documented",
+   "source_id": "cgs_zones",
+   "source_record_url": "https://services2.arcgis.com/zr3KAIbsRSUyARHG/ArcGIS/rest/services/CGS_Landslide_Zones/FeatureServer/0/query?geometry=-122.4151546%2C37.7929364&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=QUAD_NAME%2CRELEASED%2CREPORTLINK&returnGeometry=false&f=json",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "Centroid is outside every mapped zone polygon of this layer."
+  },
+  "liquefaction_zone": {
+   "value": false,
+   "provenance": "documented",
+   "source_id": "cgs_zones",
+   "source_record_url": "https://services2.arcgis.com/zr3KAIbsRSUyARHG/ArcGIS/rest/services/CGS_Liquefaction_Zones/FeatureServer/0/query?geometry=-122.4151546%2C37.7929364&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=QUAD_NAME%2CRELEASED%2CREPORTLINK&returnGeometry=false&f=json",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "Centroid is outside every mapped zone polygon of this layer."
+  },
+  "local_frame": {
+   "value": {
+    "origin_lon": -122.4151546,
+    "origin_lat": 37.7929364,
+    "rotation_deg": -170.399,
+    "x_axis": "along the street-facing edge of the footprint's minimum rotated rectangle",
+    "y_axis": "from the street towards the back of the lot (street side at negative y)",
+    "projection": "equirectangular about the origin, R = 6371008.8 m",
+    "footprint_m": [
+     [
+      -8.071,
+      4.404
+     ],
+     [
+      -8.094,
+      4.405
+     ],
+     [
+      -8.079,
+      5.782
+     ],
+     [
+      -7.995,
+      13.842
+     ],
+     [
+      -7.992,
+      14.16
+     ],
+     [
+      -7.989,
+      14.16
+     ],
+     [
+      -6.78,
+      14.096
+     ],
+     [
+      -5.976,
+      15.091
+     ],
+     [
+      -5.973,
+      15.092
+     ],
+     [
+      -4.427,
+      14.975
+     ],
+     [
+      -3.828,
+      14.212
+     ],
+     [
+      3.288,
+      14.081
+     ],
+     [
+      4.341,
+      14.951
+     ],
+     [
+      4.344,
+      14.952
+     ],
+     [
+      5.71,
+      14.931
+     ],
+     [
+      6.629,
+      14.295
+     ],
+     [
+      7.258,
+      14.233
+     ],
+     [
+      7.208,
+      12.503
+     ],
+     [
+      6.954,
+      3.831
+     ],
+     [
+      5.311,
+      3.863
+     ],
+     [
+      5.252,
+      2.459
+     ],
+     [
+      5.249,
+      2.459
+     ],
+     [
+      4.727,
+      2.48
+     ],
+     [
+      4.684,
+      -4.309
+     ],
+     [
+      5.352,
+      -4.266
+     ],
+     [
+      5.299,
+      -5.53
+     ],
+     [
+      7.082,
+      -5.639
+     ],
+     [
+      7.239,
+      -14.653
+     ],
+     [
+      7.258,
+      -15.744
+     ],
+     [
+      7.254,
+      -15.745
+     ],
+     [
+      -5.641,
+      -15.649
+     ],
+     [
+      -5.485,
+      2.733
+     ],
+     [
+      -6.231,
+      2.765
+     ],
+     [
+      -6.165,
+      4.326
+     ],
+     [
+      -8.071,
+      4.404
+     ]
+    ],
+    "width_m": 15.351,
+    "depth_m": 30.837,
+    "footprint_area_m2": 386.91,
+    "front_street": "CLAY ST",
+    "front_rule": "street-facing edge = minimum-rectangle edge nearest to the address street centerline"
+   },
+   "provenance": "derived",
+   "source_id": "footprints",
+   "source_record_url": "https://data.sf.gov/resource/ynuv-fyni.json?%24limit=50000&%24where=mblr%3D%27SF0220034%27",
+   "retrieved_at": "2026-12-12",
+   "rule": "Equirectangular projection about the footprint centroid; x along the street-facing edge of the minimum rotated rectangle",
+   "note": null
+  },
+  "mcer_bse2n": {
+   "value": {
+    "ss_g": 1.5,
+    "s1_g": 0.6
+   },
+   "provenance": "documented",
+   "source_id": "usgs_design_maps",
+   "source_record_url": "https://earthquake.usgs.gov/ws/building-codes/asce41-13/calculate?latitude=37.792936&longitude=-122.415155&siteClass=B&title=AFTERSHOCK",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "ASCE 41-13 BSE-2N (risk-targeted MCE) for Site Class B, as FEMA P-154 section 2.6.1 prescribes."
+  },
+  "nearest_fault": {
+   "value": {
+    "name": "San Andreas",
+    "section": "San Andreas (Peninsula)",
+    "distance_km": 13.76,
+    "slip_rate_mm_yr": 17.0
+   },
+   "provenance": "derived",
+   "source_id": "faults",
+   "source_record_url": "https://gis.conservation.ca.gov/server/rest/services/CGS/MS48_NSHM2023_Faults/FeatureServer/0/query?geometry=-122.4151546%2C37.7929364&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&distance=80000&units=esriSRUnit_Meter&outFields=FaultID%2CFaultName%2CParentName%2CPrefRate&returnGeometry=true&outSR=4326&f=json",
+   "retrieved_at": "2026-12-12",
+   "rule": "Shortest horizontal distance from the footprint centroid to a USGS 2023 NSHM fault-section trace (searched within 80 km)",
+   "note": "Shortest horizontal distance from the footprint centroid to the mapped fault-section trace."
+  },
+  "retrofit_status": {
+   "value": "in_progress",
+   "provenance": "derived",
+   "source_id": "permits",
+   "source_record_url": "https://data.sf.gov/resource/i98e-djp9.json?%24limit=50000&%24where=block%3D%270220%27+AND+lot%3D%27034%27&%24order=filed_date+DESC",
+   "retrieved_at": "2026-12-12",
+   "rule": "Rule 4.4-1: 'completed' if the soft-story status says the work is complete or any seismic permit is complete; 'in_progress' if a seismic permit is filed or issued but not complete; otherwise 'none_found'. Seismic = description matches /soft.?story|seismic|retrofit|ordinance 66-13|shear wall|moment frame|foundation bolt/i.",
+   "note": null
+  },
+  "seismic_permits": {
+   "value": [
+    {
+     "permit_number": "202402296862",
+     "system": "DBI (i98e-djp9)",
+     "type": "additions alterations or repairs",
+     "description": "comply w/ nov #202231412 to complete revison work soft story retrofit pa #201510089218 which was suspended. revise foundation & lcoation under shear walls on g/f rear of bldg. replace wood beam w/ new steel channels. (n) shear walls to match pa #202008192119 & 202201045352.",
+     "status": "issued",
+     "filed_date": "2025-02-19",
+     "issued_date": "2026-03-03",
+     "completed_date": null,
+     "url": "https://dbiweb02.sfgov.org/dbipts/default.aspx?page=Permit&PermitNumber=202402296862"
+    },
+    {
+     "permit_number": "202201045352",
+     "system": "DBI (i98e-djp9)",
+     "type": "additions alterations or repairs",
+     "description": "comply w/planning violation #2018-001512ef. legalize (e) in-law unit #16 at rear of ground fl per ord 43-14. sprinkler 1st fl in-law & exit path under sep. permit per fs-05 & nfpa13. soft story under pa# 201510089218 to be reinstated. (adu permit for unit #17 under pa# 202008192119).",
+     "status": "issued",
+     "filed_date": "2022-01-04",
+     "issued_date": "2026-02-17",
+     "completed_date": null,
+     "url": "https://dbiweb02.sfgov.org/dbipts/default.aspx?page=Permit&PermitNumber=202201045352"
+    },
+    {
+     "permit_number": "202008192119",
+     "system": "DBI (i98e-djp9)",
+     "type": "additions alterations or repairs",
+     "description": "comply w/planning violation #2018-001512ef. add 1 adu w/1 bedrm & 1 bath, unit #17 at ground fl. (legalize in-law unit #16 at rear of g/f under sep. permit pa# 202201045352). sprinkler g/f adu unit #15 & exit path under sep permit per fs-05 & nfpa 13. soft story pa# 201510089218 to be reinstated.",
+     "status": "issued",
+     "filed_date": "2020-08-19",
+     "issued_date": "2026-01-21",
+     "completed_date": null,
+     "url": "https://dbiweb02.sfgov.org/dbipts/default.aspx?page=Permit&PermitNumber=202008192119"
+    },
+    {
+     "permit_number": "201510089218",
+     "system": "DBI (i98e-djp9)",
+     "type": "otc alterations permit",
+     "description": "soft story retrofit per sfbc chapter 34b per 2012 iebc appendix a-4. add anchor sill bolting to foundation, add shear wall and hold down in crawl space cripple walls. n/a for maher",
+     "status": "reinstated",
+     "filed_date": "2015-10-08",
+     "issued_date": "2016-09-08",
+     "completed_date": null,
+     "url": "https://dbiweb02.sfgov.org/dbipts/default.aspx?page=Permit&PermitNumber=201510089218"
+    }
+   ],
+   "provenance": "documented",
+   "source_id": "permits",
+   "source_record_url": "https://data.sf.gov/resource/i98e-djp9.json?%24limit=50000&%24where=block%3D%270220%27+AND+lot%3D%27034%27&%24order=filed_date+DESC",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "13 permits on file (11 DBI, 2 PermitSF); 4 match the seismic pattern of rule 4.4-1. PermitSF query: https://data.sf.gov/resource/tyz3-vt28.json?%24limit=50000&%24where=parcel_number%3D%270220034%27&%24order=submitted_date+DESC"
+  },
+  "seismicity_region": {
+   "value": "very_high",
+   "provenance": "derived",
+   "source_id": "usgs_design_maps",
+   "source_record_url": "https://earthquake.usgs.gov/ws/building-codes/asce41-13/calculate?latitude=37.792936&longitude=-122.415155&siteClass=B&title=AFTERSHOCK",
+   "retrieved_at": "2026-12-12",
+   "rule": "FEMA P-154 (2015) Table 2-2, p. 2-16, using ASCE 41-13 BSE-2N Site Class B values (section 2.6.1, p. 2-15); the higher of the SS and S1 regions governs",
+   "note": null
+  },
+  "site_class": {
+   "value": "C",
+   "provenance": "derived",
+   "source_id": "vs30",
+   "source_record_url": "https://gis.conservation.ca.gov/server/rest/services/CGS/MS48_Vs30_ShearWaveVelocity2022/ImageServer/identify?geometry=%7B%22x%22%3A+-122.4151546%2C+%22y%22%3A+37.7929364%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&returnGeometry=false&returnCatalogItems=false&f=json",
+   "retrieved_at": "2026-12-12",
+   "rule": "Rule 4.4-5 (ASCE 7 Table 20.3-1, SI): >1500 A; 760-1500 B; 360-760 C; 180-360 D; <180 E",
+   "note": null
+  },
+  "soft_story_listed": {
+   "value": true,
+   "provenance": "documented",
+   "source_id": "soft_story",
+   "source_record_url": "https://data.sf.gov/resource/beah-shgi.json?%24limit=50000&%24where=%28block%3D%270220%27+OR+block%3D%27220%27%29+AND+%28lot%3D%27034%27+OR+lot%3D%2734%27%29",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "Program data as of 2026-10-07."
+  },
+  "soft_story_status": {
+   "value": "Non-Compliant",
+   "provenance": "documented",
+   "source_id": "soft_story",
+   "source_record_url": "https://data.sf.gov/resource/beah-shgi.json?%24limit=50000&%24where=%28block%3D%270220%27+OR+block%3D%27220%27%29+AND+%28lot%3D%27034%27+OR+lot%3D%2734%27%29",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "Program data as of 2026-10-07."
+  },
+  "soft_story_tier": {
+   "value": 3,
+   "provenance": "documented",
+   "source_id": "soft_story",
+   "source_record_url": "https://data.sf.gov/resource/beah-shgi.json?%24limit=50000&%24where=%28block%3D%270220%27+OR+block%3D%27220%27%29+AND+%28lot%3D%27034%27+OR+lot%3D%2734%27%29",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "Program data as of 2026-10-07."
+  },
+  "stories": {
+   "value": 3,
+   "provenance": "documented",
+   "source_id": "assessor_roll",
+   "source_record_url": "https://data.sf.gov/resource/wv5m-vpq2.json?%24limit=50000&%24where=block%3D%270220%27+AND+lot%3D%27034%27+AND+closed_roll_year%3D%272025%27",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "Closed roll year 2025 (latest in wv5m-vpq2)."
+  },
+  "structural_system": {
+   "value": "W1A",
+   "provenance": "derived",
+   "source_id": "assessor_roll",
+   "source_record_url": "https://data.sf.gov/resource/wv5m-vpq2.json?%24limit=50000&%24where=block%3D%270220%27+AND+lot%3D%27034%27+AND+closed_roll_year%3D%272025%27",
+   "retrieved_at": "2026-12-12",
+   "rule": "Rule 4.4-2: wood and (on the soft-story list, or residential with >= 3 stories and >= 5 units) -> W1A",
+   "note": null
+  },
+  "units": {
+   "value": 14,
+   "provenance": "documented",
+   "source_id": "assessor_roll",
+   "source_record_url": "https://data.sf.gov/resource/wv5m-vpq2.json?%24limit=50000&%24where=block%3D%270220%27+AND+lot%3D%27034%27+AND+closed_roll_year%3D%272025%27",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "Closed roll year 2025 (latest in wv5m-vpq2)."
+  },
+  "use": {
+   "value": "Multi-Family Residential",
+   "provenance": "documented",
+   "source_id": "assessor_roll",
+   "source_record_url": "https://data.sf.gov/resource/wv5m-vpq2.json?%24limit=50000&%24where=block%3D%270220%27+AND+lot%3D%27034%27+AND+closed_roll_year%3D%272025%27",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "Closed roll year 2025 (latest in wv5m-vpq2)."
+  },
+  "vs30_mps": {
+   "value": 733.4,
+   "provenance": "documented",
+   "source_id": "vs30",
+   "source_record_url": "https://gis.conservation.ca.gov/server/rest/services/CGS/MS48_Vs30_ShearWaveVelocity2022/ImageServer/identify?geometry=%7B%22x%22%3A+-122.4151546%2C+%22y%22%3A+37.7929364%2C+%22spatialReference%22%3A+%7B%22wkid%22%3A+4326%7D%7D&geometryType=esriGeometryPoint&returnGeometry=false&returnCatalogItems=false&f=json",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "Mapped estimate from geology and topography at the footprint centroid, not a site measurement."
+  },
+  "year_built": {
+   "value": 1914,
+   "provenance": "documented",
+   "source_id": "assessor_roll",
+   "source_record_url": "https://data.sf.gov/resource/wv5m-vpq2.json?%24limit=50000&%24where=block%3D%270220%27+AND+lot%3D%27034%27+AND+closed_roll_year%3D%272025%27",
+   "retrieved_at": "2026-12-12",
+   "rule": null,
+   "note": "Closed roll year 2025 (latest in wv5m-vpq2). The assessor notes the year 'can be blend of original and newer construction'."
+  }
+ },
+ "sources": {
+  "assessor_codes": {
+   "title": "SF Assessor-Recorder Secured Roll Data 2026-2027, sheet 'Construction Type Key'",
+   "dataset_id": "sf.gov document 63537",
+   "url": "https://api.sf.gov/documents/63537/2026.09.15_SF_ASR_Secured_Roll_Data_2026-2027.xlsx",
+   "license": "Public record",
+   "retrieved_at": "2026-12-12"
+  },
+  "assessor_roll": {
+   "title": "Assessor Historical Secured Property Tax Rolls (DataSF)",
+   "dataset_id": "wv5m-vpq2",
+   "url": "https://data.sf.gov/d/wv5m-vpq2",
+   "license": "ODC PDDL",
+   "retrieved_at": "2026-12-12"
+  },
+  "cgs_zones": {
+   "title": "California Geological Survey Seismic Hazard Zones: liquefaction and landslide",
+   "dataset_id": "CGS_Liquefaction_Zones + CGS_Landslide_Zones",
+   "url": "https://maps.conservation.ca.gov/cgs/informationwarehouse/eqzapp/",
+   "license": "Public (State of California)",
+   "retrieved_at": "2026-12-12"
+  },
+  "faults": {
+   "title": "USGS 2023 NSHM fault sections, Hatem et al. (2022) Western U.S. geologic deformation model, doi:10.5066/P9W63WOZ (served by CGS)",
+   "dataset_id": "CGS/MS48_NSHM2023_Faults",
+   "url": "https://gis.conservation.ca.gov/server/rest/services/CGS/MS48_NSHM2023_Faults/FeatureServer/0",
+   "license": "Public domain (USGS)",
+   "retrieved_at": "2026-12-12"
+  },
+  "floor_plans": {
+   "title": "CubiCasa5K (Kalervo et al. 2019), Zenodo record 2613548",
+   "dataset_id": "zenodo:2613548",
+   "url": "https://zenodo.org/records/2613548",
+   "license": "CC BY-NC-SA 4.0",
+   "retrieved_at": "2026-12-12"
+  },
+  "footprints": {
+   "title": "Building Footprints (DataSF; 2010 LiDAR-derived city 3D model)",
+   "dataset_id": "ynuv-fyni",
+   "url": "https://data.sf.gov/d/ynuv-fyni",
+   "license": "ODC PDDL",
+   "retrieved_at": "2026-12-12"
+  },
+  "permits": {
+   "title": "Building Permits, DBI legacy system (DataSF) and PermitSF Permitting Data (DataSF)",
+   "dataset_id": "i98e-djp9 + tyz3-vt28",
+   "url": "https://data.sf.gov/d/i98e-djp9",
+   "license": "ODC PDDL",
+   "retrieved_at": "2026-12-12"
+  },
+  "soft_story": {
+   "title": "Soft-Story Properties (DataSF)",
+   "dataset_id": "beah-shgi",
+   "url": "https://data.sf.gov/d/beah-shgi",
+   "license": "ODC PDDL",
+   "retrieved_at": "2026-12-12"
+  },
+  "streets": {
+   "title": "Streets - Active and Retired (DataSF)",
+   "dataset_id": "3psu-pn9h",
+   "url": "https://data.sf.gov/d/3psu-pn9h",
+   "license": "ODC PDDL",
+   "retrieved_at": "2026-12-12"
+  },
+  "usgs_design_maps": {
+   "title": "USGS Seismic Design Web Service, ASCE 41-13 BSE-2N, Site Class B",
+   "dataset_id": "designmaps/asce41-13",
+   "url": "https://earthquake.usgs.gov/ws/designmaps/asce41-13.html",
+   "license": "Public domain (USGS)",
+   "retrieved_at": "2026-12-12"
+  },
+  "vs30": {
+   "title": "USGS California Vs30 map, Thompson (2018) v2.0 2022, doi:10.5066/F7JQ108S (served by CGS)",
+   "dataset_id": "CGS/MS48_Vs30_ShearWaveVelocity2022",
+   "url": "https://gis.conservation.ca.gov/server/rest/services/CGS/MS48_Vs30_ShearWaveVelocity2022/ImageServer",
+   "license": "Public domain (USGS)",
+   "retrieved_at": "2026-12-12"
+  }
+ }
+}
