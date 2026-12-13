@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "event",
+    "station",
+    "component",
+    "source_title",
+    "source_url",
+    "retrieved_at",
+    "dt_s",
+    "units",
+    "pga_g",
+    "accel"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station": {
+      "type": "string",
+      "minLength": 1
+    },
+    "component": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_url": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retrieved_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dt_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "units": {
+      "const": "g"
+    },
+    "pga_g": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "accel": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "number"
+      }
+    }
+  }
+}

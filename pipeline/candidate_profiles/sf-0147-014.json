@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "id": "sf-0147-014",
+  "address": "1416 POWELL ST, SAN FRANCISCO CA",
+  "demo_role": "extra",
+  "fields": {
+    "block_lot": {
+      "value": "0147014",
+      "provenance": "documented",
+      "source_id": "assessor_roll",
+      "source_record_url": "https://data.sfgov.org/resource/wv5m-vpq2.json?%24where=block%3D%270147%27+AND+lot%3D%27014%27+AND+closed_roll_year%3D%272025%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": null,
+      "note": null
+    },
+    "year_built": {
+      "value": 1907,
+      "provenance": "documented",
+      "source_id": "assessor_roll",
+      "source_record_url": "https://data.sfgov.org/resource/wv5m-vpq2.json?%24where=block%3D%270147%27+AND+lot%3D%27014%27+AND+closed_roll_year%3D%272025%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": null,
+      "note": null
+    },
+    "stories": {
+      "value": 3,
+      "provenance": "documented",
+      "source_id": "assessor_roll",
+      "source_record_url": "https://data.sfgov.org/resource/wv5m-vpq2.json?%24where=block%3D%270147%27+AND+lot%3D%27014%27+AND+closed_roll_year%3D%272025%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": null,
+      "note": null
+    },
+    "units": {
+      "value": 8,
+      "provenance": "documented",
+      "source_id": "assessor_roll",
+      "source_record_url": "https://data.sfgov.org/resource/wv5m-vpq2.json?%24where=block%3D%270147%27+AND+lot%3D%27014%27+AND+closed_roll_year%3D%272025%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": null,
+      "note": null
+    },
+    "use": {
+      "value": "Multi-Family Residential",
+      "provenance": "documented",
+      "source_id": "assessor_roll",
+      "source_record_url": "https://data.sfgov.org/resource/wv5m-vpq2.json?%24where=block%3D%270147%27+AND+lot%3D%27014%27+AND+closed_roll_year%3D%272025%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": null,
+      "note": null
+    },
+    "construction_class": {
+      "value": "D",
+      "provenance": "documented",
+      "source_id": "assessor_roll",
+      "source_record_url": "https://data.sfgov.org/resource/wv5m-vpq2.json?%24where=block%3D%270147%27+AND+lot%3D%27014%27+AND+closed_roll_year%3D%272025%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": null,
+      "note": "Raw assessor code; material mapping requires a verified codebook."
+    },
+    "floor_area_m2": {
+      "value": 924.38485,
+      "provenance": "derived",
+      "source_id": "assessor_roll",
+      "source_record_url": "https://data.sfgov.org/resource/wv5m-vpq2.json?%24where=block%3D%270147%27+AND+lot%3D%27014%27+AND+closed_roll_year%3D%272025%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": "spec \u00a74.4.7: assessor ft\u00b2 \u00d7 0.092903",
+      "note": null
+    },
+    "soft_story_listed": {
+      "value": true,
+      "provenance": "documented",
+      "source_id": "soft_story",
+      "source_record_url": "https://data.sfgov.org/resource/beah-shgi.json?%24where=block%3D%270147%27+AND+lot+in+%28%27014%27%2C%2714%27%29&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:56:54.997176+00:00",
+      "rule": null,
+      "note": "Program inclusion is not a safety finding; absence is only absence from this snapshot."
+    },
+    "soft_story_tier": {
+      "value": 4,
+      "provenance": "documented",
+      "source_id": "soft_story",
+      "source_record_url": "https://data.sfgov.org/resource/beah-shgi.json?%24where=block%3D%270147%27+AND+lot+in+%28%27014%27%2C%2714%27%29&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:56:54.997176+00:00",
+      "rule": null,
+      "note": null
+    },
+    "soft_story_status": {
+      "value": "Non-Compliant",
+      "provenance": "documented",
+      "source_id": "soft_story",
+      "source_record_url": "https://data.sfgov.org/resource/beah-shgi.json?%24where=block%3D%270147%27+AND+lot+in+%28%27014%27%2C%2714%27%29&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:56:54.997176+00:00",
+      "rule": null,
+      "note": null
+    },
+    "seismic_permits": {
+      "value": [
+        {
+          "permit_number": "201509157040",
+          "type": "additions alterations or repairs",
+          "description": "soft story retrofit per sfbc chapter 34b. 2012 iebc appendix a-4. seismic retrofit. ada upgrade @ the entry on ground floor only. ** maher: compliance with ordinance no# 155-13 not required **",
+          "status": "expired",
+          "filed_date": "2015-09-15T14:57:02.000",
+          "completed_date": null,
+          "url": "https://data.sfgov.org/resource/i98e-djp9.json?%24where=block%3D%270147%27+AND+lot%3D%27014%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+          "source_id": "permits"
+        },
+        {
+          "permit_number": "202009244918",
+          "type": "additions alterations or repairs",
+          "description": "revision to pa 201509157040. revised shear wall at grid line e.",
+          "status": "expired",
+          "filed_date": "2020-09-24T12:24:49.000",
+          "completed_date": null,
+          "url": "https://data.sfgov.org/resource/i98e-djp9.json?%24where=block%3D%270147%27+AND+lot%3D%27014%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+          "source_id": "permits"
+        }
+      ],
+      "provenance": "documented",
+      "source_id": "permits",
+      "source_record_url": "https://data.sfgov.org/resource/i98e-djp9.json?%24where=block%3D%270147%27+AND+lot%3D%27014%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:56:58.274023+00:00",
+      "rule": null,
+      "note": "Both DBI legacy and PermitSF queried; each item retains its source. Keyword matches require review."
+    },
+    "retrofit_status": {
+      "value": "none_found",
+      "provenance": "derived",
+      "source_id": "soft_story",
+      "source_record_url": "https://data.sfgov.org/resource/beah-shgi.json?%24where=block%3D%270147%27+AND+lot+in+%28%27014%27%2C%2714%27%29&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:56:54.997176+00:00",
+      "rule": "spec \u00a74.4.1; soft-story status + both permit systems",
+      "note": "none_found means not found in the checked sources; no conclusion about unrecorded work."
+    },
+    "footprint": {
+      "value": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -122.410254904,
+              37.797927661
+            ],
+            [
+              -122.410172441,
+              37.797939503
+            ],
+            [
+              -122.410160756,
+              37.797879862
+            ],
+            [
+              -122.410141974,
+              37.797882174
+            ],
+            [
+              -122.410153629,
+              37.797941671
+            ],
+            [
+              -122.410047426,
+              37.79795421
+            ],
+            [
+              -122.410042356,
+              37.797928284
+            ],
+            [
+              -122.410063416,
+              37.797925693
+            ],
+            [
+              -122.41004173,
+              37.797814994
+            ],
+            [
+              -122.410031892,
+              37.797816207
+            ],
+            [
+              -122.410025489,
+              37.797784184
+            ],
+            [
+              -122.410138585,
+              37.797768837
+            ],
+            [
+              -122.410139991,
+              37.797776239
+            ],
+            [
+              -122.410223243,
+              37.797765976
+            ],
+            [
+              -122.410230158,
+              37.797801278
+            ],
+            [
+              -122.410241552,
+              37.797799865
+            ],
+            [
+              -122.410241655,
+              37.797800388
+            ],
+            [
+              -122.410244544,
+              37.797800029
+            ],
+            [
+              -122.410256233,
+              37.797859313
+            ],
+            [
+              -122.41024187,
+              37.797861096
+            ],
+            [
+              -122.410254904,
+              37.797927661
+            ]
+          ],
+          [
+            [
+              -122.410151261,
+              37.797835081
+            ],
+            [
+              -122.410143343,
+              37.797794687
+            ],
+            [
+              -122.410133518,
+              37.797795895
+            ],
+            [
+              -122.410125162,
+              37.797796923
+            ],
+            [
+              -122.410133073,
+              37.797837321
+            ],
+            [
+              -122.410151261,
+              37.797835081
+            ]
+          ]
+        ]
+      },
+      "provenance": "documented",
+      "source_id": "footprints",
+      "source_record_url": "https://data.sfgov.org/resource/ynuv-fyni.json?%24where=mblr%3D%27SF0147014%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:57:08.703532+00:00",
+      "rule": null,
+      "note": "1 matching footprint rows; ambiguous geometry stays null."
+    },
+    "height_m": {
+      "value": 11.75,
+      "provenance": "documented",
+      "source_id": "footprints",
+      "source_record_url": "https://data.sfgov.org/resource/ynuv-fyni.json?%24where=mblr%3D%27SF0147014%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:57:08.703532+00:00",
+      "rule": null,
+      "note": "LiDAR median height, not surveyed story height."
+    },
+    "code_level": {
+      "value": "pre",
+      "provenance": "derived",
+      "source_id": "assessor_roll",
+      "source_record_url": "https://data.sfgov.org/resource/wv5m-vpq2.json?%24where=block%3D%270147%27+AND+lot%3D%27014%27+AND+closed_roll_year%3D%272025%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": "spec \u00a74.4.4: year thresholds 1941/1975; completed retrofit raises one level",
+      "note": null
+    },
+    "structural_system": {
+      "value": null,
+      "provenance": "default",
+      "source_id": "project_rules",
+      "source_record_url": "https://github.com/rithamreddy/aftershock/blob/main/.plans/spec.md",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": "Unresolved source integration; no value assumed",
+      "note": "Not available; excluded from release."
+    },
+    "hazus_type": {
+      "value": null,
+      "provenance": "default",
+      "source_id": "project_rules",
+      "source_record_url": "https://github.com/rithamreddy/aftershock/blob/main/.plans/spec.md",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": "Unresolved source integration; no value assumed",
+      "note": "Not available; excluded from release."
+    },
+    "vs30_mps": {
+      "value": null,
+      "provenance": "default",
+      "source_id": "project_rules",
+      "source_record_url": "https://github.com/rithamreddy/aftershock/blob/main/.plans/spec.md",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": "Unresolved source integration; no value assumed",
+      "note": "Not available; excluded from release."
+    },
+    "site_class": {
+      "value": null,
+      "provenance": "default",
+      "source_id": "project_rules",
+      "source_record_url": "https://github.com/rithamreddy/aftershock/blob/main/.plans/spec.md",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": "Unresolved source integration; no value assumed",
+      "note": "Not available; excluded from release."
+    },
+    "liquefaction_zone": {
+      "value": null,
+      "provenance": "default",
+      "source_id": "project_rules",
+      "source_record_url": "https://github.com/rithamreddy/aftershock/blob/main/.plans/spec.md",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": "Unresolved source integration; no value assumed",
+      "note": "Not available; excluded from release."
+    },
+    "landslide_zone": {
+      "value": null,
+      "provenance": "default",
+      "source_id": "project_rules",
+      "source_record_url": "https://github.com/rithamreddy/aftershock/blob/main/.plans/spec.md",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": "Unresolved source integration; no value assumed",
+      "note": "Not available; excluded from release."
+    },
+    "nearest_fault": {
+      "value": null,
+      "provenance": "default",
+      "source_id": "project_rules",
+      "source_record_url": "https://github.com/rithamreddy/aftershock/blob/main/.plans/spec.md",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": "Unresolved source integration; no value assumed",
+      "note": "Not available; excluded from release."
+    },
+    "floor_plans": {
+      "value": null,
+      "provenance": "default",
+      "source_id": "project_rules",
+      "source_record_url": "https://github.com/rithamreddy/aftershock/blob/main/.plans/spec.md",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "rule": "Unresolved source integration; no value assumed",
+      "note": "Not available; excluded from release."
+    }
+  },
+  "sources": {
+    "assessor_roll": {
+      "title": "Assessor Historical Secured Property Tax Rolls",
+      "url": "https://data.sfgov.org/d/wv5m-vpq2",
+      "dataset_id": "wv5m-vpq2",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+      "license": {
+        "name": "Open Data Commons Public Domain Dedication and License",
+        "termsLink": "http://opendatacommons.org/licenses/pddl/1.0/"
+      },
+      "queries": [
+        {
+          "url": "https://data.sfgov.org/resource/wv5m-vpq2.json?%24where=1%3D1&%24order=year&%24limit=1000&%24offset=0&%24select=max%28closed_roll_year%29+as+year",
+          "retrieved_at": "2026-12-12T22:56:44.476955+00:00",
+          "sha256": "75d4d7f7e4fa79b2d64a68bf2c824d7d5c4143868b963b9d61bfeeab9b4361f9"
+        },
+        {
+          "url": "https://data.sfgov.org/resource/wv5m-vpq2.json?%24where=block%3D%270147%27+AND+lot%3D%27014%27+AND+closed_roll_year%3D%272025%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+          "retrieved_at": "2026-12-12T22:56:51.810571+00:00",
+          "sha256": "96bc2b50d7149802b6e98006cb120ffe8240f4ddb6829740beeca169a46fc66a"
+        }
+      ]
+    },
+    "soft_story": {
+      "title": "Soft-Story Properties",
+      "url": "https://data.sfgov.org/d/beah-shgi",
+      "dataset_id": "beah-shgi",
+      "retrieved_at": "2026-12-12T22:56:54.997176+00:00",
+      "license": {
+        "name": "Open Data Commons Public Domain Dedication and License",
+        "termsLink": "http://opendatacommons.org/licenses/pddl/1.0/"
+      },
+      "queries": [
+        {
+          "url": "https://data.sfgov.org/resource/beah-shgi.json?%24where=block%3D%270147%27+AND+lot+in+%28%27014%27%2C%2714%27%29&%24order=%3Aid&%24limit=1000&%24offset=0",
+          "retrieved_at": "2026-12-12T22:56:54.997176+00:00",
+          "sha256": "ab3705ec5d466ec36448ed91e49c0ca6afc1435caa0ea8adcbc9a1fa6b8aa1ec"
+        }
+      ]
+    },
+    "permits": {
+      "title": "Building Permits",
+      "url": "https://data.sfgov.org/d/i98e-djp9",
+      "dataset_id": "i98e-djp9",
+      "retrieved_at": "2026-12-12T22:56:58.274023+00:00",
+      "license": {
+        "name": "Open Data Commons Public Domain Dedication and License",
+        "termsLink": "http://opendatacommons.org/licenses/pddl/1.0/"
+      },
+      "queries": [
+        {
+          "url": "https://data.sfgov.org/resource/i98e-djp9.json?%24where=block%3D%270147%27+AND+lot%3D%27014%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+          "retrieved_at": "2026-12-12T22:56:58.274023+00:00",
+          "sha256": "9d90a63489239d394aa47e0cdf501d80d284bb33bb3c2027e7b46ca31326fb1f"
+        }
+      ]
+    },
+    "permits_new": {
+      "title": "PermitSF Permitting Data",
+      "url": "https://data.sfgov.org/d/tyz3-vt28",
+      "dataset_id": "tyz3-vt28",
+      "retrieved_at": "2026-12-12T22:57:05.541774+00:00",
+      "license": {
+        "name": "Open Data Commons Public Domain Dedication and License",
+        "termsLink": "http://opendatacommons.org/licenses/pddl/1.0/"
+      },
+      "queries": [
+        {
+          "url": "https://data.sfgov.org/resource/tyz3-vt28.json?%24where=parcel_number%3D%270147014%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+          "retrieved_at": "2026-12-12T22:57:05.541774+00:00",
+          "sha256": "d3a8189b7b5b6483c1a35854f527314109ae8dafec516a903e6896ddf3ad1ab1"
+        }
+      ]
+    },
+    "footprints": {
+      "title": "Building Footprints",
+      "url": "https://data.sfgov.org/d/ynuv-fyni",
+      "dataset_id": "ynuv-fyni",
+      "retrieved_at": "2026-12-12T22:57:08.703532+00:00",
+      "license": {
+        "name": "Open Data Commons Public Domain Dedication and License",
+        "termsLink": "http://opendatacommons.org/licenses/pddl/1.0/"
+      },
+      "queries": [
+        {
+          "url": "https://data.sfgov.org/resource/ynuv-fyni.json?%24where=mblr%3D%27SF0147014%27&%24order=%3Aid&%24limit=1000&%24offset=0",
+          "retrieved_at": "2026-12-12T22:57:08.703532+00:00",
+          "sha256": "2791a11494c4b61b4c1c5d465b7c7f673347fb6e44cb1dd02082d9bb88c2accd"
+        }
+      ]
+    },
+    "project_rules": {
+      "title": "AFTERSHOCK spec: unresolved inputs",
+      "url": "https://github.com/rithamreddy/aftershock/blob/main/.plans/spec.md",
+      "dataset_id": "project-spec-v2",
+      "retrieved_at": "2026-12-12T22:56:51.810571+00:00"
+    }
+  }
+}

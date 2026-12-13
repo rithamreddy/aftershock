@@ -1,0 +1,73 @@
+{
+  "release_ready": false,
+  "release_errors": [
+    "Exactly 8 reviewed buildings required",
+    "sf-0093-010: unresolved footprint",
+    "sf-0093-010: unresolved floor_plans",
+    "sf-0093-010: unresolved structural_system",
+    "sf-0093-010: unresolved site_class",
+    "Exactly one hero_unretrofitted required",
+    "Exactly one hero_retrofitted required",
+    "Exactly one hero_modern required"
+  ],
+  "sources": {
+    "022117a394b5f46c00b834361576776436feafe3afedec144bb0430309cdba85": {
+      "retrieved_at": "2026-12-12T22:40:25.822807+00:00",
+      "sha256": "f65c6e26dd81b1eff19ed885b26efce4cc4fecc77a029e294413e53e2365c126",
+      "url": "https://data.sfgov.org/api/views/wv5m-vpq2.json"
+    },
+    "434bdce06017a1c5a0f84b73c14259eaa423e729f5475d51229665eac7343735": {
+      "retrieved_at": "2026-12-12T22:40:26.062317+00:00",
+      "sha256": "898d6015c0eb7451770f5bb11fec6c8af282b4be2952bdbd69f7e8b82699b65e",
+      "url": "https://data.sfgov.org/api/views/beah-shgi.json"
+    },
+    "47b547c841aab13436cc4788843aa991c0c55b5a0cd224ebcf1affeb6b0d8489": {
+      "retrieved_at": "2026-12-12T22:40:26.318171+00:00",
+      "sha256": "bd368266f5b5b4a731c1112492c9667e170dd4e4a3c675a6347d8ce9eaaf4b42",
+      "url": "https://data.sfgov.org/api/views/i98e-djp9.json"
+    },
+    "8e0e2183bad9a062b1f71d131ed5525ab67bb8019ca935154c7b0d8daa4f2a7e": {
+      "retrieved_at": "2026-12-12T22:40:26.567582+00:00",
+      "sha256": "960235c847362dfe48b712e54d8c49ffca380aaba0479d35682026faa0a2e739",
+      "url": "https://data.sfgov.org/api/views/tyz3-vt28.json"
+    },
+    "285bec315e4c9e9344393672649995bff7b14e15a9fb4cdda94ebf6c19db6237": {
+      "retrieved_at": "2026-12-12T22:40:33.918130+00:00",
+      "sha256": "f9bbf2d5c2b1a0531e0594bd475107fa1e3c4ddbb2ad670cdfccede50033f057",
+      "url": "https://data.sfgov.org/api/views/ynuv-fyni.json"
+    },
+    "83bee59c24fd1874404e0717c835e67256e7173614a94ab7630cae239d08a82e": {
+      "retrieved_at": "2026-12-12T22:40:37.080052+00:00",
+      "sha256": "75d4d7f7e4fa79b2d64a68bf2c824d7d5c4143868b963b9d61bfeeab9b4361f9",
+      "url": "https://data.sfgov.org/resource/wv5m-vpq2.json?%24where=1%3D1&%24order=year&%24limit=1000&%24offset=0&%24select=max%28closed_roll_year%29+as+year"
+    },
+    "a4a9e414aa043bc6bff55bfbf0a4d94ae9e064dcd48cf919a7d98d25e8f2d740": {
+      "retrieved_at": "2026-12-12T22:40:44.454091+00:00",
+      "sha256": "c1269e4758202b2edeac0ae36ef23f8590d05cf4703bf01c079aefcdf33c131f",
+      "url": "https://data.sfgov.org/resource/wv5m-vpq2.json?%24where=block%3D%270093%27+AND+lot%3D%27010%27+AND+closed_roll_year%3D%272025%27&%24order=%3Aid&%24limit=1000&%24offset=0"
+    },
+    "471619aefa8ca4f4d7397c94e10d9fd7514bf6d55982f5f585646ca45aa6ed4b": {
+      "retrieved_at": "2026-12-12T22:40:47.773404+00:00",
+      "sha256": "32a8666589e8ba1a12f9fd87e684acf3bed3c8b8b317050864cc6c25252b18ae",
+      "url": "https://data.sfgov.org/resource/beah-shgi.json?%24where=block%3D%270093%27+AND+lot+in+%28%27010%27%2C%2710%27%29&%24order=%3Aid&%24limit=1000&%24offset=0"
+    },
+    "288d1d353539edfb9600316146b3090c22d1a8da783fc66c9be9dbf4e18b222f": {
+      "retrieved_at": "2026-12-12T22:40:51.003301+00:00",
+      "sha256": "da628e8300a177ccf571cf98eedcbe8f1ada753de9b3f7a4a5ecc269168512cd",
+      "url": "https://data.sfgov.org/resource/i98e-djp9.json?%24where=block%3D%270093%27+AND+lot%3D%27010%27&%24order=%3Aid&%24limit=1000&%24offset=0"
+    },
+    "e6807b6d15f02ab5f445070dd6817b6e72dc6e9c5e942ec32ff2b1d3acb89242": {
+      "retrieved_at": "2026-12-12T22:38:35.495080+00:00",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "url": "https://data.sfgov.org/resource/tyz3-vt28.json?%24where=parcel_number%3D%270093010%27&%24order=%3Aid&%24limit=1000&%24offset=0"
+    },
+    "72d8e1a993f600cc3d105791a91db7d259a49e04a1aff2bcd6862e7c6eff72a8": {
+      "retrieved_at": "2026-12-12T22:40:59.182791+00:00",
+      "sha256": "b8d5f5582517ac25ecee83cd5547e8bb87e6c5b488d7d388d4a0ed5023f0bec0",
+      "url": "https://data.sfgov.org/resource/ynuv-fyni.json?%24where=mblr%3D%27SF0093010%27&%24order=%3Aid&%24limit=1000&%24offset=0"
+    }
+  },
+  "buildings": {
+    "sf-0093-010": "9e35b56e6b2a70d29d9cd2557e6191f131b5520134dc649c5254f802ed13f654"
+  }
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "sf-0041-004",
+    "address": "2231 POWELL ST, SAN FRANCISCO CA",
+    "stories": 2,
+    "footprint_available": true,
+    "retrofit_status": "in_progress"
+  },
+  {
+    "id": "sf-0044-018",
+    "address": "653 BAY ST, SAN FRANCISCO CA",
+    "stories": 2,
+    "footprint_available": true,
+    "retrofit_status": "in_progress"
+  },
+  {
+    "id": "sf-0045-010C",
+    "address": "2560 HYDE ST, SAN FRANCISCO CA",
+    "stories": 2,
+    "footprint_available": true,
+    "retrofit_status": "in_progress"
+  },
+  {
+    "id": "sf-0050-006A",
+    "address": "31 HOUSTON ST, SAN FRANCISCO CA",
+    "stories": 2,
+    "footprint_available": true,
+    "retrofit_status": "in_progress"
+  },
+  {
+    "id": "sf-0052-022",
+    "address": "2258 MASON ST , SAN FRANCISCO CA",
+    "stories": 3,
+    "footprint_available": false,
+    "retrofit_status": "none_found"
+  },
+  {
+    "id": "sf-0073-022",
+    "address": "819 LOMBARD ST, SAN FRANCISCO CA",
+    "stories": 3,
+    "footprint_available": false,
+    "retrofit_status": "none_found"
+  },
+  {
+    "id": "sf-0074-043",
+    "address": "2150 TAYLOR ST, SAN FRANCISCO CA",
+    "stories": 2,
+    "footprint_available": true,
+    "retrofit_status": "in_progress"
+  },
+  {
+    "id": "sf-0076-027A",
+    "address": "559 LOMBARD ST, SAN FRANCISCO CA",
+    "stories": 3,
+    "footprint_available": false,
+    "retrofit_status": "none_found"
+  },
+  {
+    "id": "sf-0088-006",
+    "address": "1601 GRANT AV, SAN FRANCISCO CA",
+    "stories": 3,
+    "footprint_available": true,
+    "retrofit_status": "none_found"
+  },
+  {
+    "id": "sf-0089-001",
+    "address": "1763 STOCKTON ST, SAN FRANCISCO CA",
+    "stories": 3,
+    "footprint_available": true,
+    "retrofit_status": "completed"
+  },
+  {
+    "id": "sf-0090-004",
+    "address": "1841 POWELL ST, SAN FRANCISCO CA",
+    "stories": 3,
+    "footprint_available": true,
+    "retrofit_status": "completed"
+  },
+  {
+    "id": "sf-0103-039",
+    "address": "1539 GRANT AV, SAN FRANCISCO CA",
+    "stories": 3,
+    "footprint_available": false,
+    "retrofit_status": "completed"
+  },
+  {
+    "id": "sf-0121-002",
+    "address": "1011 UNION ST, SAN FRANCISCO CA",
+    "stories": 2,
+    "footprint_available": true,
+    "retrofit_status": "in_progress"
+  },
+  {
+    "id": "sf-0130-012",
+    "address": "2 EMERY LN, SAN FRANCISCO CA",
+    "stories": 3,
+    "footprint_available": true,
+    "retrofit_status": "in_progress"
+  },
+  {
+    "id": "sf-0145-010",
+    "address": "534 BROADWAY , SAN FRANCISCO CA",
+    "stories": 3,
+    "footprint_available": true,
+    "retrofit_status": "completed"
+  },
+  {
+    "id": "sf-0145-011",
+    "address": "550 BROADWAY , SAN FRANCISCO CA",
+    "stories": 3,
+    "footprint_available": true,
+    "retrofit_status": "in_progress"
+  },
+  {
+    "id": "sf-0145-043",
+    "address": "511 VALLEJO ST, SAN FRANCISCO CA",
+    "stories": 3,
+    "footprint_available": true,
+    "retrofit_status": "in_progress"
+  },
+  {
+    "id": "sf-0146-015",
+    "address": "1334 STOCKTON ST, SAN FRANCISCO CA",
+    "stories": 3,
+    "footprint_available": true,
+    "retrofit_status": "in_progress"
+  },
+  {
+    "id": "sf-0147-004",
+    "address": "1319 STOCKTON ST, SAN FRANCISCO CA",
+    "stories": 3,
+    "footprint_available": true,
+    "retrofit_status": "completed"
+  },
+  {
+    "id": "sf-0147-014",
+    "address": "1416 POWELL ST, SAN FRANCISCO CA",
+    "stories": 3,
+    "footprint_available": true,
+    "retrofit_status": "none_found"
+  }
+]

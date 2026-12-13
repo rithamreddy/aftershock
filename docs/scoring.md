@@ -1,0 +1,19 @@
+# Computation and limitations
+
+This implements the computational path of `.plans/spec.md` §§5.1–5.5. The output is a project screening index, not a validated probability of collapse or a structural safety assessment.
+
+Mass: floor weight (kPa) × 1000 × per-story area (m²) / 9.81, with 0.75 roof multiplier. Floor weights (wood 1.2, concrete 7, URM 9 kPa), period coefficients, 3 m fallback height and stiffness multipliers are project defaults from §5.1. Independent engineering citations for these assumptions are still required before release; none is represented as an observed building property. Unsupported weights require an explicit override.
+
+Uniform stiffness is calibrated using the lowest eigenvalue of M^(-1/2) K M^(-1/2). Representative wall-density multipliers are applied afterward, so the final soft-story model can have a longer period than the original target. Rayleigh damping matches the requested ratio in the first two modes; the single-mode case uses mass-proportional damping. Newmark average acceleration uses beta=1/4, gamma=1/2, dt=.005 s, zero initial displacement/velocity and equilibrium initial acceleration. The effective matrix is factored once. Peak drift uses every integration step; display arrays are sampled at .02 s.
+
+## Published table provenance
+
+- [FEMA P-154 third edition](https://www.fema.gov/sites/default/files/2020-07/fema_earthquakes_rapid-visual-screening-of-buildings-for-potential-seismic-hazards-a-handbook-third-edition-fema-p-154.pdf): Appendix B HIGH seismicity Level 1 form, and Table 2-3 printed p2-20 for UBC benchmark years. W1, W1A, W2, S1, C1, URM score rows are transcribed in `tables.ts`. Steel 1995 is a conservative project year proxy for the 1994 emergency provisions, not verified evidence that a building used them. Retrofit completion as post-benchmark and program inclusion as severe irregularity are project proxies. This is not a completed professional P-154 survey.
+- [Hazus Earthquake Technical Manual 4.2](https://www.fema.gov/sites/default/files/2020-10/fema_hazus_earthquake_technical_manual_4-2.pdf): Tables 5-12, 5-13 and 5-15, printed pp5-38–40 and 5-43. The engine uses the inter-story drift columns, not spectral displacement columns. W1/W2, S1L/M, C1L/M are supported. W1A→W1 is the project's approximation. Beta=.6 is the spec's simplification, not the published per-type spectral-displacement dispersion.
+- [FEMA P1050-1 (2015)](https://www.fema.gov/sites/default/files/2020-07/fema_nehrp-seismic-provisions-new-buildings_p-1050-1_2015.pdf#page=53): Table 11.4-1, printed p15 / PDF p53, provides site factors. It takes short-period spectral acceleration Ss. Passing target PGA follows the spec's simplified approach and is not code-compliant site-response analysis. E above .75 is rejected because this source requires site-specific analysis. The spec does not identify an ASCE edition; this implementation records its selected published table explicitly.
+
+Damage-state exceedance: Φ(log(drift/median)/.6). Zero drift produces zero exceedance. The governing story maximizes extensive exceedance. Score = round(100 × (.5 × clamp(1−S/3,0,1) + .5 × P(extensive+))). This blend has not been empirically calibrated. The low/moderate/high/very-high tier labels describe this index only.
+
+Sensitivity ranges are project exploration settings: default floor weight ±25%, default story height 2.5–3.5 m, missing-plan stiffness ratio .15–1, and hypothetical retrofit off/on where no retrofit was found. They are not confidence intervals. `runAll` computes the top three swings. Calling `score` alone produces the score with no reruns because its contract does not include the ground-motion record.
+
+Unknown mandatory model inputs throw `DataGapError`. No production synthetic records are included. See `backend-status.md` for unresolved acceptance requirements.

@@ -1,3 +1,24 @@
+# Backend implementation (spec v2)
+
+The current build target is [`.plans/spec.md`](.plans/spec.md): an offline Python data pipeline and browser TypeScript engine. The original prototype documentation is retained below.
+
+**Status: implementation in progress, not release-ready.** See [backend status](docs/backend-status.md), [source register](docs/data-sources.md), [method](docs/scoring.md), and [validation](docs/validation.md). One real candidate profile is generated; missing source integrations remain explicit nulls and the release gate rejects it.
+
+```sh
+uv sync --project pipeline --python 3.12 --locked
+uv run --project pipeline python -m aftershock_pipeline.build --ids-file pipeline/demo_ids.txt
+# After the first fetch, reproduce from the cache without network:
+uv run --project pipeline python -m aftershock_pipeline.build --ids-file pipeline/demo_ids.txt --offline
+uv run --project pipeline pytest pipeline/tests -q
+npm ci --prefix apps/web
+npm run typecheck --prefix apps/web
+npm test --prefix apps/web
+```
+
+Add `--release` to enforce the prepared dataset requirements; this currently fails intentionally. No API keys are needed for the implemented DataSF reads. The cache is local and gitignored. The generated manifest records queries, retrieval times and hashes. No server, accounts, or runtime source fetches are introduced.
+
+---
+
 # AFTERSHOCK
 
 Blind Spot Hackathon 24-hour prototype. A public-record building profile for one

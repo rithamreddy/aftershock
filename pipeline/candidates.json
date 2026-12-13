@@ -1,0 +1,1460 @@
+[
+  {
+    "block": "0041",
+    "lot": "004",
+    "address": "2231 POWELL ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0044",
+    "lot": "018",
+    "address": "653 BAY ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0045",
+    "lot": "010C",
+    "address": "2560 HYDE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0050",
+    "lot": "006A",
+    "address": "31 HOUSTON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0052",
+    "lot": "022",
+    "address": "483 FRANCISCO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0052",
+    "lot": "022",
+    "address": "2258 MASON ST , SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0073",
+    "lot": "022",
+    "address": "819 LOMBARD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0074",
+    "lot": "043",
+    "address": "2150 TAYLOR ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0076",
+    "lot": "027A",
+    "address": "559 LOMBARD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0088",
+    "lot": "006",
+    "address": "1601 GRANT AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0089",
+    "lot": "001",
+    "address": "1763 STOCKTON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0090",
+    "lot": "004",
+    "address": "1841 POWELL ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0103",
+    "lot": "039",
+    "address": "1539 GRANT AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0121",
+    "lot": "002",
+    "address": "1011 UNION ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0130",
+    "lot": "012",
+    "address": "2 EMERY LN, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0145",
+    "lot": "010",
+    "address": "534 BROADWAY , SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0145",
+    "lot": "011",
+    "address": "550 BROADWAY , SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0145",
+    "lot": "043",
+    "address": "511 VALLEJO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0146",
+    "lot": "015",
+    "address": "1334 STOCKTON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0147",
+    "lot": "004",
+    "address": "1319 STOCKTON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0147",
+    "lot": "014",
+    "address": "1416 POWELL ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0150",
+    "lot": "035",
+    "address": "1 FLORENCE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0181",
+    "lot": "005A",
+    "address": "1319 MASON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0182",
+    "lot": "011",
+    "address": "1152 JACKSON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0187",
+    "lot": "003",
+    "address": "1445 LEAVENWORTH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0187",
+    "lot": "034",
+    "address": "1315 JACKSON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0212",
+    "lot": "028",
+    "address": "1067 WASHINGTON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0212",
+    "lot": "030",
+    "address": "1055 WASHINGTON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0217",
+    "lot": "020",
+    "address": "1575 WASHINGTON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0219",
+    "lot": "017",
+    "address": "1485 CLAY ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0220",
+    "lot": "034",
+    "address": "1335 CLAY ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0248",
+    "lot": "014",
+    "address": "1102 HYDE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0248",
+    "lot": "025",
+    "address": "1451 SACRAMENTO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0249",
+    "lot": "017",
+    "address": "1430 LARKIN ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0252",
+    "lot": "016",
+    "address": "1040 LEAVENWORTH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0278",
+    "lot": "001",
+    "address": "965 HYDE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0278",
+    "lot": "009",
+    "address": "1234 LARKIN ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0436E",
+    "lot": "001",
+    "address": "1601 BEACH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0453",
+    "lot": "003B",
+    "address": "910 BAY ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0463A",
+    "lot": "020",
+    "address": "3440 PIERCE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0479",
+    "lot": "009D",
+    "address": "3010 Franklin ST, SAN FRANCISCO CA",
+    "status": "Newly Added"
+  },
+  {
+    "block": "0480",
+    "lot": "003C",
+    "address": "1450 CHESTNUT ST, SAN FRANCISCO CA",
+    "status": "Newly Added"
+  },
+  {
+    "block": "0489",
+    "lot": "021",
+    "address": "2386 LOMBARD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0490",
+    "lot": "003",
+    "address": "2230 LOMBARD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0497",
+    "lot": "002",
+    "address": "2915 Franklin ST, SAN FRANCISCO CA",
+    "status": "Newly Added"
+  },
+  {
+    "block": "0497",
+    "lot": "004",
+    "address": "1506 Lombard ST, SAN FRANCISCO CA",
+    "status": "Newly Added"
+  },
+  {
+    "block": "0499",
+    "lot": "001",
+    "address": "1207 CHESTNUT ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0499",
+    "lot": "009",
+    "address": "2850 VAN NESS AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0514",
+    "lot": "012",
+    "address": "2340 FILBERT ST, SAN FRANCISCO CA",
+    "status": "Newly Added"
+  },
+  {
+    "block": "0524",
+    "lot": "009",
+    "address": "2401 LARKIN ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0530",
+    "lot": "044",
+    "address": "1843 FILBERT ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0534",
+    "lot": "035",
+    "address": "2227 Filbert ST, SAN FRANCISCO CA",
+    "status": "Newly Added"
+  },
+  {
+    "block": "0551",
+    "lot": "005",
+    "address": "1600 VALLEJO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0551",
+    "lot": "015",
+    "address": "2420 FRANKLIN ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0578",
+    "lot": "005",
+    "address": "2405 OCTAVIA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0589",
+    "lot": "016",
+    "address": "2412 Webster ST, SAN FRANCISCO CA",
+    "status": "Newly Added"
+  },
+  {
+    "block": "0604",
+    "lot": "019",
+    "address": "2380 WASHINGTON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0604",
+    "lot": "028",
+    "address": "2275 JACKSON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0606",
+    "lot": "002",
+    "address": "2443 FILLMORE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0622",
+    "lot": "009",
+    "address": "1750 SACRAMENTO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0623",
+    "lot": "005",
+    "address": "1870 SACRAMENTO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0637",
+    "lot": "019",
+    "address": "2315 SACRAMENTO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0649",
+    "lot": "013",
+    "address": "1808 OCTAVIA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0673",
+    "lot": "007",
+    "address": "1570 SUTTER ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0774",
+    "lot": "013",
+    "address": "1028 STEINER ST , SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0807",
+    "lot": "007",
+    "address": "552 HAYES ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0808",
+    "lot": "043",
+    "address": "465 GROVE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0820",
+    "lot": "004",
+    "address": "618 FELL ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0824",
+    "lot": "006B",
+    "address": "530 SCOTT ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0839",
+    "lot": "006",
+    "address": "201 OCTAVIA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0842",
+    "lot": "025",
+    "address": "651 OAK ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0845",
+    "lot": "029",
+    "address": "957 OAK ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0852",
+    "lot": "026",
+    "address": "200 ROSE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0918",
+    "lot": "006",
+    "address": "2249 BEACH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0934",
+    "lot": "007",
+    "address": "1 RICHARDSON AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0935",
+    "lot": "003",
+    "address": "2524 LOMBARD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "0938",
+    "lot": "018",
+    "address": "2525 LOMBARD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1009",
+    "lot": "010",
+    "address": "3434 SACRAMENTO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1024",
+    "lot": "006B",
+    "address": "2908 CALIFORNIA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1036",
+    "lot": "037",
+    "address": "2 PARKER AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1046",
+    "lot": "001",
+    "address": "3001 PINE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1055",
+    "lot": "010",
+    "address": "2750 SUTTER ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1062",
+    "lot": "034",
+    "address": "168 PALM AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1069",
+    "lot": "016",
+    "address": "2828 GEARY BL, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1069",
+    "lot": "045",
+    "address": "2882 GEARY BL, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1089",
+    "lot": "023",
+    "address": "140 COOK ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1126",
+    "lot": "012",
+    "address": "1948 EDDY ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1129",
+    "lot": "012A",
+    "address": "1860 TURK ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1156",
+    "lot": "016",
+    "address": "1670 MCALLISTER ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1169",
+    "lot": "011",
+    "address": "2390 FULTON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1179",
+    "lot": "018",
+    "address": "718 BRODERICK ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1181",
+    "lot": "012A",
+    "address": "1250 Grove ST, SAN FRANCISCO CA",
+    "status": "Newly Added"
+  },
+  {
+    "block": "1181",
+    "lot": "014",
+    "address": "1270 GROVE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1181",
+    "lot": "016",
+    "address": "738 DIVISADERO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1186",
+    "lot": "009D",
+    "address": "1753 FULTON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1200",
+    "lot": "001A",
+    "address": "555 Broderick ST, SAN FRANCISCO CA",
+    "status": "Newly Added"
+  },
+  {
+    "block": "1204",
+    "lot": "022",
+    "address": "412 BRODERICK ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1205",
+    "lot": "024",
+    "address": "360 BAKER ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1209",
+    "lot": "033",
+    "address": "829 MASONIC AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1212",
+    "lot": "012",
+    "address": "2050 FELL ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1222",
+    "lot": "012",
+    "address": "1456 PAGE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1222",
+    "lot": "013",
+    "address": "1458 PAGE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1226",
+    "lot": "020",
+    "address": "410 SHRADER ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1226",
+    "lot": "038",
+    "address": "400 SHRADER ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1234",
+    "lot": "005",
+    "address": "1200 HAIGHT ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1259",
+    "lot": "029",
+    "address": "845 WALLER ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1269",
+    "lot": "151",
+    "address": "150 DOWNEY ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1270",
+    "lot": "038",
+    "address": "816 ASHBURY ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1351",
+    "lot": "016",
+    "address": "87 07TH AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1371",
+    "lot": "024",
+    "address": "4950 CALIFORNIA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1371",
+    "lot": "026",
+    "address": "174 12TH AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1380",
+    "lot": "022",
+    "address": "190 21ST AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1383",
+    "lot": "015",
+    "address": "175 23RD AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1402",
+    "lot": "049",
+    "address": "360 32ND AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1404",
+    "lot": "040",
+    "address": "322 30TH AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1414",
+    "lot": "021",
+    "address": "1828 CLEMENT ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1418",
+    "lot": "026",
+    "address": "290 16TH AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1423",
+    "lot": "044",
+    "address": "4845 CALIFORNIA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1437",
+    "lot": "033",
+    "address": "320 06TH AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1459",
+    "lot": "009",
+    "address": "6340 GEARY BL, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1530",
+    "lot": "028",
+    "address": "410 15TH AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1533",
+    "lot": "040",
+    "address": "404 12TH AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1537",
+    "lot": "011",
+    "address": "455 07TH AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1542",
+    "lot": "041",
+    "address": "414 03RD AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1557",
+    "lot": "011",
+    "address": "577 14TH AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1581",
+    "lot": "007G",
+    "address": "695 38TH AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1621",
+    "lot": "001",
+    "address": "2201 BALBOA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1690",
+    "lot": "037",
+    "address": "800 48TH AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1703",
+    "lot": "032",
+    "address": "1254 48TH AV, SAN FRANCISCO CA",
+    "status": "Newly Added"
+  },
+  {
+    "block": "1742",
+    "lot": "015B",
+    "address": "1285 08TH AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1744",
+    "lot": "004",
+    "address": "1223 06TH AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1747",
+    "lot": "002",
+    "address": "1209 03RD AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1752",
+    "lot": "011",
+    "address": "226 IRVING ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1755",
+    "lot": "013",
+    "address": "536 IRVING ST, SAN FRANCISCO CA",
+    "status": "work Complete, CFC Issued"
+  },
+  {
+    "block": "1824",
+    "lot": "048",
+    "address": "2415 JUDAH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "1845",
+    "lot": "001",
+    "address": "301 JUDAH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2028",
+    "lot": "031",
+    "address": "1410 NORIEGA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2058",
+    "lot": "010A",
+    "address": "1443 NORIEGA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2350",
+    "lot": "001G",
+    "address": "2300 22ND AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2379",
+    "lot": "048",
+    "address": "2485 46TH AV, SAN FRANCISCO CA",
+    "status": "Newly Added"
+  },
+  {
+    "block": "2611",
+    "lot": "033",
+    "address": "76 DIVISADERO ST, SAN FRANCISCO CA",
+    "status": "work Complete, CFC Issued"
+  },
+  {
+    "block": "2612",
+    "lot": "037",
+    "address": "101 BUENA VISTA TR, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2629",
+    "lot": "037",
+    "address": "1000 ASHBURY ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2629A",
+    "lot": "027",
+    "address": "400 UPPER TR, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2659",
+    "lot": "036",
+    "address": "297 CORBETT AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2696",
+    "lot": "040",
+    "address": "642 CASTRO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2696",
+    "lot": "041",
+    "address": "648 CASTRO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2719B",
+    "lot": "004",
+    "address": "120 GRAYSTONE TR, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2747",
+    "lot": "007",
+    "address": "30 GRAND VIEW AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2766",
+    "lot": "025A",
+    "address": "4321 21ST ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2769",
+    "lot": "041",
+    "address": "490 COLLINGWOOD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2831",
+    "lot": "005",
+    "address": "1246 CASTRO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2901B",
+    "lot": "016",
+    "address": "681 PORTOLA DR, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2901B",
+    "lot": "026",
+    "address": "691 PORTOLA DR, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "2979A",
+    "lot": "003",
+    "address": "334 CLAREMONT BL, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3532",
+    "lot": "043",
+    "address": "14 WOODWARD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3533",
+    "lot": "058",
+    "address": "183 DUBOCE AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3540",
+    "lot": "047",
+    "address": "145 HENRY ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3541",
+    "lot": "083",
+    "address": "69 HENRY ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3544",
+    "lot": "060",
+    "address": "235 CHURCH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3546",
+    "lot": "001",
+    "address": "300 VALENCIA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3548",
+    "lot": "021",
+    "address": "1391 NATOMA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3549",
+    "lot": "026",
+    "address": "1474 15TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3552",
+    "lot": "002",
+    "address": "1906 FOLSOM ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3552",
+    "lot": "014",
+    "address": "2874 16TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3552",
+    "lot": "042",
+    "address": "107 SHOTWELL ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3552",
+    "lot": "044",
+    "address": "1405 15TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3554",
+    "lot": "002",
+    "address": "1906 MISSION ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3554",
+    "lot": "012",
+    "address": "3032 16TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3558",
+    "lot": "013",
+    "address": "3436 16TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3560",
+    "lot": "010",
+    "address": "2260 MARKET ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3566",
+    "lot": "008",
+    "address": "372 DOLORES ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3568",
+    "lot": "001",
+    "address": "3107 16TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3568",
+    "lot": "039A",
+    "address": "3474 17TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3568",
+    "lot": "065",
+    "address": "3133 16TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3576",
+    "lot": "113",
+    "address": "659 VALENCIA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3581",
+    "lot": "034",
+    "address": "461 NOE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3583",
+    "lot": "059",
+    "address": "577 CASTRO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3589",
+    "lot": "005",
+    "address": "2230 MISSION ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3589",
+    "lot": "084",
+    "address": "3476 19TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3594",
+    "lot": "028",
+    "address": "3267 19TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3597",
+    "lot": "025",
+    "address": "3672 20TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3597",
+    "lot": "031A",
+    "address": "771 GUERRERO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3598",
+    "lot": "075",
+    "address": "3661 19th ST, SAN FRANCISCO CA",
+    "status": "Newly Added"
+  },
+  {
+    "block": "3608",
+    "lot": "010",
+    "address": "996 VALENCIA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3610",
+    "lot": "018",
+    "address": "3172 21ST ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3610",
+    "lot": "049",
+    "address": "3421 20TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3611",
+    "lot": "005",
+    "address": "2420 FOLSOM ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3612",
+    "lot": "019",
+    "address": "2954 21ST ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3612",
+    "lot": "073",
+    "address": "2400 HARRISON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3617",
+    "lot": "036",
+    "address": "69 HILL ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3630",
+    "lot": "016",
+    "address": "3724 23RD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3630",
+    "lot": "024",
+    "address": "165 CHATTANOOGA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3632",
+    "lot": "001",
+    "address": "1000 GUERRERO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3637",
+    "lot": "029",
+    "address": "2619 MISSION ST, SAN FRANCISCO CA",
+    "status": "work Complete, CFC Issued"
+  },
+  {
+    "block": "3640",
+    "lot": "061",
+    "address": "3025 23RD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3640",
+    "lot": "062",
+    "address": "3019 23RD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3650",
+    "lot": "049",
+    "address": "1165 CHURCH ST , SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3652",
+    "lot": "046",
+    "address": "3864 24TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3653",
+    "lot": "016",
+    "address": "442 ELIZABETH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3726",
+    "lot": "025",
+    "address": "1068 HOWARD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3728",
+    "lot": "045",
+    "address": "770 NATOMA ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3731",
+    "lot": "003",
+    "address": "226 06TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3731",
+    "lot": "019",
+    "address": "1040 FOLSOM ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3731",
+    "lot": "062A",
+    "address": "53 MOSS ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3732",
+    "lot": "124",
+    "address": "201 06TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3753",
+    "lot": "008",
+    "address": "372 05TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3759",
+    "lot": "010",
+    "address": "480 06TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "3762",
+    "lot": "011",
+    "address": "518 BRYANT ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "4031",
+    "lot": "024",
+    "address": "625 RHODE ISLAND ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "4043",
+    "lot": "003",
+    "address": "712 TENNESSEE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "4212",
+    "lot": "013",
+    "address": "2631 23RD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "4267",
+    "lot": "034",
+    "address": "2689 BRYANT ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "4273",
+    "lot": "011",
+    "address": "2774 BRYANT ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "4734",
+    "lot": "002",
+    "address": "1013 OAKDALE AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "4967",
+    "lot": "040",
+    "address": "6260 03RD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "5291",
+    "lot": "027",
+    "address": "4408 03RD ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "5425",
+    "lot": "001",
+    "address": "2512 QUINT ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "5501",
+    "lot": "060",
+    "address": "3341 CESAR CHAVEZ ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "5524",
+    "lot": "063",
+    "address": "3223 FOLSOM ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "5673",
+    "lot": "001",
+    "address": "300 COLERIDGE ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "5988",
+    "lot": "017",
+    "address": "300 HAMILTON ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6121",
+    "lot": "002",
+    "address": "2908 SAN BRUNO AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6346",
+    "lot": "012",
+    "address": "4901 MISSION ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6468A",
+    "lot": "001",
+    "address": "10 FLORENTINE AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6513",
+    "lot": "032",
+    "address": "1295 GUERRERO ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6518",
+    "lot": "019",
+    "address": "949 CAPP ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6522",
+    "lot": "040",
+    "address": "1101 TREAT AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6528",
+    "lot": "012A",
+    "address": "1076 CAPP ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6529",
+    "lot": "007",
+    "address": "2970 MISSION ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6551",
+    "lot": "019",
+    "address": "3860 26TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6569",
+    "lot": "015A",
+    "address": "3475 26TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6595",
+    "lot": "001A",
+    "address": "556 SAN JOSE AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6617",
+    "lot": "015",
+    "address": "156 29TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6634",
+    "lot": "030",
+    "address": "22 DAY ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6637",
+    "lot": "021",
+    "address": "1781 CHURCH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6637",
+    "lot": "038",
+    "address": "119 DAY ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6652",
+    "lot": "029",
+    "address": "471 30TH ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6655",
+    "lot": "047",
+    "address": "45 WHITNEY ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6656",
+    "lot": "019",
+    "address": "84 CHENERY ST, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6803",
+    "lot": "010",
+    "address": "10 CASTLE MANOR AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "6939",
+    "lot": "026",
+    "address": "210 JULES AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  },
+  {
+    "block": "7161",
+    "lot": "046",
+    "address": "3185 SAN JOSE AV, SAN FRANCISCO CA",
+    "status": "Non-Compliant"
+  }
+]
