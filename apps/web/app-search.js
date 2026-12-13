@@ -1,10 +1,13 @@
 /* AFTERSHOCK app-search.js — "Test on your building" state machine.
+
 States:
   A. Search — address input, debounced results, plan-status chips
   B. Processing — poll run status, pipeline rail
   C. Human review — plan viewer + geometry overlay + scale
   D. 3D model + shake — canvas visualization, seismograph, play/pause
+
 All fields carry provenance. No safety verdicts anywhere.
+
 API, $, toast are provided by app.js (loaded first) as window.app.API, window.$, window.app.toast.
 */
 
@@ -31,7 +34,7 @@ const searchState = {
 async function api(path, opts={}){
   const headers = {};
   if (opts.body && !(opts.body instanceof FormData)) headers["Content-Type"]="application/json";
-  const res = await fetch(window.app.API + path, { ...opts, headers });
+  const res = await fetch(path, { ...opts, headers });
   if (!res.ok){
     let detail = res.statusText;
     try { detail = (await res.json()).detail || detail; } catch(_){}
@@ -63,6 +66,33 @@ app.search = async function(q){
     window.$("noMatch").innerHTML = "<div class=\"no-match-icon\">&#128531;</div><h3>No matching San Francisco record found</h3><p>Try another address or upload a floor plan instead.</div>";
   }
 };
+
+function renderResults(results){
+  const container = window.$("resultsList");
+  container.innerHTML = "";
+  window.$("noMatch").style.display = results.length === 0 ? "block" : "none";
+
+  if (results.length === 0) return;
+
+  results.forEach(result => {
+    const el = document.createElement("div");
+    el.className = "result-item";
+    el.dataset.id = result.id || "";
+    el.dataset.address = result.address || "";
+    el.innerHTML = `
+      <div class="result-info">
+        <div class="result-addr">${escapeHtml(result.address)}</div>
+        <div class="result-detail">
+          Block ${result.block || "—"} · Lot ${result.lot || "—"} ·
+          ${result.stories || "?"} stories · ${result.year_built || "?"} built
+        </div>
+      </div>
+      <span class="result-chip result-chip--${result.soft_story ? "documented" : "noplan"}">${result.soft_story ? ("Soft-story: " + result.soft_story.status) : "No plan — upload"}</span>
+    `;
+    el.onclick = () => app.selectResult(result);
+    container.appendChild(el);
+  });
+}
 
 app.selectResult = function(result){
   searchState.selectedResult = result;
@@ -520,7 +550,7 @@ window.addEventListener("DOMContentLoaded", function(){
 
   // Add sample address buttons below the input
   const inputContainer = input.parentElement;
-  
+
   const sampleBtn1 = document.createElement("button");
   sampleBtn1.className = "btn btn--small";
   sampleBtn1.textContent = "1000 Filbert St";
@@ -528,7 +558,7 @@ window.addEventListener("DOMContentLoaded", function(){
     input.value = "1000 Filbert St";
     app.search("1000 Filbert St");
   };
-  
+
   const sampleBtn2 = document.createElement("button");
   sampleBtn2.className = "btn btn--small";
   sampleBtn2.textContent = "1407 Francisco St";
