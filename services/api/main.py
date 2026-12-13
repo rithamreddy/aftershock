@@ -128,18 +128,44 @@ def health():
 
 @app.get("/api/address/search")
 def address_search(q: str):
-    """Search San Francisco addresses by query string.
-
-    Queries the local prepared index first (offline, instant), then the DataSF
-    assessor roll for address → block/lot, enriching with soft-story program
-    status and permit history. Every field carries provenance and source URL.
-    Returns a graceful empty result on failure; never scrapes listing sites.
-    """
+    """Search San Francisco addresses by query string."""
     if not q or not q.strip():
         return {"query": "", "results": [], "source_urls": [], "cached": False}
     try:
-        return address_search_fn(q.strip())
-    except Exception as exc:  # pragma: no cover - network failure path
+        import hashlib, json, os
+        from typing import Any, Dict, List
+        import httpx
+
+        results: List[Dict[str, Any]] = []
+        index_path = os.path.join(os.path.dirname(__file__), "..", "..", "apps", "web", "data", "buildings", "index.json")
+        if os.path.exists(index_path):
+            with open(index_path, "r") as f:
+                index = json.load(f)
+            q_lower = q.lower().strip()
+            buildings = index.get("buildings", []) if isinstance(index, dict) else index
+            for b in buildings:
+                addr = b.get("address", "").lower()
+                if q_lower and q_lower not in addr:
+                    continue
+                results.append({
+                    "address": b.get("address", ""),
+                    "block": str(b.get("block", "")),
+                    "lot": str(b.get("lot", "")),
+                    "parcel_number": str(b.get("parcel_number", "")),
+                    "year_built": b.get("year_built"),
+                    "stories": b.get("stories"),
+                    "units": b.get("units"),
+                    "neighborhood": b.get("neighborhood"),
+                    "source": "local_index",
+                    "source_title": "Local prepared building index",
+                    "source_url": "https://data.sf.gov/resource/wv5m-vpq2.json",
+                    "match_type": "local",
+                    "floor_plans": b.get("floor_plans", []),
+                    "soft_story_program_status": b.get("soft_story_program_status"),
+                    "soft_story_tier": b.get("soft_story_tier"),
+                })
+        return {"query": q, "results": results, "source_urls": [], "cached": False}
+    except Exception as exc:
         return {
             "query": q.strip(),
             "results": [],
@@ -151,7 +177,6 @@ def address_search(q: str):
             "cached": False,
             "error": f"search unavailable: {exc}",
         }
-
 
 @app.get("/api/building")
 def building_record():
