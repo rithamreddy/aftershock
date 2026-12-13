@@ -158,3 +158,5 @@ footer{border-top:1px solid #E6E5E3;padding:28px 0;color:#6F6E69;font-size:13px}
 .calc .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;font:13px 'Geist Mono',monospace;color:#2C2C2B}
 .calc .flow span{padding:6px 12px;border:1px solid #E6E5E3;border-radius:999px;background:#F7F7F7}
 .calc .flow i{font-style:normal;color:#6F6E69}
+.stage .doc rect.p{fill:#fff;stroke:#2C2C2B;stroke-width:1}
+.stage .doc text{font:500 7.5px 'Geist Mono',monospace;fill:#2C2C2B}
