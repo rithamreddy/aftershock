@@ -210,3 +210,10 @@ html, body { overflow-x: clip; }
   .ledger td.src, .ledger thead th:nth-child(3) { display: none; }
   .ledger td.num { white-space: normal; }
 }
+
+/* level datums beside the line drawing */
+.datum { position: absolute; left: 0; top: 0; transform: translate(0, -50%); display: flex; align-items: center; gap: 8px; font: 500 11px var(--mono); letter-spacing: .08em; color: #8B919A; white-space: nowrap; opacity: 0; transition: opacity .4s; }
+.datum::before { content: ''; width: 28px; height: 1px; background: #5B6270; }
+.datum.show { opacity: 1; }
+.datum.red { color: #FF6B6D; }
+.datum.red::before { background: rgba(255, 77, 79, .6); }
