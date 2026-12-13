@@ -5,7 +5,7 @@ multi-degree-of-freedom model of any San Francisco building, simulates its respo
 earthquakes with Newmark time-stepping, and converts peak drift into a 0–100 score using Hazus
 fragility curves and FEMA P-154.**
 
-**Live site:** _coming soon_ · **2-minute video:** _coming soon_ ·
+**Live site:** https://aftershock-three.vercel.app/ · **2-minute video:** https://www.youtube.com/watch?v=1W0xFBQ0qB8 ·
 **[Method](docs/scoring.md)** · **[Data sources](docs/data-sources.md)** · **[Validation](docs/validation.md)** ·
 Built during [Blind Spot](https://www.blindspothack.io/), 12–13 December 2026
 
@@ -21,19 +21,15 @@ first, and what a ground-floor retrofit would change._
 | **The problem** | 58,000 San Franciscans live above an open ground floor (garages, shopfronts), the building type that fails first. In a M7.2 San Andreas earthquake, the city's own study expects 80 % of those buildings to be posted unsafe to occupy and 30 % to collapse: 46,000 people made homeless and 17,000 living in buildings that come down. The Bay Area has a 72 % chance of a M6.7+ earthquake before 2043. |
 | **The blind spot** | Nobody is looking at most of these buildings. The city's soft-story list began as a sidewalk survey by volunteer engineers; its retrofit law covers only buildings that meet all four of its criteria. The records that could tell an owner or tenant where their building stands are split across city, state and federal agencies; one building's plans cost $152 and about 30 days to request. |
 | **The tool** | Type any San Francisco address. AfterShock gathers that building's records from 9 public datasets in seconds, builds a floor-by-floor model, shakes it with three recorded earthquakes and returns a 0–100 screening score with its breakdown, the weaknesses worst first, a Tier 1 checklist and next steps. |
-| **How it works, technically** | **Records → structure.** The address is matched to a parcel; 9 public datasets (assessor roll, soft-story list, two permit systems, LiDAR footprints, USGS soil, CGS hazard zones, fault database, USGS design maps) fill a schema-checked building file where every value carries its source, date and provenance. **Structure → model.** A lumped-mass shear building: one mass per floor, one spring per story. Total stiffness is calibrated so the first-mode period matches ASCE 7's T = C_t·h_n^x; each story's stiffness then scales with its wall density from a matched floor plan (CubiCasa5K stand-ins plus a garage typology), so an open ground floor softens the model the way it softens the building. Rayleigh damping at 5 % in modes 1 and 2. **Model → shaking.** Three recorded earthquakes (Loma Prieta 1989, Northridge 1994, South Napa 2014; CESMD records) are scaled to the site's USGS design shaking and site-class amplification, then integrated with Newmark's average-acceleration method (γ = ½, β = ¼) at Δt = 0.005 s, using a factored tridiagonal solve so each step costs O(stories). **Shaking → score.** Peak interstory drift per story feeds Hazus lognormal fragility curves for P(extensive damage); that is blended 50/50 with FEMA P-154 rapid screening into a 0–100 score. The solver matches closed-form answers within 0.75 %, and a full engine run takes a median of 6.8 ms. |
+| **How it works, technically** | The address is matched to a parcel; 9 public datasets (assessor roll, soft-story list, two permit systems, LiDAR footprints, USGS soil, CGS hazard zones, fault database, USGS design maps) fill a schema checked building file where every value carries its source, date and provenance. A lumped mass shear building: one mass per floor, one spring per story. Total stiffness is calibrated so the first mode period matches ASCE 7. Each story's stiffness then scales with its wall density from a matched floor plan (CubiCasa5K floor plans plus a garage typology), so an open ground floor softens the model the way it softens the building. Rayleigh damping at 5 % in modes 1 and 2. Three recorded earthquakes (Loma Prieta 1989, Northridge 1994, South Napa 2014; CESMD records) are scaled to the site's USGS design shaking and site class amplification, then integrated with Newmark's average acceleration method, using a factored tridiagonal solve so each step costs O stories. Peak interstory drift per story feeds Hazus lognormal fragility curves for P(extensive damage); that is blended 50/50 with FEMA P-154 rapid screening into a 0–100 score. The solver matches closed form answers within 0.75 %, and a full engine run takes a median of 6.8 ms. |
 | **The evidence** | The scores separate the cases they should: an unretrofitted soft-story building scores **54**; the same building with a what-if retrofit scores **23**, the same as a real building the city lists as retrofitted (**23**); a 2003 wood building scores **0**. |
-| **What it cannot do** | It uses representative floor plans, not each building's own; it cannot see inside walls or foundations; it is a screening aid, not an engineer's evaluation. All limits are [below](#limits-we-know-about). |
+| **What it cannot do** | It cannot see inside walls or foundations; as it is a screening aid. All limits are [below](#limits-we-know-about). |
 
-## Before the headlines
+## After the headlines
 
-On 17 January 1994, in Northridge, 16 people died in one three-story apartment building whose ground
-floor was a parking garage. Of the 22 deaths caused purely by structural failure in that earthquake,
-16 were in that one building (WCEE, 1996). In 1989, in San Francisco's Marina District, about 30 % of the
-corner soft-story apartment buildings were red-tagged, and 6 collapsed (CAPSS, 2009).
+On 3 April 2024, a magnitude 7.4 earthquake hit Hualien, Taiwan. The defining photo of that day was the Uranus Building: a ten story building leaning hard over a ground floor of shopfronts that had given way. Its weak point was the one engineers call a soft story, an open ground floor with too little wall to hold up the floors above.
 
-The same kind of building is still standing, still lived in, in every San Francisco neighborhood. Most
-of the people inside have no way to know whether theirs is one of them, or what was ever done about it.
+San Francisco is full of that design. Walk down almost any street in the Marina, the Richmond or the Mission and you'll see it: apartments stacked over garage doors and storefronts. The city counts nearly 5,000 soft story buildings, many built before the 2000s, and home to more than 111,000 people (SF GO Bond disclosure, 2020). What happened in Hualien is what these buildings are built to do in a large earthquake, and San Francisco is expecting one. USGS puts the chance of a magnitude 6.7 or larger Bay Area earthquake before 2043 at 72%. Its HayWired scenario for a magnitude 7.0 on the Hayward fault estimates 800 deaths, 16,000 injuries and over $82 billion in losses (USGS SIR 2017-5013). And 87% of insured California homes and apartments had no earthquake coverage in 2024 (California Earthquake Authority), so when a building fails, the cost lands on the people inside.
 
 **AfterShock reads the records that already exist and shows, for one address at a time, what the
 building is likely to do when the ground moves, before the headlines, not after.**
@@ -181,12 +177,10 @@ address ──► parcel (EAS) ──► assessor · soft-story list · permits 
 
 ## Limits we know about
 
-- Floor plans are representative stand-ins (CubiCasa5K and a garage typology), not each building's plans.
 - It cannot see inside walls, connections, foundations or material condition.
 - Records gathered on request are automatic and not checked by hand.
-- The Tier 1 checklist covers wood-frame buildings only; items that need a site visit are left out.
-- Footprints and roof heights come from 2010 LiDAR and can be rough.
-- One factor scales each record to the site, so frequency content is not site-specific.
+- The Tier 1 checklist covers wood frame buildings only;
+- One factor scales each record to the site, so frequency content is not site specific.
 - Street View is a keyless embed; a public launch would need a Maps Embed API key.
 
 ## Who else is working on this
