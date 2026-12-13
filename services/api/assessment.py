@@ -22,6 +22,18 @@ G = 9.80665
 FT_PER_M = 3.28084
 N_PER_LB = 4.44822
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "apps", "web", "data")
+# buildings built on request from public records (services/api/ondemand.py); not in git
+ONDEMAND_DIR = os.path.abspath(os.environ.get("AFTERSHOCK_ONDEMAND_DIR") or
+                               os.path.join(os.path.dirname(__file__), "..", "..", "data", "ondemand"))
+
+
+def building_file(building_id: str) -> Optional[str]:
+    """Path of a prepared building file, else of an on-demand one, else None."""
+    for folder in (os.path.join(DATA_DIR, "buildings"), ONDEMAND_DIR):
+        path = os.path.join(folder, f"{building_id}.json")
+        if os.path.exists(path):
+            return path
+    return None
 
 SEISMIC_WEIGHT_KPA = 2.0  # assumed, ~42 psf of floor area incl. walls and finishes
 DRIFT_LIMIT_PCT = 4.0  # P-807 load-drift curves reach zero strength by 4% drift
@@ -630,7 +642,10 @@ WOOD_TYPES = {"W1", "W1A", "W2"}
 
 @lru_cache(maxsize=64)
 def assess_building(building_id: str, added_plywood_m: float = 0.0) -> Dict:
-    with open(os.path.join(DATA_DIR, "buildings", f"{building_id}.json")) as fh:
+    path = building_file(building_id)
+    if not path:
+        raise FileNotFoundError(building_id)
+    with open(path) as fh:
         b = json.load(fh)
     f = b["fields"]
     val = lambda k: (f.get(k) or {}).get("value")

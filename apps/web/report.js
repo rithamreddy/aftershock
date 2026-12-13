@@ -105,16 +105,27 @@ function render(A, b, S) {
     $("cnt").textContent = `${t.counts.NC} not met · ${t.counts.U} unknown · ${t.counts.C} met`;
     $("chk").innerHTML = ["NC", "U", "C"].flatMap((s) => t.items.filter((i) => i.status === s)).map((i) => `<tr><td>${esc(i.item)}</td><td><span class="st ${i.status}">${L[i.status]}</span></td><td><small>${esc(i.status === "U" ? i.requirement : i.basis)}</small></td><td><small>${EV[i.evidence] || ""}</small></td></tr>`).join("");
   } else document.querySelector(".chk").hidden = true;
-  $("scope").textContent = A.scope + (A.applicable ? " Floor plans are representative stand-ins; wall finishes and floor weights are assumed." : "");
+  const onDemand = /^Built on request/.test(b.generated_by?.selection_reason || "");
+  $("scope").textContent = A.scope + (A.applicable ? " Floor plans are representative stand-ins; wall finishes and floor weights are assumed." : "")
+    + (onDemand ? ` Records for this address were gathered automatically on ${b.generated_by.built_at} and not checked by hand.` : "");
 }
 
 (async () => {
   try {
     const load = BUILDINGS[`./data/buildings/${id}.json`];
-    if (!load) throw new Error(`No prepared data for ${id}.`);
+    let b;
+    if (load) b = await load();
+    else {
+      // not prepared: the backend gathers the public records now (a few seconds the first time)
+      $("msg").textContent = "Gathering public records for this address…";
+      const r = await fetch(`/api/buildings/${encodeURIComponent(id)}`);
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || `The records service answered ${r.status}.`);
+      b = await r.json();
+      $("msg").textContent = "Running the screening…";
+    }
     const res = await fetch(`/api/assessment/${encodeURIComponent(id)}`);
     if (!res.ok) throw new Error(`The assessment service answered ${res.status}.`);
-    const [A, b] = await Promise.all([res.json(), load()]);
+    const A = await res.json();
     render(A, b, await screeningScore(b));
     $("msg").hidden = true;
     $("report").hidden = false;
