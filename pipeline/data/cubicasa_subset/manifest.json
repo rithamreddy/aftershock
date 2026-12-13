@@ -1,0 +1,402 @@
+[
+ {
+  "plan_id": "17",
+  "original_path": "cubicasa5k/high_quality/17/model.svg",
+  "area_m2": 51.48,
+  "aspect": 1.302,
+  "scale_m_per_px": 0.0099962,
+  "scale_labels": 22,
+  "walls": 17,
+  "selected_because": "coverage: area 40-60 m2, aspect 1.3-1.7"
+ },
+ {
+  "plan_id": "59",
+  "original_path": "cubicasa5k/high_quality_architectural/59/model.svg",
+  "area_m2": 166.41,
+  "aspect": 1.194,
+  "scale_m_per_px": 0.0100065,
+  "scale_labels": 54,
+  "walls": 55,
+  "selected_because": "coverage: area 130-170 m2, aspect 1.0-1.3"
+ },
+ {
+  "plan_id": "103",
+  "original_path": "cubicasa5k/high_quality/103/model.svg",
+  "area_m2": 69.8,
+  "aspect": 4.69,
+  "scale_m_per_px": 0.0099983,
+  "scale_labels": 14,
+  "walls": 21,
+  "selected_because": "best match for sf-0481-001 (1x4 grid, unit 57 m2, aspect 7.46)"
+ },
+ {
+  "plan_id": "1245",
+  "original_path": "cubicasa5k/high_quality/1245/model.svg",
+  "area_m2": 92.72,
+  "aspect": 1.419,
+  "scale_m_per_px": 0.0099958,
+  "scale_labels": 24,
+  "walls": 23,
+  "selected_because": "hand-checked parser fixture (tests/test_floorplans.py)"
+ },
+ {
+  "plan_id": "1318",
+  "original_path": "cubicasa5k/high_quality/1318/model.svg",
+  "area_m2": 95.48,
+  "aspect": 1.252,
+  "scale_m_per_px": 0.0100009,
+  "scale_labels": 24,
+  "walls": 28,
+  "selected_because": "hand-checked parser fixture (tests/test_floorplans.py)"
+ },
+ {
+  "plan_id": "1321",
+  "original_path": "cubicasa5k/high_quality_architectural/1321/model.svg",
+  "area_m2": 169.21,
+  "aspect": 1.356,
+  "scale_m_per_px": 0.0100032,
+  "scale_labels": 44,
+  "walls": 34,
+  "selected_because": "coverage: area 130-170 m2, aspect 1.3-1.7"
+ },
+ {
+  "plan_id": "1514",
+  "original_path": "cubicasa5k/high_quality/1514/model.svg",
+  "area_m2": 36.75,
+  "aspect": 1.632,
+  "scale_m_per_px": 0.0100006,
+  "scale_labels": 18,
+  "walls": 11,
+  "selected_because": "coverage: area 20-40 m2, aspect 1.3-1.7"
+ },
+ {
+  "plan_id": "1595",
+  "original_path": "cubicasa5k/high_quality_architectural/1595/model.svg",
+  "area_m2": 126.22,
+  "aspect": 2.643,
+  "scale_m_per_px": 0.010001,
+  "scale_labels": 28,
+  "walls": 25,
+  "selected_because": "coverage: area 100-130 m2, aspect 2.5-99"
+ },
+ {
+  "plan_id": "2526",
+  "original_path": "cubicasa5k/high_quality/2526/model.svg",
+  "area_m2": 52.43,
+  "aspect": 1.256,
+  "scale_m_per_px": 0.0100011,
+  "scale_labels": 22,
+  "walls": 16,
+  "selected_because": "coverage: area 40-60 m2, aspect 1.0-1.3"
+ },
+ {
+  "plan_id": "3099",
+  "original_path": "cubicasa5k/high_quality_architectural/3099/model.svg",
+  "area_m2": 94.8,
+  "aspect": 3.642,
+  "scale_m_per_px": 0.0099978,
+  "scale_labels": 20,
+  "walls": 17,
+  "selected_because": "best match for sf-0443a-015 (1x4 grid, unit 89 m2, aspect 3.73)"
+ },
+ {
+  "plan_id": "3733",
+  "original_path": "cubicasa5k/high_quality/3733/model.svg",
+  "area_m2": 63.85,
+  "aspect": 1.245,
+  "scale_m_per_px": 0.0100052,
+  "scale_labels": 16,
+  "walls": 17,
+  "selected_because": "best match for sf-1291-015 (1x2 grid, unit 64 m2, aspect 1.24)"
+ },
+ {
+  "plan_id": "3858",
+  "original_path": "cubicasa5k/high_quality/3858/model.svg",
+  "area_m2": 70.74,
+  "aspect": 1.188,
+  "scale_m_per_px": 0.0100028,
+  "scale_labels": 16,
+  "walls": 20,
+  "selected_because": "hand-checked parser fixture (tests/test_floorplans.py)"
+ },
+ {
+  "plan_id": "5094",
+  "original_path": "cubicasa5k/high_quality/5094/model.svg",
+  "area_m2": 86.73,
+  "aspect": 1.07,
+  "scale_m_per_px": 0.0100034,
+  "scale_labels": 12,
+  "walls": 14,
+  "selected_because": "best match for sf-3578-090 (1x2 grid, unit 87 m2, aspect 1.07)"
+ },
+ {
+  "plan_id": "5109",
+  "original_path": "cubicasa5k/high_quality_architectural/5109/model.svg",
+  "area_m2": 88.21,
+  "aspect": 1.116,
+  "scale_m_per_px": 0.0100124,
+  "scale_labels": 32,
+  "walls": 30,
+  "selected_because": "coverage: area 80-100 m2, aspect 1.0-1.3"
+ },
+ {
+  "plan_id": "5564",
+  "original_path": "cubicasa5k/high_quality_architectural/5564/model.svg",
+  "area_m2": 89.88,
+  "aspect": 1.835,
+  "scale_m_per_px": 0.0099998,
+  "scale_labels": 22,
+  "walls": 33,
+  "selected_because": "best match for sf-0537-001b (2x2 grid, unit 90 m2, aspect 1.82)"
+ },
+ {
+  "plan_id": "5742",
+  "original_path": "cubicasa5k/high_quality_architectural/5742/model.svg",
+  "area_m2": 52.01,
+  "aspect": 2.582,
+  "scale_m_per_px": 0.0099979,
+  "scale_labels": 24,
+  "walls": 17,
+  "selected_because": "coverage: area 40-60 m2, aspect 2.5-99"
+ },
+ {
+  "plan_id": "5844",
+  "original_path": "cubicasa5k/high_quality/5844/model.svg",
+  "area_m2": 90.19,
+  "aspect": 2.204,
+  "scale_m_per_px": 0.0099978,
+  "scale_labels": 18,
+  "walls": 17,
+  "selected_because": "best match for sf-0537-001b (1x4 grid, unit 90 m2, aspect 2.19)"
+ },
+ {
+  "plan_id": "6151",
+  "original_path": "cubicasa5k/high_quality_architectural/6151/model.svg",
+  "area_m2": 153.87,
+  "aspect": 5.216,
+  "scale_m_per_px": 0.0100003,
+  "scale_labels": 28,
+  "walls": 28,
+  "selected_because": "best match for sf-0621-008 (4x1 grid, unit 112 m2, aspect 9.36)"
+ },
+ {
+  "plan_id": "7763",
+  "original_path": "cubicasa5k/high_quality_architectural/7763/model.svg",
+  "area_m2": 85.84,
+  "aspect": 2.633,
+  "scale_m_per_px": 0.0099932,
+  "scale_labels": 20,
+  "walls": 27,
+  "selected_because": "best match for sf-1371-024 (4x1 grid, unit 85 m2, aspect 2.66)"
+ },
+ {
+  "plan_id": "8680",
+  "original_path": "cubicasa5k/high_quality/8680/model.svg",
+  "area_m2": 92.36,
+  "aspect": 1.786,
+  "scale_m_per_px": 0.0100006,
+  "scale_labels": 30,
+  "walls": 24,
+  "selected_because": "coverage: area 80-100 m2, aspect 1.7-2.5"
+ },
+ {
+  "plan_id": "9086",
+  "original_path": "cubicasa5k/high_quality_architectural/9086/model.svg",
+  "area_m2": 76.17,
+  "aspect": 1.538,
+  "scale_m_per_px": 0.0099981,
+  "scale_labels": 32,
+  "walls": 27,
+  "selected_because": "coverage: area 60-80 m2, aspect 1.3-1.7"
+ },
+ {
+  "plan_id": "9623",
+  "original_path": "cubicasa5k/colorful/9623/model.svg",
+  "area_m2": 61.08,
+  "aspect": 1.17,
+  "scale_m_per_px": 0.009992,
+  "scale_labels": 28,
+  "walls": 26,
+  "selected_because": "coverage: area 60-80 m2, aspect 1.0-1.3"
+ },
+ {
+  "plan_id": "9949",
+  "original_path": "cubicasa5k/high_quality/9949/model.svg",
+  "area_m2": 57.07,
+  "aspect": 1.845,
+  "scale_m_per_px": 0.0100009,
+  "scale_labels": 16,
+  "walls": 20,
+  "selected_because": "best match for sf-0481-001 (2x2 grid, unit 57 m2, aspect 1.86)"
+ },
+ {
+  "plan_id": "10706",
+  "original_path": "cubicasa5k/colorful/10706/model.svg",
+  "area_m2": 119.78,
+  "aspect": 1.81,
+  "scale_m_per_px": 0.0099954,
+  "scale_labels": 38,
+  "walls": 40,
+  "selected_because": "coverage: area 100-130 m2, aspect 1.7-2.5"
+ },
+ {
+  "plan_id": "11125",
+  "original_path": "cubicasa5k/high_quality_architectural/11125/model.svg",
+  "area_m2": 88.98,
+  "aspect": 1.574,
+  "scale_m_per_px": 0.0100082,
+  "scale_labels": 32,
+  "walls": 25,
+  "selected_because": "coverage: area 80-100 m2, aspect 1.3-1.7"
+ },
+ {
+  "plan_id": "11494",
+  "original_path": "cubicasa5k/high_quality_architectural/11494/model.svg",
+  "area_m2": 39.42,
+  "aspect": 1.122,
+  "scale_m_per_px": 0.0100083,
+  "scale_labels": 20,
+  "walls": 20,
+  "selected_because": "coverage: area 20-40 m2, aspect 1.0-1.3"
+ },
+ {
+  "plan_id": "11847",
+  "original_path": "cubicasa5k/high_quality/11847/model.svg",
+  "area_m2": 90.86,
+  "aspect": 2.781,
+  "scale_m_per_px": 0.0100085,
+  "scale_labels": 32,
+  "walls": 32,
+  "selected_because": "coverage: area 80-100 m2, aspect 2.5-99"
+ },
+ {
+  "plan_id": "12075",
+  "original_path": "cubicasa5k/high_quality_architectural/12075/model.svg",
+  "area_m2": 79.17,
+  "aspect": 2.535,
+  "scale_m_per_px": 0.0099776,
+  "scale_labels": 28,
+  "walls": 30,
+  "selected_because": "coverage: area 60-80 m2, aspect 2.5-99"
+ },
+ {
+  "plan_id": "12249",
+  "original_path": "cubicasa5k/high_quality_architectural/12249/model.svg",
+  "area_m2": 56.44,
+  "aspect": 2.142,
+  "scale_m_per_px": 0.0100059,
+  "scale_labels": 14,
+  "walls": 17,
+  "selected_because": "best match for sf-0481-001 (4x1 grid, unit 57 m2, aspect 2.15)"
+ },
+ {
+  "plan_id": "12769",
+  "original_path": "cubicasa5k/colorful/12769/model.svg",
+  "area_m2": 85.97,
+  "aspect": 2.451,
+  "scale_m_per_px": 0.0100055,
+  "scale_labels": 20,
+  "walls": 22,
+  "selected_because": "best match for sf-0220-034 (1x5 grid, unit 86 m2, aspect 2.49)"
+ },
+ {
+  "plan_id": "13419",
+  "original_path": "cubicasa5k/high_quality_architectural/13419/model.svg",
+  "area_m2": 110.94,
+  "aspect": 2.311,
+  "scale_m_per_px": 0.0099929,
+  "scale_labels": 26,
+  "walls": 29,
+  "selected_because": "best match for sf-0621-008 (2x2 grid, unit 112 m2, aspect 2.34)"
+ },
+ {
+  "plan_id": "13552",
+  "original_path": "cubicasa5k/high_quality_architectural/13552/model.svg",
+  "area_m2": 113.92,
+  "aspect": 1.669,
+  "scale_m_per_px": 0.0100194,
+  "scale_labels": 40,
+  "walls": 35,
+  "selected_because": "best match for sf-0621-008 (1x4 grid, unit 112 m2, aspect 1.71)"
+ },
+ {
+  "plan_id": "13635",
+  "original_path": "cubicasa5k/high_quality_architectural/13635/model.svg",
+  "area_m2": 89.37,
+  "aspect": 1.083,
+  "scale_m_per_px": 0.0099893,
+  "scale_labels": 22,
+  "walls": 20,
+  "selected_because": "best match for sf-0443a-015 (2x2 grid, unit 89 m2, aspect 1.07)"
+ },
+ {
+  "plan_id": "13644",
+  "original_path": "cubicasa5k/high_quality_architectural/13644/model.svg",
+  "area_m2": 84.66,
+  "aspect": 1.486,
+  "scale_m_per_px": 0.0100041,
+  "scale_labels": 24,
+  "walls": 42,
+  "selected_because": "best match for sf-1371-024 (2x2 grid, unit 85 m2, aspect 1.51)"
+ },
+ {
+  "plan_id": "13818",
+  "original_path": "cubicasa5k/high_quality_architectural/13818/model.svg",
+  "area_m2": 79.42,
+  "aspect": 1.951,
+  "scale_m_per_px": 0.0100062,
+  "scale_labels": 30,
+  "walls": 23,
+  "selected_because": "coverage: area 60-80 m2, aspect 1.7-2.5"
+ },
+ {
+  "plan_id": "14005",
+  "original_path": "cubicasa5k/high_quality_architectural/14005/model.svg",
+  "area_m2": 76.85,
+  "aspect": 4.398,
+  "scale_m_per_px": 0.010008,
+  "scale_labels": 28,
+  "walls": 22,
+  "selected_because": "best match for sf-0220-034 (5x1 grid, unit 86 m2, aspect 10.04)"
+ },
+ {
+  "plan_id": "14061",
+  "original_path": "cubicasa5k/high_quality/14061/model.svg",
+  "area_m2": 54.41,
+  "aspect": 1.807,
+  "scale_m_per_px": 0.0099887,
+  "scale_labels": 26,
+  "walls": 19,
+  "selected_because": "coverage: area 40-60 m2, aspect 1.7-2.5"
+ },
+ {
+  "plan_id": "14323",
+  "original_path": "cubicasa5k/high_quality/14323/model.svg",
+  "area_m2": 105.62,
+  "aspect": 1.238,
+  "scale_m_per_px": 0.0099957,
+  "scale_labels": 38,
+  "walls": 30,
+  "selected_because": "coverage: area 100-130 m2, aspect 1.0-1.3"
+ },
+ {
+  "plan_id": "14931",
+  "original_path": "cubicasa5k/colorful/14931/model.svg",
+  "area_m2": 36.49,
+  "aspect": 2.958,
+  "scale_m_per_px": 0.0099957,
+  "scale_labels": 14,
+  "walls": 10,
+  "selected_because": "coverage: area 20-40 m2, aspect 2.5-99"
+ },
+ {
+  "plan_id": "14938",
+  "original_path": "cubicasa5k/colorful/14938/model.svg",
+  "area_m2": 39.65,
+  "aspect": 1.721,
+  "scale_m_per_px": 0.0099827,
+  "scale_labels": 16,
+  "walls": 16,
+  "selected_because": "coverage: area 20-40 m2, aspect 1.7-2.5"
+ }
+]
