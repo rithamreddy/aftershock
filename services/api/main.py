@@ -149,6 +149,7 @@ def address_search(q: str):
                 if q_lower and q_lower not in addr:
                     continue
                 results.append({
+                    "building_id": b.get("id"),
                     "address": b.get("address", ""),
                     "block": str(b.get("block", "")),
                     "lot": str(b.get("lot", "")),
