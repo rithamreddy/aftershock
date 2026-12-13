@@ -1,0 +1,21 @@
+/* Site palette, light and dark. theme.js sets data-theme on <html>; logo colors are #0B0D10 and #FF4D4F. */
+:root{
+  --bg:#F9F8F7;--nav:rgba(249,248,247,.86);--surface:#FFFFFF;--box:#F2F1EE;--white:#FFFFFF;
+  --line:#E6E5E3;--line2:#CFCDC8;--ink:#2C2C2B;--ink-rgb:44 44 43;--on-ink:#F9F8F7;--mute:#6F6E69;--faint:#B9B7B1;
+  --acc:#D92D33;--acc-bg:#FCEAEA;--acc-soft:#F3C1C3;--panel:#2C2C2B;--bub:rgba(255,255,255,.78);
+  --t-hot-bg:#FDE7DC;--t-hot:#A33A08;--t-mod-bg:#FBF0D3;--t-mod:#7A5600;--t-ok-bg:#E3F2E5;--t-ok:#22702F;
+  --hot:#C2470A;--high:#f18a59;--ok:#2F9E44;--mod:#E0A100;--vhigh:#C92A2A;
+  color-scheme:light}
+:root[data-theme=dark]{
+  --bg:#0B0D10;--nav:rgba(11,13,16,.82);--surface:#14171C;--box:#1A1E24;--white:#14171C;
+  --line:#2A2F36;--line2:#3A4049;--ink:#ECEBE7;--ink-rgb:236 235 231;--on-ink:#0B0D10;--mute:#A3A29C;--faint:#5C636D;
+  --acc:#FF4D4F;--acc-bg:rgba(255,77,79,.14);--acc-soft:#5A2427;--panel:#1A1E24;--bub:rgba(20,23,28,.82);
+  --t-hot-bg:#3A1F12;--t-hot:#F08A5A;--t-mod-bg:#3A3010;--t-mod:#E8C35A;--t-ok-bg:#15301C;--t-ok:#6CCB7E;
+  --hot:#F08A5A;--ok:#4CC264;
+  color-scheme:dark}
+.theme-btn{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:2px;background:var(--surface);color:var(--ink);cursor:pointer;padding:0}
+.theme-btn:hover{border-color:var(--line2)}
+.theme-btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.theme-btn .sun,:root[data-theme=dark] .theme-btn .moon{display:none}
+:root[data-theme=dark] .theme-btn .sun{display:block}
+:root[data-theme=dark] img[src="/favicon.svg"]{border-radius:6px;box-shadow:0 0 0 1px #2A2F36}
