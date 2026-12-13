@@ -7,12 +7,10 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import katex from 'katex';
-import { Viewer } from '../viewer/viewer';
-import { Twin } from '../viewer/twin';
-import { Replay } from '../viewer/replay';
-import { getJSON, getPoints } from '../lib/data';
+import { Viewer, setGrid } from '../viewer/viewer';
+import { getJSON } from '../lib/data';
 import { h, pct, C } from '../lib/ui';
-import * as cine from '../cinematics';
+import { LineBuilding } from './linework';
 import { buildModel, simulate, fragility, score, stiffness, type Input, type Model, type Sim } from './engine';
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -59,29 +57,68 @@ v.controls.enablePan = false;
 v.controls.enableRotate = false; // the page scrolls; the camera is directed, not dragged
 v.autoOrbit = !reduce;
 
-let tw: Twin, rp: Replay, md: Model, mdFix: Model, base: Sim, fixed: Sim;
-let meters: ReturnType<typeof cine.driftMeters> | null = null;
+let md: Model, mdFix: Model, base: Sim, fixed: Sim;
 let state = '';
 let modeT = 0;
 const R = { P: 0, Pfix: 0, sc: score(S_P154, 0), scFix: score(S_P154, 0), th: 0, thFix: 0 };
 
+// the building: an engineer's line drawing; a faint copy is the as-is ghost during the retrofit
+const SHAPE = { W: 7.6, D: 30, heights: [3, 3, 3, 3] };
+const bld = new LineBuilding(SHAPE), ghost = new LineBuilding(SHAPE, true);
+ghost.setOpacity(0);
+v.renderer.localClippingEnabled = true;
+v.root.add(bld.group, ghost.group);
+setGrid(v.grid, bld.size);
+
+// playback of a simulation result
+const play = { sim: null as Sim | null, t: 0, on: false };
+const idx = () => (play.sim ? Math.min(play.sim.time_s.length - 1, Math.max(0, Math.round(play.t / play.sim.dt_out_s))) : 0);
+let drift: number[] | null = null;
+function apply() {
+  const sim = play.sim; if (!sim) return;
+  const i = idx(), cs = sim.cases.weak;
+  bld.setDisp([0, ...cs.u[i].map((x) => x * EXAG)]);
+  drift = cs.drift[i];
+  bld.setTint(drift.map(DS_COL));
+  if (state === 'fix' && base) ghost.setDisp([0, ...base.cases.weak.u[i].map((x) => x * EXAG)]);
+  v.shake.set(sim.ag_g[i] * bld.H * 0.012 * Math.min(1, EXAG / 10), 0, 0); // ground moves with the record (cosmetic)
+}
+
+// overlay: level datums beside the drawing, drift meters during the shake
+const datums = bld.levels.map((y, k) => h('div', { class: 'datum' }, k === 0 ? '±0.00  GROUND' : `+${y.toFixed(2)}  ${k === bld.N ? 'ROOF' : 'L' + (k + 1)}`));
+const softLbl = h('div', { class: 'datum red' }, 'SOFT STORY');
+const meters = Array.from({ length: bld.N }, (_, i) => h('div', { class: 'meter' }, h('span', { class: 'lbl' }, i === 0 ? 'G' : `F${i + 1}`), h('div', { class: 'bar' }, h('b'), h('s')), h('span', { class: 'v' }, '0.00%')));
+const peak = new Array(bld.N).fill(0);
+v.overlay.append(...datums, softLbl, ...meters);
+function overlay() {
+  let c = bld.corners[0], bx = -1e9; // the corner furthest right on screen
+  for (const k of bld.corners) { const x = v.project(k.clone().setY(bld.H / 2)).x; if (x > bx) { bx = x; c = k; } }
+  const out = c.clone().setY(0).sub(bld.center.clone().setY(0)).normalize().multiplyScalar(1.2);
+  const put = (el: HTMLElement, y: number, k: number, show: boolean, dx = 0) => {
+    const p = v.project(bld.at(c.clone().add(out), y, k).add(v.root.position));
+    el.style.left = `${p.x + dx}px`; el.style.top = `${p.y}px`; el.classList.toggle('show', show);
+  };
+  const quiet = ['hero', 'assemble', 'model', 'modes'].includes(state) && !phone();
+  datums.forEach((el, k) => put(el, bld.levels[k], k - 1, quiet));
+  put(softLbl, (bld.levels[0] + bld.levels[1]) / 2, 0, quiet);
+  meters.forEach((el, i) => {
+    const on = !!drift && ['replay', 'score', 'fix'].includes(state) && !phone();
+    put(el, (bld.levels[i] + bld.levels[i + 1]) / 2, i, on, 14);
+    if (!on || !drift) return;
+    const d = Math.abs(drift[i] ?? 0), col = DS_COL(d);
+    peak[i] = Math.max(peak[i], d);
+    const b = el.querySelector('b') as HTMLElement, m = el.querySelector('s') as HTMLElement, t = el.querySelector('.v') as HTMLElement;
+    b.style.width = `${Math.min(100, (d / DS.extensive) * 100)}%`; b.style.background = col;
+    m.style.left = `${Math.min(100, (peak[i] / DS.extensive) * 100)}%`;
+    t.textContent = pct(d, 2); t.style.color = col;
+  });
+}
+
 async function boot() {
-  const [b, pts, op] = await Promise.all([getJSON('/demo/towerA/bundle.json'), getPoints('/demo/towerA/points.bin'), getPoints('/demo/towerA/openings.bin').catch(() => null)]);
-  tw = new Twin(v, pts, op, b);
-  tw.u.uGroundDim.value = 0.3;
-  tw.u.uFocus.value = 0;                     // drop the capture set-dressing; keep the building
-  tw.u.uSize.value *= 0.8;
-  const sem = tw.u.uSem.value as THREE.Color[];
-  sem[5].set(C.wall); sem[6].set(C.wall);    // roof tank and overhangs read as wall, not as a flame
-  if (tw.frustums) tw.frustums.visible = false;
-  if (tw.outlines) tw.outlines.visible = false;
-  rp = new Replay(tw);
-  rp.exag = EXAG;
-  rp.colorOf = DS_COL;
-  meters = cine.driftMeters(tw, v.overlay);
   frame();
   $('loader').classList.add('done');
   setState(currentState(), true);
+  const b = await getJSON('/demo/towerA/bundle.json'); // wall density per story, from the representative plan
 
   // physics: the record is fetched after the building is on screen
   const rec = await getJSON('/demo/towerA/physics_turkey_2023_none.json');
@@ -90,14 +127,14 @@ async function boot() {
   const i0 = Math.max(0, ip - Math.round(6 / dt));
   const win = ag.slice(i0, i0 + Math.round(24 / dt));
   const input: Input = { heights: [3, 3, 3, 3], areaPerStory: 230, floorKPa: 1.2, rho: b.floors.floors.map((f: any) => f.solid_wall_ratio), Ct: 0.02, x: 0.75, zeta: 0.05, retrofit: false };
-  const lam = input.heights.reduce((a, c) => a + c, 0) / tw.H;
   md = buildModel(input); mdFix = buildModel({ ...input, retrofit: true });
   const name = '2023 Kahramanmaraş Mw 7.8 · KO.KHMN N-S';
-  base = simulate(md, win, dt, name, PGA, lam); fixed = simulate(mdFix, win, dt, name, PGA, lam);
+  base = simulate(md, win, dt, name, PGA, 1); fixed = simulate(mdFix, win, dt, name, PGA, 1);
   R.th = Math.max(...base.cases.weak.peak_drift); R.thFix = Math.max(...fixed.cases.weak.peak_drift);
   R.P = fragility(R.th, DS.extensive, BETA); R.Pfix = fragility(R.thFix, DS.extensive, BETA);
   R.sc = score(S_P154, R.P); R.scFix = score(S_P154, R.Pfix);
   fill(input, rec.record.pga_g);
+  softLbl.textContent = `SOFT STORY · ρ = ${pct(input.rho[0], 0)}`;
   document.body.classList.add('ready');
   setState(state, true);
 }
@@ -224,9 +261,9 @@ function frame() {
   v.viewShift = phone() ? 0 : 0.2;
   v.viewShiftY = phone() ? 0.2 : 0;
   v.resize();
-  v.frame3(tw.center.clone(), tw.size, new THREE.Vector3(1.0, 0.3, 1.0), phone() ? 3.9 : 2.7);
+  v.frame3(bld.center.clone(), bld.size, new THREE.Vector3(1.0, 0.3, 1.0), phone() ? 3.9 : 2.7);
 }
-addEventListener('resize', () => { if (tw) frame(); });
+addEventListener('resize', frame);
 
 // ---- states ------------------------------------------------------------------------------------------------
 const STEP: Record<string, string> = { assemble: 'records', model: 'model', modes: 'modes', replay: 'replay', score: 'score', fix: 'fix' };
@@ -241,30 +278,24 @@ function setPipe(s: string) {
 function setState(s: string, force = false) {
   if (s === state && !force) return;
   state = s; setPipe(s);
-  if (!tw) return;
-  const u = tw.u;
-  rp.playing = false; rp.stop(); meters?.update(null, []);
-  gsap.killTweensOf([u.uSemantic, u.uExplode, u.uPulse, u.uSweep, u.uAssemble, u.uAlpha, u.uDriftMix]);
-  u.uExplode.value = 0; u.uAssemble.value = 1; u.uPulse.value = 0; u.uPulseFloor.value = -1;
-  gsap.to(u.uAlpha, { value: s === 'facts' || s === 'end' ? 0 : 1, duration: reduce ? 0 : 0.8 });
-  cine.unsweep(tw);
-  if (tw.outlines) tw.outlines.visible = false;
-  tw.bloomPts.visible = s !== 'facts' && s !== 'end'; // the bloom copy ignores uAlpha
-  const sem = () => { u.uSemantic.value = 1; u.uSweep.value = tw.H * 2; };
-  if (s === 'assemble' && !reduce) cine.assembly(tw);
-  if (s === 'model' || s === 'modes') {
-    const col = u.uDriftCol.value as THREE.Color[];
-    col.forEach((c, i) => c.set(i === 0 ? C.red : C.wall));
-    gsap.to(u.uDriftMix, { value: 0.7, duration: reduce ? 0 : 0.6 });
-    if (s === 'model') { if (reduce) u.uExplode.value = 0.7; else gsap.to(u.uExplode, { value: 0.7, duration: 1.1, ease: 'expo.out', delay: 0.2 }); }
-    if (s === 'modes') modeT = 0;
-  }
+  play.on = false; play.sim = null; drift = null; peak.fill(0);
+  bld.setDisp([]); bld.setTint(null); ghost.setDisp([]); v.shake.set(0, 0, 0);
+  bld.braces.visible = s === 'fix';
+  gsap.killTweensOf([fade, ex, rev]);
+  gsap.to(fade, { a: s === 'facts' || s === 'end' ? 0 : 1, duration: reduce ? 0 : 0.8, onUpdate: () => bld.setOpacity(fade.a) });
+  ghost.setOpacity(s === 'fix' ? 1 : 0);
+  if (s === 'model' && !reduce) gsap.to(ex, { k: 0.7, duration: 1.1, ease: 'expo.out', delay: 0.2, onUpdate: () => bld.setExplode(ex.k) });
+  else { ex.k = s === 'model' ? 0.7 : 0; bld.setExplode(ex.k); }
+  if (s === 'assemble' && !reduce) gsap.fromTo(rev, { y: -0.5 }, { y: bld.H + 4, duration: 2.4, ease: 'power2.inOut', onUpdate: () => bld.reveal(rev.y) });
+  else bld.reveal(Infinity);
+  if (s === 'modes') modeT = 0;
   if (!base) return;
   const peakT = (sim: Sim) => sim.cases.weak.peak_drift_time_s[sim.cases.weak.worst_floor];
-  if (s === 'replay') { sem(); rp.load(base); rp.t = reduce ? peakT(base) : 0; rp.playing = !reduce; rp.apply(); meters?.reset(); }
-  if (s === 'score') { sem(); rp.load(base); rp.t = peakT(base); rp.apply(); meters?.reset(); }
-  if (s === 'fix') { sem(); rp.load(fixed); rp.t = reduce ? peakT(fixed) : 0; rp.playing = !reduce; rp.apply(); meters?.reset(); }
+  if (s === 'replay') { play.sim = base; play.t = reduce ? peakT(base) : 0; play.on = !reduce; apply(); }
+  if (s === 'score') { play.sim = base; play.t = peakT(base); apply(); }
+  if (s === 'fix') { play.sim = fixed; play.t = reduce ? peakT(fixed) : 0; play.on = !reduce; apply(); }
 }
+const fade = { a: 1 }, ex = { k: 0 }, rev = { y: 0 };
 
 function currentState() {
   const mid = innerHeight * 0.5;
@@ -285,30 +316,27 @@ ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (st) => {
 // ---- per frame ---------------------------------------------------------------------------------------------
 const hud = { t: $('h-t'), ag: $('h-ag'), u: $('h-u'), th: $('h-th') };
 v.onFrame((dt) => {
-  if (!rp) return;
   if (state === 'modes' && md) {
     modeT += reduce ? 0 : dt;
-    const a = Math.sin(2 * Math.PI * (md.f[0] / 4) * modeT + (reduce ? Math.PI / 2 : 0)) * tw.H * 0.06;
-    tw.setDisp([0, ...md.phi1.map((p) => p * a)]);
-    return;
+    const a = Math.sin(2 * Math.PI * (md.f[0] / 4) * modeT + (reduce ? Math.PI / 2 : 0)) * bld.H * 0.06;
+    bld.setDisp([0, ...md.phi1.map((p) => p * a)]);
+  } else if (play.on && play.sim) {
+    play.t += dt;
+    if (play.t > play.sim.time_s[play.sim.time_s.length - 1]) { play.t = 0; peak.fill(0); }
+    apply();
   }
-  if (rp.playing) rp.step(dt);
-  if (state === 'fix' && base) {
-    const ub = base.cases.weak.u[rp.idx()];
-    tw.setDisp([0, ...ub.map((x) => (x / rp.lam) * rp.exag)], tw.gu); tw.gu.uAlpha.value = 0.3;
-  }
-  meters?.update(['replay', 'score', 'fix'].includes(state) && !phone() ? rp.drift : null, rp.colors);
-  if (state === 'replay' && rp.sim) {
-    const i = rp.idx(), cs = rp.sim.cases.weak, g = rp.sim.ag_g[i];
-    hud.t.textContent = `${rp.t.toFixed(2)} s`;
+  overlay();
+  if (state === 'replay' && play.sim) {
+    const i = idx(), cs = play.sim.cases.weak, g = play.sim.ag_g[i];
+    hud.t.textContent = `${play.t.toFixed(2)} s`;
     hud.ag.textContent = `${g >= 0 ? '+' : '−'}${Math.abs(g).toFixed(3)} g`;
     hud.u.textContent = `${(cs.u[i][cs.u[i].length - 1] * 1000).toFixed(0)} mm`;
     const th = Math.abs(cs.drift[i][0]); hud.th.textContent = pct(th, 2); hud.th.style.color = DS_COL(th);
-    drawSeis(rp.sim as Sim, rp.t);
+    drawSeis(play.sim, play.t);
   }
 });
 
 boot().catch((e) => {
   const l = $('loader'); l.classList.add('error');
-  l.querySelector('.ld-txt')!.textContent = `The 3D building didn't load (${e.message}). The text and equations still work; reload to try again.`;
+  l.querySelector('.ld-txt')!.textContent = `The earthquake record didn't load (${e.message}). The text and equations still work; reload to try again.`;
 });
