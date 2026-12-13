@@ -34,7 +34,7 @@ No address search, no live APIs, no citywide map, no AI perception as a safety d
 - Backend: Python FastAPI + uvicorn (stdlib + pydantic, pillow, pypdf).
 - Physics: `backend/physics.py` — deterministic lumped-mass shear model, Newmark average-acceleration (γ=0.5, β=0.25), SI units.
 - Storage: per-run artifact dirs under `runs/<run_id>/` (run.json, blueprint.json, assumptions.json, comparison.json, model/response.json, report.json).
-- Frontend: single-page `frontend/index.html` + `app.js`/`renderer.js`/`physics.js`/`report.js` (vanilla JS, calls the API).
+- Frontend: homepage in `apps/web/` (Vite + three.js; see `apps/web/README.md`).
 - Tests: `tests/test_physics.py`, `tests/test_pipeline.py` (stdlib unittest).
 - Optional floor-plan inference: CubiCasa5K reference (github.com/CubiCasa/CubiCasa5k) — NOT bundled, NOT required; deterministic baseline + human review is the fallback.
 
@@ -48,11 +48,11 @@ pip3 install fastapi uvicorn python-multipart pillow pypdf
 cd backend
 python3 -m uvicorn main:app --host 127.0.0.1 --port 8000
 
-# open frontend
-open ../frontend/index.html   # or serve it; it calls http://localhost:8000/api
+# homepage
+cd ../apps/web && npm install && npm run dev
 ```
 
-No `npm install`, no API key, no network required after files are on disk. The frontend talks to the local backend; the demo property and sample plan ship locally.
+No API key needed. The demo property and sample plan ship locally.
 
 ## Run tests
 
