@@ -43,10 +43,16 @@ const CAPS = [
   'Shaking it with the 2023 Kahramanmaraş record at 1.0 g.',
   'Seismic Risk Score 56, High. Brace the garage and it drops to 43.',
 ];
-const img = (name: string) => Object.assign(new Image(), { src: `/street/${name}.jpg`, decoding: 'async' });
+const queue: HTMLImageElement[] = [];
+const img = (name: string) => { const im = Object.assign(new Image(), { decoding: 'async' }); im.dataset.src = `/street/${name}.jpg`; queue.push(im); return im; };
 const path = Array.from({ length: N }, (_, i) => img(`f${String(i).padStart(3, '0')}`));
 const shake = Array.from({ length: S }, (_, i) => img(`s${String(i).padStart(2, '0')}`));
 const scored = img('scored');
+// First frame now; the rest stream in, in scroll order, once the page itself has loaded.
+const fetchFrame = (im: HTMLImageElement) => { if (!im.src) im.src = im.dataset.src!; };
+fetchFrame(path[0]);
+const streamRest = () => { let k = 0; const next = () => { for (let n = 0; n < 6 && k < queue.length; n++) fetchFrame(queue[k++]); if (k < queue.length) setTimeout(next, 120); }; next(); };
+if (document.readyState === 'complete') streamRest(); else addEventListener('load', streamRest, { once: true });
 
 let stage = 0, pan = 0;
 const onScroll = () => {
@@ -82,7 +88,8 @@ function frame(now: number) {
   else if (stage === 2 && !reduce) cover(shake[Math.floor(now / (T1 / S)) % S]);
   else {
     const f = pan * (N - 1), i = Math.floor(f), t = f - i;
-    if (cover(path[i]) && t > 0 && path[i + 1]) cover(path[i + 1], t);  // cross-fade neighbouring frames
+    let j = i; while (j > 0 && !path[j].naturalWidth) j--;  // until frame i arrives, hold the nearest earlier one
+    if (cover(path[j]) && j === i && t > 0 && path[i + 1]) cover(path[i + 1], t);  // cross-fade neighbouring frames
   }
   requestAnimationFrame(frame);
 }
@@ -100,6 +107,8 @@ if (!reduce) {
       const [, pre, num, suf] = full.match(/^(\D*)([\d,]+)(\D*)$/)!;
       const to = +num.replace(/,/g, ''), commas = num.includes(','), t0 = performance.now();
       el.style.minWidth = `${el.offsetWidth}px`;  // no reflow while digits change width
+      el.setAttribute('aria-hidden', 'true');
+      el.after(Object.assign(document.createElement('span'), { className: 'sr', textContent: full }));
       const tick = (now: number) => {
         const k = Math.min(1, (now - t0) / 1200), v = Math.round(to * (1 - (1 - k) ** 3));
         el.textContent = pre + (commas ? v.toLocaleString('en-US') : v) + suf;
