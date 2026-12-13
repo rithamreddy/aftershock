@@ -97,7 +97,7 @@ CC BY-NC-SA 4.0 attribution retained; license notice shown with any CubiCasa exa
 - Clean install + `python3 -m uvicorn main:app` works.
 - Health endpoint responds.
 - Fresh run creatable; real plan image upload works; PDF first-page path documented.
-- Prepared demo loads without network.
+- Prepared the demo loads without network.
 - Pipeline status changes visible via progress rail.
 - Normalized plan preview renders; candidate geometry renders.
 - Manual review changes an element; reviewed geometry saved and reloads.
