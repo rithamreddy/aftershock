@@ -163,10 +163,16 @@ def search_address(q: str) -> Dict[str, Any]:
 
     # (2) DataSF assessor roll — address → block/lot
     # Use $q full-text search ($where ILIKE with % wildcards is rejected by Socrata)
+    # Strip common street suffixes — Socrata $q matches better without them.
+    q_for_search = q.upper()
+    for suffix in (" ST", " STREET", " AVE", " AVENUE", " DR", " DRIVE", " BLVD", " WAY", " CT", " COURT", " PL", " PLACE", " SQ", " SQUARE"):
+        if q_for_search.endswith(suffix):
+            q_for_search = q_for_search[: -len(suffix)].strip()
+            break
     try:
         resp = client._client_instance().get(
             f"{SOCRATA_BASE}/{DS_ASSESSOR}.json",
-            params={"$q": q.upper(), "$limit": 10},
+            params={"$q": q_for_search, "$limit": 10},
         )
         if resp.status_code == 200:
             assessor_rows = resp.json()
@@ -228,7 +234,9 @@ def search_address(q: str) -> Dict[str, Any]:
 
 def _search_local_index(q: str) -> List[Dict[str, Any]]:
     """Search the local prepared buildings index (offline, instant)."""
-    index_path = os.path.join(os.path.dirname(__file__), "..", "data", "buildings", "index.json")
+    index_path = os.path.join(
+        os.path.dirname(__file__), "..", "..", "apps", "web", "data", "buildings", "index.json"
+    )
     if not os.path.exists(index_path):
         return []
     try:
@@ -238,14 +246,16 @@ def _search_local_index(q: str) -> List[Dict[str, Any]]:
         return []
     q_lower = q.lower()
     matches: List[Dict[str, Any]] = []
-    for b in index.get("buildings", []):
+    # index.json may be a list of buildings or a dict with a "buildings" key
+    buildings = index.get("buildings", []) if isinstance(index, dict) else index
+    for b in buildings:
         addr = b.get("address", "").lower()
         if q_lower in addr:
             matches.append({
                 "address": b.get("address", ""),
-                "block": b.get("block", ""),
-                "lot": b.get("lot", ""),
-                "parcel_number": b.get("parcel_number", ""),
+                "block": b.get("block", "") or "",
+                "lot": b.get("lot", "") or "",
+                "parcel_number": b.get("parcel_number", "") or "",
                 "year_built": b.get("year_built"),
                 "stories": b.get("stories"),
                 "units": b.get("units"),

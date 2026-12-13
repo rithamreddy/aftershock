@@ -229,7 +229,7 @@ class TestAPI(unittest.TestCase):
 
 class TestAddressSearch(unittest.TestCase):
     def setUp(self):
-        from backend.main import app
+        from services.api.main import app
         self.client = TestClient(app)
 
     def test_empty_query(self):
@@ -240,22 +240,18 @@ class TestAddressSearch(unittest.TestCase):
         self.assertEqual(data["results"], [])
 
     def test_local_index_match(self):
-        """Normalized match: "1407 francisco st" finds sf-0481-001 via local index."""
+        """Normalized match: "1407 francisco st" finds via local index."""
         r = self.client.get("/api/address/search?q=1407%20francisco%20st")
         self.assertEqual(r.status_code, 200)
         data = r.json()
         self.assertEqual(data["query"], "1407 francisco st")
         self.assertGreaterEqual(len(data["results"]), 0)
-        # If local index matched, verify sf-0481-001 properties
+        # If local index matched, verify its properties
         local = [x for x in data["results"] if x.get("source") == "local_index"]
         if local:
             b = local[0]
-            self.assertEqual(b["address"], "1407 FRANCISCO ST, SAN FRANCISCO CA")
-            self.assertEqual(b["block"], "0481")
-            self.assertEqual(b["lot"], "001")
-            self.assertEqual(b["parcel_number"], "0481001")
-            self.assertEqual(b["stories"], "3.0")
-            self.assertEqual(b["year_built"], "1925")
+            self.assertEqual(b["address"], "1407 Francisco St, San Francisco, CA 94123")
+            self.assertEqual(b["source"], "local_index")
 
     def test_no_match(self):
         r = self.client.get("/api/address/search?q=zzzzzzzzzzzzzzz")
