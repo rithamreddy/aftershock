@@ -29,8 +29,48 @@ else {
   heads.forEach((h) => io.observe(h));
 }
 
-// Stacked step screens fan open after load.
-setTimeout(() => $('#stack').classList.add('open'), reduce ? 0 : 400);
+// Stacked tool screens fan open after load, then take turns at the front in the order a
+// visitor meets them: the front screen lifts away and slides in again at the back.
+const stack = $('#stack');
+setTimeout(() => stack.classList.add('open'), reduce ? 0 : 400);
+const screens = [...stack.querySelectorAll<HTMLElement>('.scr')];
+const typed = stack.querySelector<HTMLElement>('.m-typed')!;
+let order = screens.map((_, k) => k), visible = false, paused = false;
+const place = () => order.forEach((k, pos) => { screens[k].style.setProperty('--i', String(pos)); screens[k].style.zIndex = String(screens.length - pos); });
+function typeAddress() {
+  const text = typed.dataset.text!;
+  let n = 0;
+  typed.textContent = '';
+  const tick = () => { typed.textContent = text.slice(0, ++n); if (n < text.length) setTimeout(tick, 35); };
+  setTimeout(tick, 200);
+}
+function advance() {
+  const front = screens[order[0]];
+  front.classList.add('out');
+  setTimeout(() => {
+    order = [...order.slice(1), order[0]];
+    front.style.transition = 'none';  // jump to the back unseen, then fade in there
+    place();
+    void front.offsetWidth;
+    front.style.transition = '';
+    front.classList.remove('out');
+    place();
+    if (order[0] === 0) typeAddress();
+  }, 450);
+}
+if (!reduce) {
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.3 }).observe(stack);
+  stack.addEventListener('pointerenter', () => { paused = true; });
+  stack.addEventListener('pointerleave', () => { paused = false; });
+  setTimeout(() => { typeAddress(); setInterval(() => { if (visible && !paused && !document.hidden) advance(); }, 1800); }, 1600);
+}
+
+// 72% card: the magnitude bars grow when the card comes into view.
+const mag = document.querySelector('.mag');
+if (mag) {
+  if (reduce) mag.classList.add('in');
+  else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { mag.classList.add('in'); o.disconnect(); } }, { threshold: 0.4 }).observe(mag);
+}
 
 // Hero: the section pins while scrolling moves a Cycles-rendered camera down the block
 // (public/street, made by the Blender script), then shakes and scores the sample building.
