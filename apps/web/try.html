@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFTERSHOCK · Try the tool</title>
+<link rel="icon" href="/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/report.css">
+<link rel="stylesheet" href="/try.css">
+</head>
+<body>
+<nav><div class="wrap"><a href="/" style="color:inherit;text-decoration:none"><b>AFTERSHOCK</b></a><span class="addr">Try the tool</span><div class="r"><a class="pill" href="/">Back to the method</a></div></div></nav>
+<main class="wrap split">
+  <section class="pick">
+    <h1>Find the building.</h1>
+    <p class="lede">Look before you screen: check it is the right front door, then run it.</p>
+    <label class="box"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="q" aria-label="Filter by address" placeholder="Type an address" autocomplete="off"></label>
+    <ul class="opts" id="opts"></ul>
+    <p class="none" id="none" role="status" hidden></p>
+    <p class="note">Eight San Francisco buildings are prepared for this demo. Dot color: orange on the soft-story list, green retrofitted, gray neither.</p>
+  </section>
+  <section class="view" id="view" aria-live="polite">
+    <p class="msg" id="msg">Loading the prepared buildings…</p>
+    <iframe id="sv" title="Street View of the selected building" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
+    <div class="bar" id="bar" hidden><div><h2 id="t"></h2><p id="facts"></p><div class="st" id="st"></div></div><a class="pill dk" id="go">Screen this building
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7.5 3.5L11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a></div>
+  </section>
+</main>
+<script type="module" src="/try.js"></script>
+</body>
+</html>
