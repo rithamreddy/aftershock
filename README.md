@@ -107,13 +107,6 @@ CC BY-NC-SA 4.0 attribution retained; license notice shown with any CubiCasa exa
 - Tests pass from a clean environment (41/41).
 - No prohibited safety-verdict language in user-facing text.
 - README documents setup, data, CubiCasa license, limitations, model equations, fallback mode.
-
-## Demo script (2–3 minutes)
-
-0:00–0:20 Problem — earthquake records scattered across program records, permits, maps, reports; they document what was recorded, not current condition.
-0:20–0:50 Profile — load 1000 Filbert St; show program status, source date, links; inclusion ≠ danger/noncompliance/lack of retrofit.
-0:50–1:20 Evidence & gaps — status badges; missing permit → "not found in sources checked"; unknown materials/reinforcement/condition.
-1:20–2:00 Illustrative scenario — run shaking model; show relative movement + plot; toggle ground-floor stiffness; state model-only, not a prediction.
 2:00–2:30 Useful outcome — open report; neutral questions for a qualified professional; end with limitation statement.
 
 ## License
