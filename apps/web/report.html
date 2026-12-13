@@ -4,11 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AFTERSHOCK · Screening report</title>
 <link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js"></script>
+
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=STIX+Two+Text:ital@1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/report.css">
 </head>
 <body>
-<nav><div class="wrap"><a href="/" style="color:inherit;text-decoration:none"><b>AFTERSHOCK</b></a><span class="addr">Screening report</span><div class="r"><a class="pill" href="/try.html">New search</a></div></div></nav>
+<nav><div class="wrap"><a class="brand" href="/" aria-label="AfterShock home"><img src="/favicon.svg" alt="" width="26" height="26"><b>AfterShock</b></a><span class="addr">Screening report</span><form class="nsearch" id="nsearch" role="search" autocomplete="off"><input id="nq" type="search" placeholder="Search a San Francisco address" aria-label="Search a San Francisco address" role="combobox" aria-controls="nlist" aria-expanded="false" aria-autocomplete="list"><button type="submit" aria-label="Search"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><ul id="nlist" role="listbox" hidden></ul></form><div class="r"><button class="theme-btn" type="button" aria-label="Switch to dark mode"><svg class="moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><svg class="sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div></div></nav>
 <main class="wrap">
   <p class="msg" id="msg">Loading the screening…</p>
   <div id="report" hidden>
@@ -49,5 +52,6 @@
   </div>
 </main>
 <script type="module" src="/report.js"></script>
+<script type="module" src="/navsearch.js"></script>
 </body>
 </html>
