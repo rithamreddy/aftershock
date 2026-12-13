@@ -96,7 +96,7 @@ function overlay() {
   const out = c.clone().setY(0).sub(bld.center.clone().setY(0)).normalize().multiplyScalar(1.2);
   const put = (el: HTMLElement, y: number, k: number, show: boolean, dx = 0) => {
     const p = v.project(bld.at(c.clone().add(out), y, k).add(v.root.position));
-    el.style.left = `${p.x + dx}px`; el.style.top = `${p.y}px`; el.classList.toggle('show', show);
+    el.style.left = `${Math.min(p.x + dx, v.host.clientWidth - 190)}px`; el.style.top = `${p.y}px`; el.classList.toggle('show', show);
   };
   const quiet = ['hero', 'assemble', 'model', 'modes'].includes(state) && !phone();
   datums.forEach((el, k) => put(el, bld.levels[k], k - 1, quiet));

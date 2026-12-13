@@ -1,9 +1,12 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { BLOOM_LAYER } from '../viewer/viewer';
 
 const INK = new THREE.Color(0xe8e2d4);
 const SOFT = new THREE.Color(0xff4d4f);
 const BG = 0x0b0d10;
+const SLAB = 0x161a20; // floor plates read as planes, walls stay paper-dark
+const THIN = 0.5;      // walls and window frames: secondary line weight
 
 export interface Opts { W: number; D: number; heights: number[] }
 type Kind = 'base' | 'slab' | 'col' | 'softcol' | 'wall' | 'glass' | 'roof' | 'brace';
@@ -13,11 +16,12 @@ type Kind = 'base' | 'slab' | 'col' | 'softcol' | 'wall' | 'glass' | 'roof' | 'b
 export class LineBuilding {
   group = new THREE.Group();
   braces: THREE.LineSegments;
+  private glow: THREE.LineSegments | null = null;
   levels: number[];
   N: number; H: number; W: number; D: number; story: number;
   center: THREE.Vector3; size: number;
   corners: THREE.Vector3[];
-  private items: { g: THREE.BufferGeometry; base: Float32Array; k: Int8Array; col?: Float32Array }[] = [];
+  private items: { g: THREE.BufferGeometry; base: Float32Array; k: Int8Array; col?: Float32Array; w?: Float32Array }[] = [];
   private mats: { m: THREE.Material & { opacity: number }; op: number }[] = [];
   private u: number[];
   private ex = 0;
@@ -29,7 +33,7 @@ export class LineBuilding {
     this.levels = o.heights.reduce((a, h) => [...a, a[a.length - 1] + h], [0]);
     this.H = this.levels[this.N]; this.story = this.H / this.N;
     this.center = new THREE.Vector3(0, this.H / 2, 0);
-    this.size = Math.max(this.H, o.W, o.D);
+    this.size = Math.hypot(this.H, o.W, o.D) * 0.8; // framing size: diagonal, so a long low building still fills the view
     this.corners = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => new THREE.Vector3((a * o.W) / 2, 0, (b * o.D) / 2));
     this.u = new Array(this.N + 1).fill(0);
     const parts = this.parts();
@@ -44,13 +48,20 @@ export class LineBuilding {
     const mat = <M extends THREE.Material & { opacity: number }>(m: M, op: number) => {
       m.transparent = true; m.opacity = op; m.clippingPlanes = [this.clip]; this.mats.push({ m, op }); return m;
     };
-    const lines = mergeGeometries([edges(merged(['base', 'slab', 'col', 'wall', 'roof']), INK), edges(merged(['softcol']), SOFT)]);
+    const softEdges = edges(merged(['softcol']), SOFT);
+    const lines = mergeGeometries([edges(merged(['base', 'slab', 'col', 'roof']), INK), edges(merged(['wall']), INK.clone().multiplyScalar(THIN)), softEdges.clone()]);
     this.track(lines, true);
     if (ghost) {
       this.group.add(new THREE.LineSegments(lines, mat(new THREE.LineBasicMaterial({ color: INK }), 0.16)));
     } else {
-      const fill = this.track(merged(['base', 'slab', 'col', 'softcol', 'wall', 'roof', 'glass']));
-      this.group.add(new THREE.Mesh(fill, mat(new THREE.MeshBasicMaterial({ color: BG, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), 1)));
+      const po = { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 };
+      this.group.add(new THREE.Mesh(this.track(merged(['col', 'softcol', 'wall', 'glass'])), mat(new THREE.MeshBasicMaterial({ color: BG, ...po }), 1)));
+      this.group.add(new THREE.Mesh(this.track(merged(['base', 'slab', 'roof'])), mat(new THREE.MeshBasicMaterial({ color: SLAB, ...po }), 1)));
+      // drafting hatch under the footprint, and a soft red glow on the soft story
+      this.group.add(new THREE.LineSegments(this.hatch(), mat(new THREE.LineBasicMaterial({ color: INK }), 0.09)));
+      this.glow = new THREE.LineSegments(this.track(softEdges), mat(new THREE.LineBasicMaterial({ color: SOFT.clone().multiplyScalar(0.35) }), 1));
+      this.glow.layers.enable(BLOOM_LAYER);
+      this.group.add(this.glow);
       this.group.add(new THREE.LineSegments(lines, mat(new THREE.LineBasicMaterial({ vertexColors: true }), 1)));
       this.group.add(new THREE.LineSegments(lines, mat(new THREE.LineBasicMaterial({ color: INK, depthTest: false }), 0.07)));
     }
@@ -66,7 +77,7 @@ export class LineBuilding {
   /** 0 = assembled, 1 = stories pulled apart. */
   setExplode(k: number) { this.ex = k; this.update(); }
   /** Per-story line colour (null = drawing ink). Pass null to clear. */
-  setTint(c: (string | null)[] | null) { this.tint = c; this.update(true); }
+  setTint(c: (string | null)[] | null) { this.tint = c; if (this.glow) this.glow.visible = !c; this.update(true); }
   setOpacity(a: number) { for (const { m, op } of this.mats) m.opacity = op * a; this.group.visible = a > 0.01; }
   /** Draw only below height y (m); Infinity shows everything. */
   reveal(y: number) { this.clip.constant = Number.isFinite(y) ? y : 1e4; }
@@ -92,7 +103,9 @@ export class LineBuilding {
   private track(g: THREE.BufferGeometry, colored = false) {
     const p = g.attributes.position.array as Float32Array, base = p.slice(), k = new Int8Array(p.length / 3);
     for (let i = 0; i < k.length; i++) k[i] = this.storyOf(base[i * 3 + 1]);
-    this.items.push({ g, base, k, col: colored ? (g.attributes.color.array as Float32Array).slice() : undefined });
+    const col = colored ? (g.attributes.color.array as Float32Array).slice() : undefined;
+    const w = col ? Float32Array.from({ length: k.length }, (_, j) => (col[j * 3 + 1] < 0.6 && col[j * 3] < 0.6 ? THIN : 1)) : undefined;
+    this.items.push({ g, base, k, col, w });
     return g;
   }
 
@@ -109,7 +122,7 @@ export class LineBuilding {
         const c = it.g.attributes.color.array as Float32Array;
         for (let j = 0; j < it.k.length; j++) {
           const t = tint?.[it.k[j]];
-          if (t) t.toArray(c, j * 3); else { c[j * 3] = it.col[j * 3]; c[j * 3 + 1] = it.col[j * 3 + 1]; c[j * 3 + 2] = it.col[j * 3 + 2]; }
+          if (t) { const w = it.w![j]; c[j * 3] = t.r * w; c[j * 3 + 1] = t.g * w; c[j * 3 + 2] = t.b * w; } else { c[j * 3] = it.col[j * 3]; c[j * 3 + 1] = it.col[j * 3 + 1]; c[j * 3 + 2] = it.col[j * 3 + 2]; }
         }
         it.g.attributes.color.needsUpdate = true;
       }
@@ -157,6 +170,15 @@ export class LineBuilding {
     box(0.15, 0.8, D + 0.3, W / 2 + 0.08, top + 0.4, 0, 'roof'); box(0.15, 0.8, D + 0.3, -W / 2 - 0.08, top + 0.4, 0, 'roof');
     box(2.6, 2.3, 3.2, -1.2, top + 1.15, -D / 4, 'roof');
     return out;
+  }
+
+  private hatch() {
+    const { W, D } = this, hw = W / 2 + 1.6, hd = D / 2 + 1.6, y = -0.29, pts: number[] = [];
+    for (let s = -hw - hd; s < hw + hd; s += 1.1) { // 45° lines clipped to the rectangle
+      const z0 = Math.max(-hd, s - hw), z1 = Math.min(hd, s + hw);
+      if (z1 > z0) pts.push(s - z0, y, z0, s - z1, y, z1);
+    }
+    return new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
   }
 
   private braceGeo() {
