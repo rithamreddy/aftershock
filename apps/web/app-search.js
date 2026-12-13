@@ -1,13 +1,10 @@
 /* AFTERSHOCK app-search.js — "Test on your building" state machine.
-
 States:
   A. Search — address input, debounced results, plan-status chips
   B. Processing — poll run status, pipeline rail
   C. Human review — plan viewer + geometry overlay + scale
   D. 3D model + shake — canvas visualization, seismograph, play/pause
-
 All fields carry provenance. No safety verdicts anywhere.
-
 API, $, toast are provided by app.js (loaded first) as window.app.API, window.$, window.app.toast.
 */
 
@@ -62,6 +59,8 @@ app.search = async function(q){
   } catch(e){
     window.$("searchHint").textContent = "Search unavailable.";
     window.$("resultsList").innerHTML = "";
+    window.$("noMatch").style.display = "block";
+    window.$("noMatch").innerHTML = "<div class=\"no-match-icon\">&#128531;</div><h3>No matching San Francisco record found</h3><p>Try another address or upload a floor plan instead.</div>";
   }
 };
 
@@ -77,11 +76,11 @@ app.selectResult = function(result){
     searchState.building = result;
     searchState.stage = "D";
     window.$("stageTitle").textContent = result.address;
-    $("stageMeta").textContent = "Representative plan (matched stand-in, not this building&rsquo;s actual plan). Illustrative model output &mdash; not a structural safety assessment.";
-    $("emptyState").style.display = "none";
-    $("processingState").style.display = "none";
-    $("reviewState").style.display = "none";
-    $("modelState").style.display = "flex";
+    window.$("stageMeta").textContent = "Representative plan (matched stand-in, not this building&rsquo;s actual plan). Illustrative model output &mdash; not a structural safety assessment.";
+    window.$("emptyState").style.display = "none";
+    window.$("processingState").style.display = "none";
+    window.$("reviewState").style.display = "none";
+    window.$("modelState").style.display = "flex";
     initModelCanvas();
     renderReportCard(result);
     return;
@@ -115,7 +114,7 @@ app.showUploadFromSearch = function(result){
         </div>
         <button class="btn btn--small btn--full" onclick="app.uploadSearchPlan()" style="margin-top:8px;">Set scale &amp; upload</button>
       </div>
-      <div class="scale-note" style="margin-top:6px;">PNG, JPG, PDF (max 25 MB). Scale unknown → model stays blocked.</div>
+      <div class="scale-note" style="margin-top:6px;">PNG, JPG, PDF (max 25 MB). Scale unknown — model stays blocked.</div>
     </div>
     <div class="results-list" style="margin-top:16px;">
       <div class="result-item" style="cursor:default;border-color:var(--line-2);">
@@ -233,7 +232,7 @@ app.fetchReport = async function(){
 app.setScale = async function(){
   if (!searchState.runId) return;
   const v = parseFloat(window.$("scaleValue").value);
-  const su = window.$("scaleUnits").value || "m";
+  const su = window.$("searchScaleUnits").value || "m";
   if (!v){ window.app.toast("Enter a scale value.", 0, true); return; }
   try {
     const reg = await api(`/runs/${searchState.runId}/register`, {
@@ -493,3 +492,51 @@ app.renderModelMeta = app.renderModelMeta || function(){};
 app.renderReportCard = app.renderReportCard || function(){};
 
 window.app = app;
+
+// ---------- Wire up search input + sample buttons ----------
+window.addEventListener("DOMContentLoaded", function(){
+  const input = window.$("searchInput");
+  if (!input) return;
+
+  // Enter key triggers search
+  input.addEventListener("keypress", function(e){
+    if (e.key === "Enter") {
+      e.preventDefault();
+      app.search(input.value);
+    }
+  });
+
+  // Live search on typing
+  input.addEventListener("input", function(){
+    const q = input.value;
+    if (q.length >= 2) {
+      app.search(q);
+    } else if (q.length === 0) {
+      window.$("resultsList").innerHTML = "";
+      window.$("noMatch").style.display = "none";
+      window.$("searchHint").textContent = "";
+    }
+  });
+
+  // Add sample address buttons below the input
+  const inputContainer = input.parentElement;
+  
+  const sampleBtn1 = document.createElement("button");
+  sampleBtn1.className = "btn btn--small";
+  sampleBtn1.textContent = "1000 Filbert St";
+  sampleBtn1.onclick = function() {
+    input.value = "1000 Filbert St";
+    app.search("1000 Filbert St");
+  };
+  
+  const sampleBtn2 = document.createElement("button");
+  sampleBtn2.className = "btn btn--small";
+  sampleBtn2.textContent = "1407 Francisco St";
+  sampleBtn2.onclick = function() {
+    input.value = "1407 Francisco St";
+    app.search("1407 Francisco St");
+  };
+
+  inputContainer.appendChild(sampleBtn1);
+  inputContainer.appendChild(sampleBtn2);
+});

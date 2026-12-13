@@ -1,66 +1,74 @@
 [
- {
-  "id": "sf-1371-024",
-  "address": "4950 California St, San Francisco, CA 94118",
-  "demo_role": "hero_unretrofitted",
-  "year_built": 1923,
-  "stories": 3,
-  "structural_system": "W1A"
- },
- {
-  "id": "sf-0481-001",
-  "address": "1407 Francisco St, San Francisco, CA 94123",
-  "demo_role": "hero_retrofitted",
-  "year_built": 1925,
-  "stories": 3,
-  "structural_system": "W1A"
- },
- {
-  "id": "sf-3578-090",
-  "address": "3650 18th St, San Francisco, CA 94110",
-  "demo_role": "hero_modern",
-  "year_built": 2003,
-  "stories": 4,
-  "structural_system": "W1A"
- },
- {
-  "id": "sf-0220-034",
-  "address": "1335 Clay St, San Francisco, CA 94109",
-  "demo_role": "extra",
-  "year_built": 1914,
-  "stories": 3,
-  "structural_system": "W1A"
- },
- {
-  "id": "sf-0443a-015",
-  "address": "98 Cervantes Blvd, San Francisco, CA 94123",
-  "demo_role": "extra",
-  "year_built": 1925,
-  "stories": 3,
-  "structural_system": "W1A"
- },
- {
-  "id": "sf-0537-001b",
-  "address": "2435 Union St, San Francisco, CA 94123",
-  "demo_role": "extra",
-  "year_built": 1925,
-  "stories": 3,
-  "structural_system": "W1A"
- },
- {
-  "id": "sf-0621-008",
-  "address": "1624 Sacramento St, San Francisco, CA 94109",
-  "demo_role": "extra",
-  "year_built": 1908,
-  "stories": 4,
-  "structural_system": "C1"
- },
- {
-  "id": "sf-1291-015",
-  "address": "1450-1448 Cole St, San Francisco, CA 94117",
-  "demo_role": "extra",
-  "year_built": 1907,
-  "stories": 2,
-  "structural_system": "W1"
- }
+  {
+    "id": "sf-1371-024",
+    "address": "4950 California St, San Francisco, CA 94118",
+    "demo_role": "hero_unretrofitted",
+    "year_built": 1923,
+    "stories": 3,
+    "structural_system": "W1A"
+  },
+  {
+    "id": "sf-0481-001",
+    "address": "1407 Francisco St, San Francisco, CA 94123",
+    "demo_role": "hero_retrofitted",
+    "year_built": 1925,
+    "stories": 3,
+    "structural_system": "W1A"
+  },
+  {
+    "id": "sf-3578-090",
+    "address": "3650 18th St, San Francisco, CA 94110",
+    "demo_role": "hero_modern",
+    "year_built": 2003,
+    "stories": 4,
+    "structural_system": "W1A"
+  },
+  {
+    "id": "sf-0220-034",
+    "address": "1335 Clay St, San Francisco, CA 94109",
+    "demo_role": "extra",
+    "year_built": 1914,
+    "stories": 3,
+    "structural_system": "W1A"
+  },
+  {
+    "id": "sf-0443a-015",
+    "address": "98 Cervantes Blvd, San Francisco, CA 94123",
+    "demo_role": "extra",
+    "year_built": 1925,
+    "stories": 3,
+    "structural_system": "W1A"
+  },
+  {
+    "id": "sf-0537-001b",
+    "address": "2435 Union St, San Francisco, CA 94123",
+    "demo_role": "extra",
+    "year_built": 1925,
+    "stories": 3,
+    "structural_system": "W1A"
+  },
+  {
+    "id": "sf-0621-008",
+    "address": "1624 Sacramento St, San Francisco, CA 94109",
+    "demo_role": "extra",
+    "year_built": 1908,
+    "stories": 4,
+    "structural_system": "C1"
+  },
+  {
+    "id": "sf-1291-015",
+    "address": "1450-1448 Cole St, San Francisco, CA 94117",
+    "demo_role": "extra",
+    "year_built": 1907,
+    "stories": 2,
+    "structural_system": "W1"
+  },
+  {
+    "id": "sf-0093-010",
+    "address": "1000 Filbert St, San Francisco, CA 94133",
+    "demo_role": "hero_demo",
+    "year_built": 1925,
+    "stories": 3,
+    "structural_system": "W1A"
+  }
 ]

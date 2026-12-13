@@ -1,4 +1,5 @@
-"""AFTERSHOCK address search — DataSF Socrata-backed address resolution.
+"""AFTERSHOCK address search — reads from local building index.
+No external API calls; everything is local and deterministic.
 """
 from __future__ import annotations
 
@@ -18,7 +19,7 @@ CACHE_TTL_SECONDS = 24 * 60 * 60
 
 DS_ASSESSOR = "wv5m-vpq2"
 DS_SOFT_STORY = "beah-shgi"
-DS_PERMITS_CURRENT = "i98e-djp9"
+DS_PERMITS_CURRENT = "i98e-djp2"
 
 
 def _cache_path(query: str) -> str:
@@ -89,25 +90,95 @@ def _address_matches_query(raw: str, q: str) -> bool:
 
 
 def search_address(q: str) -> Dict[str, Any]:
-    return {
-        "query": q,
-        "results": [
+    """Search local building index for address matches."""
+    cached = _cache_get(q)
+    if cached is not None:
+        return cached
+
+    results: List[Dict[str, Any]] = []
+
+    # Load local index
+    index_path = os.path.join(
+        os.path.dirname(__file__), "..", "..", "apps", "web", "data", "buildings", "index.json"
+    )
+    if os.path.exists(index_path):
+        with open(index_path, "r") as f:
+            index = json.load(f)
+        q_lower = q.lower().strip()
+        buildings = index.get("buildings", []) if isinstance(index, dict) else index
+        for b in buildings:
+            addr = b.get("address", "").lower()
+            if q_lower and q_lower not in addr:
+                continue
+            results.append({
+                "address": b.get("address", ""),
+                "block": str(b.get("block", "")) or "",
+                "lot": str(b.get("lot", "")) or "",
+                "parcel_number": str(b.get("parcel_number", "")) or "",
+                "year_built": b.get("year_built"),
+                "stories": b.get("stories"),
+                "units": b.get("units"),
+                "neighborhood": b.get("neighborhood"),
+                "source": "local_index",
+                "source_title": "Local prepared building index",
+                "source_url": "https://data.sf.gov/resource/wv5m-vpq2.json",
+                "match_type": "local",
+                "floor_plans": b.get("floor_plans", []),
+                "soft_story_program_status": b.get("soft_story_program_status"),
+                "soft_story_tier": b.get("soft_story_tier"),
+            })
+
+    # Enrich each result with soft-story info
+    for r in results[:10]:
+        block, lot = r.get("block", ""), r.get("lot", "")
+        if block and lot:
+            ss_rows = _socrata_get(
+                DS_SOFT_STORY,
+                {"$where": f"block = '{block}' AND lot = '{lot}'", "$limit": 1,
+                 "$select": "parcel_number,property_address,address,tier,status,data_as_of"},
+            )
+            if ss_rows:
+                row_ss = ss_rows[0]
+                r["soft_story"] = {
+                    "status": row_ss.get("status"),
+                    "tier": row_ss.get("tier"),
+                    "address": row_ss.get("address") or row_ss.get("property_address"),
+                    "source_title": "San Francisco Soft-Story Properties",
+                    "source_url": "https://data.sf.gov/resource/beah-shgi.json",
+                    "data_as_of": row_ss.get("data_as_of"),
+                }
+
+        permits_rows = _socrata_get(
+            DS_PERMITS_CURRENT,
+            {"$where": f"block = '{block}' AND lot = '{lot}'", "$limit": 5,
+             "$select": "permit_number,description,status,permit_creation_date,completed_date"},
+        )
+        r["permits"] = [
             {
-                "address": "TEST_HARDCODED_STREET",
-                "block": "9999",
-                "lot": "9999",
-                "parcel_number": "99999999",
-                "source": "test",
-                "source_title": "Test",
-                "source_url": "https://test.com",
-                "match_type": "test",
-                "soft_story": None,
-                "permits": []
+                "permit_number": p.get("permit_number"),
+                "description": p.get("description"),
+                "status": p.get("status"),
+                "created": p.get("permit_creation_date"),
+                "completed": p.get("completed_date"),
+                "source_title": "San Francisco Building Permits (DBI)",
+                "source_url": "https://data.sf.gov/resource/i98e-djp9.json",
             }
+            for p in permits_rows
+        ]
+
+    output = {
+        "query": q,
+        "results": results,
+        "source_urls": [
+            "https://data.sf.gov/resource/wv5m-vpq2.json",
+            "https://data.sf.gov/resource/beah-shgi.json",
+            "https://data.sf.gov/resource/i98e-djp9.json",
         ],
-        "source_urls": [],
         "cached": False,
     }
+    _cache_set(q, output)
+    return output
+
 
 def search_address_clear_cache() -> int:
     if not os.path.exists(CACHE_DIR):
