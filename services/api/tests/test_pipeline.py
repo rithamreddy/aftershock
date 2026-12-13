@@ -8,14 +8,14 @@ import sys
 import unittest
 from fastapi.testclient import TestClient
 
-from backend.storage import RunStorage
-from backend.pipeline import (
+from services.api.storage import RunStorage
+from services.api.pipeline import (
     stage_ingest, stage_render, stage_normalize, stage_parse, stage_register,
     stage_compare, stage_model, stage_report,
 )
-from backend.models import BlueprintJSON, BlueprintElement, Geometry, ModelInputSpec
-from backend.providers import BaselineOpenCVProvider
-from backend import demo
+from services.api.models import BlueprintJSON, BlueprintElement, Geometry, ModelInputSpec
+from services.api.providers import BaselineOpenCVProvider
+from services.api import demo
 
 
 def make_plan_png(dirpath, name="plan.png"):
@@ -193,7 +193,7 @@ class TestDemo(unittest.TestCase):
 
 class TestAPI(unittest.TestCase):
     def setUp(self):
-        from backend.main import app
+        from services.api.main import app
         self.client = TestClient(app)
 
     def test_health(self):

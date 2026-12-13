@@ -1,6 +1,6 @@
 """AFTERSHOCK FastAPI backend — upload-first, per-run artifacts, educational physics only.
 
-Launch: python3 -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+Launch: python3 -m uvicorn services.api.main:app --host 127.0.0.1 --port 8000
 """
 
 from __future__ import annotations
