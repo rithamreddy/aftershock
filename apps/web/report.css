@@ -92,6 +92,8 @@ details[open] .chev{transform:rotate(90deg)}
 .chk th{text-align:left;font-weight:500;color:var(--mute);font-size:13px;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
 .chk td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .chk td small{color:var(--mute)}
+.chk:has(+ .chk:not([hidden])){margin-bottom:12px}
+.hnote{font-size:13px;color:var(--mute);margin:0 0 20px}
 .st{font-weight:500;font-size:13px}.st.NC{color:#A33A08}.st.U{color:var(--mute)}.st.C{color:var(--ok)}
 .foot{margin:-80px 0 80px}
 @media (max-width:900px){

@@ -125,3 +125,48 @@ def cripple_walls(permits: List[Dict]) -> Result:
     if not p:
         return None
     return "C", "documented", f"Permit {p['permit_number']} for cripple-wall bracing completed {(p.get('completed_date') or '')[:10]}"
+
+
+COMPLAINTS = "gm2e-bten"   # DBI complaints
+VIOLATIONS = "nbtm-fbw5"   # DBI notices of violation, one row per cited item
+
+
+def _recent(rows: List[Dict], text_keys: Tuple[str, ...], n: int = 3) -> List[Dict]:
+    out = []
+    for r in rows[:n]:
+        text = next((r[k] for k in text_keys if r.get(k)), "")
+        out.append({"date": (r.get("date_filed") or "")[:10], "text": text[:80],
+                    "open": (r.get("status") or "").lower() == "active"})
+    return out
+
+
+def building_history(block_lot: Optional[str]) -> Optional[Dict]:
+    """DBI complaints and notices of violation filed against this lot. Shown as context; not part of the score.
+
+    Only dates, statuses and the city's own categories are returned: complaint free text can name people.
+
+    Returns None when the lot is missing or DataSF is unreachable, so the report leaves the section out.
+    """
+    if not block_lot or "/" not in block_lot:
+        return None
+    block, lot = block_lot.split("/", 1)
+    try:
+        _, _, socrata = _pipeline()
+        where = f"block={socrata.quote(block)} AND lot={socrata.quote(lot)}"
+        complaints, _ = socrata.query(COMPLAINTS, where=where, order="date_filed DESC", limit=1000,
+                                      select="complaint_number,date_filed,receiving_division,status")
+        items, _ = socrata.query(VIOLATIONS, where=where, order="date_filed DESC", limit=1000,
+                                 select="complaint_number,date_filed,nov_category_description,status")
+    except Exception:
+        return None
+    is_open = lambda r: (r.get("status") or "").lower() == "active"
+    first_year = lambda rows: min((r["date_filed"][:4] for r in rows if r.get("date_filed")), default=None)
+    return {
+        "complaints": {"total": len(complaints), "open": sum(map(is_open, complaints)),
+                       "since": first_year(complaints),
+                       "recent": _recent(complaints, ("receiving_division",))},
+        "violations": {"notices": len({r.get("complaint_number") for r in items}), "items": len(items),
+                       "open_items": sum(map(is_open, items)), "since": first_year(items),
+                       "recent": _recent(items, ("nov_category_description",))},
+        "sources": [socrata.dataset_page(COMPLAINTS), socrata.dataset_page(VIOLATIONS)],
+    }

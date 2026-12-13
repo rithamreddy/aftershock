@@ -671,6 +671,7 @@ def assess_building(building_id: str, added_plywood_m: float = 0.0) -> Dict:
     system = (val("structural_system") or "").upper()
     out["facts"] = {k: val(k) for k in ("stories", "year_built", "structural_system",
                                          "soft_story_status", "retrofit_status")}
+    out["history"] = site_checks.building_history(val("block_lot"))  # context only, not scored
     if system not in WOOD_TYPES:
         out["applicable"] = False
         out["note"] = f"Structural system {system or 'unknown'}: FEMA P-807 and the W1a checklist cover wood frames only."
