@@ -175,7 +175,7 @@ address ──► parcel (EAS) ──► assessor · soft-story list · permits 
 - Floor weights cannot change a drift or a score: stiffness is calibrated to the period, and a test
   checks this from 0.8 to 9.0 kPa.
 
-## Limits we know about
+## Limits
 
 - It cannot see inside walls, connections, foundations or material condition.
 - Records gathered on request are automatic and not checked by hand.
@@ -232,14 +232,18 @@ health check `/api/health`); frontend on Vercel with root `apps/web`. `apps/web/
 - Let an owner or engineer upload the building's real plans to replace the stand-in.
 - Other cities with open assessor and permit data.
 
-## Built at the hackathon, and with AI
+## Disclosure
 
 - Built during Blind Spot, 12–13 December 2026, by a team of four:
   Shaunak ([@shaunakrk10](https://github.com/shaunakrk10)), records pipeline;
   Rithik ([@RithikSamanthula](https://github.com/RithikSamanthula)), engine;
   Ritham ([@rithamreddy](https://github.com/rithamreddy)), website, report and demo;
   Aarush ([@2028agupta](https://github.com/2028agupta)), integration and deploy.
-- Written with Claude Code (Anthropic) as a coding agent. The numbers come from public records, published
+- Written with Claude Code (Anthropic), Nemotron (NVIDIA), Perplexity, Menus AI as coding agents, Here are our uses:
+  - Claude Code: Front End, Design Renders, Animations, Documentation
+  - Perplexity and Menus AI: Sources Compilation and Gathering, Ideation
+  - Nemotron (NVIDIA): Backend Assistance
+- The numbers come from public records, published
   tables and recorded earthquakes, not from a model's judgement.
 - Building renders: Blender. Earthquake records: CESMD. City data: DataSF (ODC PDDL). USGS and CGS data:
   public domain. CubiCasa5K floor plans: CC BY-NC-SA 4.0. Code: MIT.
@@ -257,3 +261,4 @@ health check `/api/health`); frontend on Vercel with root `apps/web`. `apps/web/
 - San Francisco Existing Building Code ch. 5E (soft-story program); SF ordinance 250211 (CAPSS concrete
   figures); California Earthquake Authority (insurance take-up); AFAD and EERI (Türkiye 2023); sf.gov
   (plan-request fee)
+- For our entire source list, visit: ([sources](sources.md))
