@@ -518,19 +518,19 @@ def findings(out: Dict, f: Dict, what_if: Optional[Dict]) -> Dict:
     year = val("year_built")
     weak = []
 
-    def add(key, title, detail, severity, check):
-        weak.append({"id": key, "title": title, "detail": detail, "severity": severity, "check": check})
+    def add(key, title, detail, severity, check, figure=""):  # figure: the one number shown beside the title
+        weak.append({"id": key, "title": title, "detail": detail, "severity": severity, "check": check, "figure": figure})
 
     if "Weak story" in nc or "Soft story" in nc:
         add("weak_ground_floor", "Weak, flexible ground floor",
             f"The ground floor has {ratio['ratio']:.0%} of the wall strength of the floor above "
             f"({ratio['direction']}-direction). ASCE 41 asks for at least 80%.", "major",
-            "ASCE 41 Tier 1: weak story, soft story")
+            "ASCE 41 Tier 1: weak story, soft story", f"{ratio['ratio']:.0%}")
     if "Openings" in nc:
         opening = ((val("floor_plans") or [{}])[0].get("openings_front_ratio") or 0)
         add("open_front", "Open garage front",
             f"The street wall is {opening:.0%} open at the ground floor and no seismic permit is on file.",
-            "major", "ASCE 41 Tier 1: openings")
+            "major", "ASCE 41 Tier 1: openings", f"{opening:.0%}")
     lv = gov.get("levels", {}).get("bse1n")
     retrofitted = val("retrofit_status") == "completed"
     if lv and lv["p_exceed"] >= 0.5 and (year or 0) < 1978 and not retrofitted:  # P-807 scope
@@ -538,24 +538,26 @@ def findings(out: Dict, f: Dict, what_if: Optional[Dict]) -> Dict:
             f"Scaled to this site's design shaking ({lv['sa_g']:.2f} g), three recorded earthquakes give a "
             f"{lv['p_exceed']:.0%} chance that a story leans past {ws['drift_limit_pct']:g}% "
             f"(about {ws['drift_limit_pct'] / 100 * out['inputs']['story_height_m'] * 100:.0f} cm).",
-            "major" if lv["p_exceed"] >= 0.8 else "moderate", "FEMA P-807 weak-story analysis")
+            "major" if lv["p_exceed"] >= 0.8 else "moderate", "FEMA P-807 weak-story analysis",
+            f"{lv['p_exceed']:.0%}")
     if "Shear stress check" in nc:
         sc = out["tier1"]["shear_check"]
         add("overloaded_walls", "Walls carry far more force than they are rated for",
             f"The ASCE 41 quick check puts {sc['v_plf']:,} lb on each foot of wall ({sc['where']}). "
             f"The limit for these wall finishes is {sc['limit_plf']:,} lb/ft.", "moderate",
-            "ASCE 41 Tier 1: shear stress check")
+            "ASCE 41 Tier 1: shear stress check", f"{sc['v_plf']:,}")
     if "Torsion" in nc:
         tq = out["tier1"]["torsion"]
         add("twist", "Building can twist as it sways",
             f"On story {tq['story']} the walls' center of stiffness sits {tq['offset']:.0%} of the plan "
             "away from the center of the floor (limit 20%), so the floor rotates as it sways.",
-            "moderate", "ASCE 41 Tier 1: torsion")
+            "moderate", "ASCE 41 Tier 1: torsion", f"{tq['offset']:.0%}")
     if "Stucco (exterior plaster) shear walls" in nc or "Gypsum wallboard or plaster shear walls" in nc:
         add("brittle_finishes", "Old wall finishes hold the building up",
             f"Built in {year}, the walls are likely {out['inputs']['finishes']['exterior'].lower()} and "
             f"{out['inputs']['finishes']['interior'].lower()}. FEMA P-807 tests show these lose most "
-            "of their strength past 1-2% drift.", "moderate", "ASCE 41 Tier 1: stucco, plaster walls")
+            "of their strength past 1-2% drift.", "moderate", "ASCE 41 Tier 1: stucco, plaster walls",
+            str(year or ""))
     for item, title in (("Liquefaction", "Liquefaction hazard zone"), ("Slope failure", "Landslide hazard zone")):
         if item in nc:
             add(item.lower().replace(" ", "_"), title,

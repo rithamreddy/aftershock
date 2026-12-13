@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFTERSHOCK · Screening report</title>
+<link rel="icon" href="/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=STIX+Two+Text:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/report.css">
+</head>
+<body>
+<nav><div class="wrap"><a href="/" style="color:inherit;text-decoration:none"><b>AFTERSHOCK</b></a><span class="addr">Screening report</span><div class="r"><a class="pill" href="/app.html">New search</a></div></div></nav>
+<main class="wrap">
+  <p class="msg" id="msg">Loading the screening…</p>
+  <div id="report" hidden>
+  <section class="top">
+    <div class="card score">
+      <h1 id="addr"></h1>
+      <div class="facts" id="facts"></div>
+      <div class="big"><span class="num" id="score"></span><span class="of">/ 100 screening score</span><span class="tier" id="tier"></span></div>
+      <div class="tiers" id="tiers" aria-hidden="true"><div>Low</div><div>Moderate</div><div>High</div><div>Very high</div></div>
+      <p class="why" id="why"></p>
+    </div>
+    <div class="card photo">
+      <iframe id="sv" title="Street View of the building" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <p id="svcap">Google Street View, front of the building. <a id="gm" target="_blank" rel="noopener">Open in Google Maps</a></p>
+    </div>
+  </section>
+
+  <section class="main">
+    <div class="panel">
+      <h2>Weaknesses <span id="wc"></span></h2>
+      <div id="weak"></div>
+    </div>
+    <div class="panel steps">
+      <h2>Next steps</h2>
+      <div class="whatif" id="whatif"></div>
+      <ol id="steps"></ol>
+    </div>
+  </section>
+
+  <details class="chk"><summary>ASCE 41 Tier 1 checklist <span id="cnt"></span><svg class="chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></summary>
+    <table><thead><tr><th>Item</th><th>Result</th><th>Basis</th><th>Evidence</th></tr></thead><tbody id="chk"></tbody></table>
+  </details>
+  <p class="scope foot" id="scope"></p>
+  </div>
+</main>
+<script type="module" src="/report.js"></script>
+</body>
+</html>

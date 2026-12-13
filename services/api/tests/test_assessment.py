@@ -83,6 +83,7 @@ class TestBuilding(unittest.TestCase):
             assert_no_prohibited(json.dumps(r["weaknesses"] + r["actions"]), bid)
         hero = a.assess_building("sf-1371-024")
         self.assertEqual(hero["weaknesses"][0]["id"], "weak_ground_floor")
+        self.assertEqual(hero["weaknesses"][0]["figure"], "26%")
         self.assertIn("Price out strengthening the ground floor", [x["title"] for x in hero["actions"]])
         retro = a.assess_building("sf-0481-001")
         self.assertNotIn("Price out strengthening the ground floor", [x["title"] for x in retro["actions"]])
