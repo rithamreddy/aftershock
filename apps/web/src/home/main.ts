@@ -1,4 +1,5 @@
 import './home.css';
+import './story.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends Element = HTMLElement>(sel: string) => document.querySelector(sel) as T;
