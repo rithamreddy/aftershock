@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFTERSHOCK — Test on Your Building</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="shell">
+  <!-- Left rail: 240px -->
+  <aside class="rail">
+    <div class="brand">
+      <div class="dot" style="background:var(--red);box-shadow:0 0 0 4px rgba(255,77,79,0.2);"></div>
+      <div style="letter-spacing:0.04em;">AFTERSHOCK</div>
+    </div>
+
+    <div class="rail-section">
+      <div class="rail-label">Pipeline</div>
+      <div class="steps" id="railSteps"></div>
+    </div>
+
+    <div class="rail-section">
+      <div class="rail-label">Runs</div>
+      <div class="runs-list" id="railRuns"></div>
+    </div>
+
+    <div class="rail-footer">
+      <button class="btn btn--outline btn--full" onclick="app.newTest()">New test</button>
+      <button class="btn btn--ghost btn--full" onclick="app.collapseRail()">Collapse to 64px</button>
+    </div>
+  </aside>
+
+  <!-- Center stage: 1fr -->
+  <main class="stage">
+    <!-- Top bar: 56px blurred -->
+    <header class="stage-bar">
+      <div class="stage-title" id="stageTitle">Search a San Francisco address</div>
+      <div class="stage-meta" id="stageMeta">Illustrative model output &mdash; not a structural safety assessment.</div>
+    </header>
+
+    <!-- 3D canvas: 1fr -->
+    <div class="canvas-wrap" id="canvasWrap">
+      <!-- State A: Search empty state -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">&#128207;</div>
+        <h2 class="empty-title">Search a San Francisco address</h2>
+        <p class="empty-sub">Look up a building&rsquo;s public soft-story record, then upload a floor plan to explore an illustrative shaking model.</p>
+        <div class="search-card">
+          <label class="search-label">Address</label>
+          <input type="search" id="searchInput" placeholder="e.g. 1407 Francisco St" autocomplete="off">
+          <div class="search-hint" id="searchHint"></div>
+        </div>
+        <div class="results-list" id="resultsList"></div>
+        <div class="no-match" id="noMatch" style="display:none;">
+          <div class="no-match-icon">&#128531;</div>
+          <h3>No match</h3>
+          <p>We couldn&rsquo;t find a floor plan for this address in the public records.</p>
+          <button class="btn btn--primary btn--full" onclick="app.showUpload()">Upload a plan instead</button>
+        </div>
+      </div>
+
+      <!-- State B: Processing -->
+      <div class="processing-state" id="processingState" style="display:none;">
+        <div class="loader"></div>
+        <div class="proc-msg" id="procMsg">Preparing run&hellip;</div>
+        <div class="proc-step" id="procStep">ingest</div>
+      </div>
+
+      <!-- State C: Human review -->
+      <div class="review-state" id="reviewState" style="display:none;">
+        <div class="plan-view">
+          <img id="planImg" src="" alt="floor plan">
+          <div class="overlay"><svg id="planSvg"></svg></div>
+        </div>
+        <div class="review-tools">
+          <button class="btn btn--small" onclick="app.setReviewTool('wall')" id="toolWall">Wall</button>
+          <button class="btn btn--small" onclick="app.setReviewTool('door')" id="toolDoor">Door</button>
+          <button class="btn btn--small" onclick="app.setReviewTool('window')" id="toolWindow">Window</button>
+          <button class="btn btn--small" onclick="app.setReviewTool('unknown_mark')" id="toolUncertain">Uncertain</button>
+          <button class="btn btn--danger btn--small" onclick="app.deleteSelected()" id="toolDelete">Delete selected</button>
+          <div class="review-counters" id="reviewCounters"></div>
+          <div class="scale-field" id="scaleField">
+            <label>Scale (px per known unit)</label>
+            <div class="scale-inputs">
+              <input type="number" id="scaleValue" placeholder="e.g. 100">
+              <input type="text" id="scaleUnits" placeholder="m">
+            </div>
+            <button class="btn btn--small btn--full" onclick="app.setScale()">Set scale</button>
+            <div class="scale-note" id="scaleNote">Scale unknown — model is blocked until scale is set.</div>
+          </div>
+          <button class="btn btn--primary btn--full" onclick="app.saveReview()">Save review</button>
+        </div>
+      </div>
+
+      <!-- State D: 3D model + shake -->
+      <div class="model-state" id="modelState" style="display:none;">
+        <div class="hud">
+          <div class="hud-left">
+            <button class="btn btn--ghost btn--small" onclick="app.toggleViewMode()">Photo / X-ray</button>
+            <div class="segmented" id="cineBar">
+              <button class="seg active" onclick="app.setCine('assembly')">Assembly</button>
+              <button class="seg" onclick="app.setCine('exploded')">Exploded</button>
+              <button class="seg" onclick="app.setCine('replay')">Replay</button>
+            </div>
+          </div>
+          <div class="hud-right">
+            <label class="hud-label">Exaggeration</label>
+            <select id="exagSelect" class="input" style="width:auto;">
+              <option value="1">1x</option>
+              <option value="10" selected>10x</option>
+              <option value="50">50x</option>
+            </select>
+            <span class="exag-label" id="exagLabel">10x — labeled on screen</span>
+          </div>
+        </div>
+        <canvas id="modelCanvas" width="800" height="450"></canvas>
+        <div class="model-legend">
+          <span class="legend-dot" style="background:var(--green)"></span> &lt;0.5% drift
+          <span class="legend-dot" style="background:var(--yellow)"></span> 0.5–1%
+          <span class="legend-dot" style="background:var(--orange)"></span> 1–2%
+          <span class="legend-dot" style="background:var(--red)"></span> &gt;2%
+          <span class="legend-note">Illustrative bands, not a damage prediction</span>
+        </div>
+        <div class="seismograph-wrap">
+          <canvas id="seismoCanvas" width="800" height="100"></canvas>
+          <div class="seismo-controls">
+            <button class="btn btn--small" onclick="app.togglePlay()">&#9658; Play</button>
+            <button class="btn btn--small" onclick="app.prevRecord()">&#9668;</button>
+            <select id="recordSelect" class="input" style="width:auto;">
+              <option value="loma_prieta">Loma Prieta</option>
+              <option value="northridge">Northridge</option>
+              <option value="south_napa">South Napa</option>
+            </select>
+            <label class="hud-label">PGA</label>
+            <input type="range" id="pgaSlider" min="0.1" max="1.2" step="0.1" value="1.0">
+            <span id="pgaVal" class="small">1.0 g</span>
+          </div>
+        </div>
+        <div class="model-meta" id="modelMeta"></div>
+        <div class="model-warn" id="modelWarn" style="color:var(--orange);"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Right column: 360px report card -->
+  <aside class="card-col">
+    <div class="report-card">
+      <h2 class="card-title">Evidence Report</h2>
+      <div class="card-body" id="reportBody"></div>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script src="app-search.js"></script>
+</body>
+</html>
