@@ -38,7 +38,7 @@ function draw(sway, o = {}) {
 }
 const PHI = [0, 0.811, 0.913, 0.974, 1], AMP = 24;  // drawing exaggeration for displacements
 const navA = [...document.querySelectorAll('.stepnav a')];
-let mode = 'records', t0 = performance.now(), fixSim = false;
+let mode = 'address', t0 = performance.now(), fixSim = false;
 const reduce2 = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const seis = document.getElementById('seis');
 function drawSeis(k) {
@@ -54,11 +54,55 @@ function drawSeis(k) {
   x.fillStyle = RISK; x.fillText('extensive damage 2.5%', w - 150, ye - 4);
   if (k != null) { const px = k / (n - 1) * w; x.strokeStyle = INK; x.beginPath(); x.moveTo(px, 0); x.lineTo(px, h); x.stroke(); }
 }
+// Address step: the source documents orbit faster and faster, collapse into a pop, and the building rises out of it.
+const DOCS = ['ASSESSOR ROLL', 'SOFT-STORY LIST', 'PERMITS', 'FOOTPRINTS', 'FLOOR PLAN', 'GROUND MOTION'];
+const CX = 385, CY = 335, R0 = 255, TILT = 0.38;  // orbit centre, radius, ellipse squash (reads as a tilted ring)
+const T_SPIN = 3.4, T_POP = 0.35, T_GROW = 1.3, T_HOLD = 2.6, GROWTH = 3.1, W0 = 0.9;
+const easeOut = (k) => 1 - Math.pow(1 - k, 3);
+const overshoot = (k) => 1 + 2.6 * Math.pow(k - 1, 3) + 1.6 * Math.pow(k - 1, 2);
+function doc(x, y, s, label, o) {
+  const w = 66, h = 84, [a, ...b] = label.split(' ');
+  let g = `<g class="doc" opacity="${o.toFixed(2)}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(3)}) translate(${-w / 2} ${-h / 2})">`;
+  g += `<rect class="p" width="${w}" height="${h}" rx="3"/><path d="M${w - 14} 0 V14 H${w}" fill="#F2F1EE" stroke="${INK}"/>`;
+  g += `<text x="7" y="16">${a}</text>` + (b.length ? `<text x="7" y="26">${b.join(' ')}</text>` : '');
+  for (let i = 0; i < 5; i++) g += `<line x1="7" y1="${38 + i * 8}" x2="${w - (i % 2 ? 18 : 8)}" y2="${38 + i * 8}" stroke="${FAINT}" stroke-width="2"/>`;
+  return g + '</g>';
+}
+function orbit(t) {
+  t = reduce2 ? T_SPIN + T_POP + T_GROW : t % (T_SPIN + T_POP + T_GROW + T_HOLD);
+  let out = '';
+  if (t < T_SPIN + T_POP) {
+    const k = Math.min(1, t / T_SPIN), w = W0 * Math.exp(GROWTH * k);
+    // angle = integral of the exponentially growing speed, then constant speed through the collapse
+    const phi = W0 * T_SPIN / GROWTH * (Math.exp(GROWTH * k) - 1) + (t > T_SPIN ? w * (t - T_SPIN) : 0);
+    const shrink = t < T_SPIN ? 1 - 0.25 * Math.pow(k, 4) : 0.75 * (1 - easeOut((t - T_SPIN) / T_POP));
+    const R = R0 * shrink, blur = Math.min(1, Math.max(0, (w - 4) / 14));  // motion streak once it is fast
+    if (blur > 0) out += `<ellipse cx="${CX}" cy="${CY}" rx="${R}" ry="${R * TILT}" fill="none" stroke="${INK}" stroke-opacity="${(0.22 * blur).toFixed(2)}" stroke-width="${(2 + 30 * blur * shrink).toFixed(1)}"/>`;
+    DOCS.map((d, i) => { const a = phi + i * 2 * Math.PI / DOCS.length; return { d, a, z: Math.sin(a) }; })
+      .sort((p, q) => p.z - q.z)  // far side first
+      .forEach((p) => { out += doc(CX + R * Math.cos(p.a), CY + R * TILT * p.z, (1.15 + 0.45 * (p.z + 1) / 2) * Math.max(0.2, shrink), p.d, 1 - 0.55 * blur); });
+    if (t > T_SPIN) { const c = (t - T_SPIN) / T_POP; out += `<circle cx="${CX}" cy="${CY}" r="${(6 + 30 * c).toFixed(1)}" fill="${INK}" opacity="${(0.9 * c).toFixed(2)}"/>`; }
+    return out;
+  }
+  const g = t - T_SPIN - T_POP, k = Math.min(1, g / T_GROW), pk = Math.min(1, g / 0.7);
+  if (pk < 1) {  // pop: a shock ring and sparks fly out and fade
+    out += `<circle cx="${CX}" cy="${CY}" r="${(36 + 300 * easeOut(pk)).toFixed(1)}" fill="none" stroke="${INK}" stroke-width="${(3 * (1 - pk)).toFixed(2)}" opacity="${(1 - pk).toFixed(2)}"/>`;
+    for (let i = 0; i < 14; i++) {
+      const a = i * 2 * Math.PI / 14 + 0.2, r1 = 50 + 210 * easeOut(pk), r2 = r1 + 26 * (1 - pk), sy = TILT * 1.6 * Math.sin(a);
+      out += `<line x1="${CX + r1 * Math.cos(a)}" y1="${CY + r1 * sy}" x2="${CX + r2 * Math.cos(a)}" y2="${CY + r2 * sy}" stroke="${INK}" stroke-width="1.5" opacity="${(1 - pk).toFixed(2)}"/>`;
+    }
+  }
+  // the building grows out of the burst with an overshoot, revealed bottom to top
+  const s = 0.15 + 0.85 * overshoot(k), top = 510 - 600 * easeOut(k);  // ends above the far roof corner (y ≈ 120)
+  out += `<defs><clipPath id="rise"><rect x="-200" y="${top.toFixed(1)}" width="1160" height="1200"/></clipPath></defs>`;
+  return out + `<g clip-path="url(#rise)" opacity="${Math.min(1, k * 3).toFixed(2)}" transform="translate(${CX} ${CY}) scale(${s.toFixed(3)}) translate(${-CX} ${-CY})">${draw([0, 0, 0, 0, 0], { datum: k > 0.85 })}</g>`;
+}
 const peak = [0, 0, 0, 0];
 function frame(now) {
   const t = (now - t0) / 1000;
   let out = '';
-  if (mode === 'records') out = draw([0, 0, 0, 0, 0], { ink: FAINT, dash: '4 3' });
+  if (mode === 'address') out = orbit(t);
+  else if (mode === 'records') out = draw([0, 0, 0, 0, 0], { ink: FAINT, dash: '4 3' });
   else if (mode === 'model') out = draw([0, 0, 0, 0, 0], { ground: RISK, datum: true });
   else if (mode === 'modes') { const a = reduce2 ? 1 : Math.sin(2 * Math.PI * t / (0.615 * 4)); out = draw(PHI.map((p) => p * a * 1.6), { ground: RISK, datum: true }); }
   else if (mode === 'shake') {
