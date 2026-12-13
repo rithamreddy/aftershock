@@ -7,9 +7,9 @@ States:
   D. 3D model + shake — canvas visualization, seismograph, play/pause
 
 All fields carry provenance. No safety verdicts anywhere.
-*/
 
-const API = "http://localhost:8000/api";
+API, $, toast are provided by app.js (loaded first) as window.app.API, window.$, window.app.toast.
+*/
 
 const searchState = {
   stage: "A", // A | B | C | D
@@ -31,16 +31,10 @@ const searchState = {
   pga: 1.0,
 };
 
-const $ = (id) => document.getElementById(id);
-const toast = (msg, ms=2500, isError=false)=>{
-  const t=$("toast"); t.textContent=msg; t.className="toast" + (isError?" error":"") + " show";
-  setTimeout(()=>t.classList.remove("show"), ms);
-};
-
 async function api(path, opts={}){
   const headers = {};
   if (opts.body && !(opts.body instanceof FormData)) headers["Content-Type"]="application/json";
-  const res = await fetch(API + path, { ...opts, headers });
+  const res = await fetch(window.app.API + path, { ...opts, headers });
   if (!res.ok){
     let detail = res.statusText;
     try { detail = (await res.json()).detail || detail; } catch(_){}
@@ -54,89 +48,27 @@ async function api(path, opts={}){
 
 // ---------- State machine ----------
 
-app.newTest = function(){
-  searchState.stage = "A";
-  searchState.runId = null;
-  searchState.building = null;
-  searchState.blueprint = null;
-  searchState.comparison = null;
-  searchState.model = null;
-  searchState.report = null;
-  searchState.selectedResult = null;
-  $("stageTitle").textContent = "Search a San Francisco address";
-  $("stageMeta").textContent = "Illustrative model output &mdash; not a structural safety assessment.";
-  $("emptyState").style.display = "flex";
-  $("processingState").style.display = "none";
-  $("reviewState").style.display = "none";
-  $("modelState").style.display = "none";
-  $("resultsList").innerHTML = "";
-  $("noMatch").style.display = "none";
-  $("searchInput").value = "";
-  $("searchHint").textContent = "";
-  renderRail([]);
-  renderReportCard(null);
-  toast("New test started.");
-};
-
-app.collapseRail = function(){
-  const rail = document.querySelector(".rail");
-  if (rail.style.width === "64px") {
-    rail.style.width = "240px";
-  } else {
-    rail.style.width = "64px";
-  }
-};
-
-app.setReviewTool = function(tool){
-  searchState.reviewTool = tool;
-  ["wall","door","window","unknown_mark"].forEach(t=>{
-    const el = $("tool"+t.charAt(0).toUpperCase()+t.slice(1));
-    if(el) el.classList.toggle("btn--primary", t===tool);
-    if(el) el.classList.toggle("btn--outline", t!==tool);
-  });
-};
-
-// ---------- Search (State A) ----------
-
 app.search = async function(q){
   if (!q || q.length < 2){
-    $("resultsList").innerHTML = "";
-    $("noMatch").style.display = "none";
+    window.$("resultsList").innerHTML = "";
+    window.$("noMatch").style.display = "none";
     return;
   }
-  $("searchHint").textContent = "Searching&hellip;";
+  window.$("searchHint").textContent = "Searching&hellip;";
   try {
     const data = await api(`/api/address/search?q=${encodeURIComponent(q)}`);
-    $("searchHint").textContent = data.cached ? "(cached)" : "";
+    window.$("searchHint").textContent = data.cached ? "(cached)" : "";
     renderResults(data.results || []);
   } catch(e){
-    $("searchHint").textContent = "Search unavailable.";
-    $("resultsList").innerHTML = "";
+    window.$("searchHint").textContent = "Search unavailable.";
+    window.$("resultsList").innerHTML = "";
   }
 };
-
-// Wire up search input
-$("searchInput").addEventListener("keypress", function(e){
-  if (e.key === "Enter") {
-    e.preventDefault();
-    app.search($("searchInput").value);
-  }
-});
-$("searchInput").addEventListener("input", function(){
-  const q = $("searchInput").value;
-  if (q.length >= 2) {
-    app.search(q);
-  } else if (q.length === 0) {
-    $("resultsList").innerHTML = "";
-    $("noMatch").style.display = "none";
-    $("searchHint").textContent = "";
-  }
-});
 
 app.selectResult = function(result){
   searchState.selectedResult = result;
   // Highlight selected
-  Array.from($("resultsList").children).forEach(el=>{
+  Array.from(window.$("resultsList").children).forEach(el=>{
     el.classList.toggle("selected", el.dataset.id === result.id || el.dataset.id === result.address);
   });
 
@@ -144,7 +76,7 @@ app.selectResult = function(result){
     // Has floor plan — go straight to model state (prepared building)
     searchState.building = result;
     searchState.stage = "D";
-    $("stageTitle").textContent = result.address;
+    window.$("stageTitle").textContent = result.address;
     $("stageMeta").textContent = "Representative plan (matched stand-in, not this building&rsquo;s actual plan). Illustrative model output &mdash; not a structural safety assessment.";
     $("emptyState").style.display = "none";
     $("processingState").style.display = "none";
@@ -162,16 +94,16 @@ app.selectResult = function(result){
 app.showUploadFromSearch = function(result){
   searchState.building = result;
   searchState.stage = "B";
-  $("stageTitle").textContent = "Upload floor plan";
-  $("stageMeta").textContent = "No plan on file — upload required for 3D model.";
-  $("emptyState").style.display = "none";
-  $("processingState").style.display = "flex";
-  $("procMsg").textContent = "Ready to upload floor plan.";
-  $("procStep").textContent = "upload";
+  window.$("stageTitle").textContent = "Upload floor plan";
+  window.$("stageMeta").textContent = "No plan on file — upload required for 3D model.";
+  window.$("emptyState").style.display = "none";
+  window.$("processingState").style.display = "flex";
+  window.$("procMsg").textContent = "Ready to upload floor plan.";
+  window.$("procStep").textContent = "upload";
 
   // Show upload UI inline in the empty state area
-  $("emptyState").style.display = "flex";
-  $("emptyState").innerHTML = `
+  window.$("emptyState").style.display = "flex";
+  window.$("emptyState").innerHTML = `
     <div class="search-card" style="max-width:420px;">
       <div class="search-label">Upload floor plan for <span style="font-family:'JetBrains Mono Variable',monospace;font-size:11px;">${result.address}</span></div>
       <input type="file" id="searchPlanFile" accept="image/*,.pdf">
@@ -195,14 +127,14 @@ app.showUploadFromSearch = function(result){
       </div>
     </div>
   `;
-  $("processingState").style.display = "none";
+  window.$("processingState").style.display = "none";
 };
 
 app.uploadSearchPlan = async function(){
-  const file = $("searchPlanFile").files[0];
-  if (!file){ toast("Select a floor plan file first.", 0, true); return; }
-  const sv = parseFloat($("searchScaleValue").value);
-  const su = $("searchScaleUnits").value || "m";
+  const file = window.$("searchPlanFile").files[0];
+  if (!file){ window.app.toast("Select a floor plan file first.", 0, true); return; }
+  const sv = parseFloat(window.$("searchScaleValue").value);
+  const su = window.$("searchScaleUnits").value || "m";
 
   try {
     // Create run
@@ -231,10 +163,10 @@ app.uploadSearchPlan = async function(){
 
     // Trigger pipeline
     await api(`/runs/${searchState.runId}/run`, { method:"POST" });
-    toast("Uploaded. Pipeline running.");
+    window.app.toast("Uploaded. Pipeline running.");
     app.poll();
   } catch(e){
-    toast("Upload failed: " + e.message, 0, true);
+    window.app.toast("Upload failed: " + e.message, 0, true);
   }
 };
 
@@ -246,9 +178,9 @@ app.poll = async function(){
     const run = await api(`/runs/${searchState.runId}`);
     renderRail(run.steps || []);
     const steps = {};
-    (run.steps||[]).forEach(s=>steps[s.name]=s.status);
-    $("procMsg").textContent = run.status || "unknown";
-    $("procStep").textContent = (run.current_step || "").replace(/_/g," ");
+    (run.steps||[]).forEach((s)=>(steps[s.name]=s.status));
+    window.$("procMsg").textContent = run.status || "unknown";
+    window.$("procStep").textContent = (run.current_step || "").replace(/_/g," ");
 
     if (run.status === "done" || run.status === "error") {
       await Promise.all([
@@ -259,14 +191,14 @@ app.poll = async function(){
       ]);
       searchState.stage = run.status === "error" ? "C" : "D";
       if (searchState.stage === "C") {
-        $("processingState").style.display = "none";
-        $("reviewState").style.display = "flex";
+        window.$("processingState").style.display = "none";
+        window.$("reviewState").style.display = "flex";
         renderPlanView();
         renderReviewCounters();
       } else {
-        $("processingState").style.display = "none";
-        $("reviewState").style.display = "none";
-        $("modelState").style.display = "flex";
+        window.$("processingState").style.display = "none";
+        window.$("reviewState").style.display = "none";
+        window.$("modelState").style.display = "flex";
         initModelCanvas();
         renderReportCard(searchState.building);
       }
@@ -300,9 +232,9 @@ app.fetchReport = async function(){
 
 app.setScale = async function(){
   if (!searchState.runId) return;
-  const v = parseFloat($("scaleValue").value);
-  const su = $("scaleUnits").value || "m";
-  if (!v){ toast("Enter a scale value.", 0, true); return; }
+  const v = parseFloat(window.$("scaleValue").value);
+  const su = window.$("scaleUnits").value || "m";
+  if (!v){ window.app.toast("Enter a scale value.", 0, true); return; }
   try {
     const reg = await api(`/runs/${searchState.runId}/register`, {
       method:"POST", body: JSON.stringify({ scale_value: v, scale_units: su })
@@ -311,15 +243,15 @@ app.setScale = async function(){
     await app.fetchComparison();
     renderPlanView();
     renderReviewCounters();
-    toast("Scale set. " + (reg.registered ? "Registered — model unblocked." : "Awaiting registration."));
+    window.app.toast("Scale set. " + (reg.registered ? "Registered — model unblocked." : "Awaiting registration."));
     if (reg.registered && searchState.model) {
       // Model can now run
     }
-  } catch(e){ toast("Scale failed: " + e.message, 0, true); }
+  } catch(e){ window.app.toast("Scale failed: " + e.message, 0, true); }
 };
 
 app.saveReview = async function(){
-  if (!searchState.runId || !searchState.blueprint) return toast("No blueprint to save.");
+  if (!searchState.runId || !searchState.blueprint) return window.app.toast("No blueprint to save.");
   try {
     await api(`/runs/${searchState.runId}/review`, {
       method:"POST", body: JSON.stringify({ blueprint: searchState.blueprint })
@@ -327,12 +259,12 @@ app.saveReview = async function(){
     await app.fetchBlueprint();
     renderPlanView();
     renderReviewCounters();
-    toast("Review saved.");
-  } catch(e){ toast("Save failed: " + e.message, 0, true); }
+    window.app.toast("Review saved.");
+  } catch(e){ window.app.toast("Save failed: " + e.message, 0, true); }
 };
 
 app.deleteSelected = async function(){
-  if (!searchState.selectedElementId) return toast("No element selected.");
+  if (!searchState.selectedElementId) return window.app.toast("No element selected.");
   if (!searchState.blueprint) return;
   searchState.blueprint.elements = searchState.blueprint.elements.filter(e=>e.id!==searchState.selectedElementId);
   searchState.selectedElementId = null;
@@ -341,12 +273,12 @@ app.deleteSelected = async function(){
 
 app.renderPlanView = function(){
   const bp = searchState.blueprint;
-  const container = $("planView")?.querySelector(".plan-view");
-  const img = $("planImg");
-  const svg = $("planSvg");
+  const container = window.$("planView")?.querySelector(".plan-view");
+  const img = window.$("planImg");
+  const svg = window.$("planSvg");
   if (!bp || !bp.image) return;
   const runId = searchState.runId;
-  img.src = `${API}/runs/${runId}/artifacts/normalized/plan.png?t=${Date.now()}`;
+  img.src = `${window.app.API}/runs/${runId}/artifacts/normalized/plan.png?t=${Date.now()}`;
   img.onload = ()=>{
     if(svg){ svg.style.width = img.clientWidth + "px"; svg.style.height = img.clientHeight + "px"; }
   };
@@ -374,7 +306,7 @@ app.renderPlanView = function(){
   const confirmed = bp.counters?.human_confirmed||0;
   const added = bp.counters?.human_added||0;
   const unresolved = bp.counters?.unresolved||0;
-  $("reviewCounters").innerHTML = `
+  window.$("reviewCounters").innerHTML = `
     <div>Human-confirmed: <b>${confirmed}</b></div>
     <div>Human-added: <b>${added}</b></div>
     <div>Automated candidates: <b>${unresolved}</b></div>
@@ -393,7 +325,7 @@ app.renderReviewCounters = function(){
 // ---------- Model / Shake (State D) ----------
 
 function initModelCanvas(){
-  const canvas = $("modelCanvas");
+  const canvas = window.$("modelCanvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   // Draw empty state
@@ -404,12 +336,12 @@ function initModelCanvas(){
 }
 
 app.toggleViewMode = function(){
-  toast("Photo / X-ray toggle — illustrative only.");
+  window.app.toast("Photo / X-ray toggle — illustrative only.");
 };
 
 app.setCine = function(mode){
-  Array.from($("cineBar").children).forEach(b=>b.classList.toggle("active", b.textContent.toLowerCase() === mode));
-  toast("Cine mode: " + mode);
+  Array.from(window.$("cineBar").children).forEach(b=>b.classList.toggle("active", b.textContent.toLowerCase() === mode));
+  window.app.toast("Cine mode: " + mode);
 };
 
 app.togglePlay = function(){
@@ -421,8 +353,8 @@ app.prevRecord = function(){
   const records = ["loma_prieta","northridge","south_napa"];
   const i = records.indexOf(searchState.record);
   searchState.record = records[(i - 1 + records.length) % records.length];
-  $("recordSelect").value = searchState.record;
-  toast("Record: " + searchState.record);
+  window.$("recordSelect").value = searchState.record;
+  window.app.toast("Record: " + searchState.record);
 };
 
 function runAnimLoop(){
@@ -432,7 +364,7 @@ function runAnimLoop(){
   const disp = model.outputs.relative_displacement_m;
   const time = model.outputs.time_s;
   const n = disp[0].length;
-  const canvas = $("modelCanvas");
+  const canvas = window.$("modelCanvas");
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#14171C"; ctx.fillRect(0,0,canvas.width,canvas.height);
   // Simple story bars showing displacement
@@ -472,7 +404,7 @@ app.renderModelMeta = function(){
   const m = searchState.model;
   if (!m) return;
   const i = m.inputs;
-  $("modelMeta").innerHTML = `
+  window.$("modelMeta").innerHTML = `
     <div class="mono" style="font-size:11px;">
       Floors: ${i.n_floors} &middot; dt: ${i.dt_s}s &middot; ${i.integration}<br>
       Ground motion: ${i.ground_motion_source} (${i.ground_motion_status})<br>
@@ -483,13 +415,13 @@ app.renderModelMeta = function(){
   const warn = [];
   if (i.property_specific === false) warn.push("Not property-specific — assumed defaults.");
   if (i.ground_motion_status === "synthetic") warn.push("Synthetic ground motion — not a verified record for this site.");
-  $("modelWarn").textContent = warn.join(" ");
+  window.$("modelWarn").textContent = warn.join(" ");
 };
 
 // ---------- Report card ----------
 
 app.renderReportCard = function(building){
-  const rb = $("reportBody");
+  const rb = window.$("reportBody");
   if (!rb) return;
   if (!building && !searchState.report) {
     rb.innerHTML = `<div class="small">No data yet. Search an address or upload a floor plan.</div>`;
@@ -528,7 +460,7 @@ app.renderReportCard = function(building){
 // ---------- Rail ----------
 
 function renderRail(steps){
-  const container = $("railSteps");
+  const container = window.$("railSteps");
   if (!container) return;
   const order = ["ingest","render","normalize","parse","review","register","compare","model","report"];
   const labels = {
