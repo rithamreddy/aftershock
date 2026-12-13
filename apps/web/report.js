@@ -1,6 +1,7 @@
 // Screening report: score (Rithik's engine, unchanged) + ASCE 41 Tier 1 / FEMA P-807 assessment from the API.
 import { runAll } from "./lib/engine/index.ts";
 import { tierOf } from "./lib/engine/score.ts";
+import { camera, embedUrl, mapsUrl } from "./streetview.js";
 
 const BUILDINGS = import.meta.glob("./data/buildings/sf-*.json", { import: "default" });
 const MOTIONS = import.meta.glob("./data/ground_motions/*.json", { import: "default" });
@@ -23,17 +24,6 @@ async function screeningScore(b) {
   return { ...run(false), whatIf: run(true) };
 }
 
-// shortcut: hand-picked Street View camera for the sample; other buildings aim at the footprint center
-// and let Google snap to the nearest panorama. Upgrade: store a camera point per building in the data.
-const CAMERA = { "sf-1371-024": { lat: 37.78461, lon: -122.470773, heading: 357 } };
-function camera(b) {
-  if (CAMERA[id]) return CAMERA[id];
-  const ring = b.fields.footprint?.value?.coordinates?.[0] || [];
-  if (!ring.length) return null;
-  const avg = (k) => ring.reduce((t, p) => t + p[k], 0) / ring.length;
-  return { lat: avg(1), lon: avg(0), heading: 0 };
-}
-
 function render(A, b, S) {
   const f = A.facts, short = A.address.replace(/, CA \d{5}$/, "");
   document.title = `AFTERSHOCK · ${short}`;
@@ -54,8 +44,8 @@ function render(A, b, S) {
 
   const cam = camera(b);
   if (cam) {
-    $("sv").src = `https://maps.google.com/maps?layer=c&cbll=${cam.lat},${cam.lon}&cbp=12,${cam.heading},0,0,5&output=svembed`;
-    $("gm").href = `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${cam.lat},${cam.lon}&heading=${cam.heading}`;
+    $("sv").src = embedUrl(cam);
+    $("gm").href = mapsUrl(cam);
   } else $("sv").closest(".photo").hidden = true;
   if (A.weaknesses.some((w) => w.id === "open_front"))
     $("svcap").firstChild.textContent = "Google Street View, front of the building. The ground floor is mostly garage doors: that is the open front and weak floor listed below. ";
