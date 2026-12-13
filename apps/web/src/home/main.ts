@@ -87,3 +87,26 @@ function frame(now: number) {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+
+// Facts grid: count each stat up from 0 the first time it scrolls into view.
+// Reads the number from the text itself, so "$152", "72%" and "35,355" keep their prefix, suffix and commas.
+const stats = [...document.querySelectorAll<HTMLElement>('.bento .num')].filter((el) => /^\D*[\d,]+\D*$/.test(el.textContent!));
+if (!reduce) {
+  const sio = new IntersectionObserver((es) => {
+    for (const e of es) {
+      if (!e.isIntersecting) continue;
+      sio.unobserve(e.target);
+      const el = e.target as HTMLElement, full = el.textContent!;
+      const [, pre, num, suf] = full.match(/^(\D*)([\d,]+)(\D*)$/)!;
+      const to = +num.replace(/,/g, ''), commas = num.includes(','), t0 = performance.now();
+      el.style.minWidth = `${el.offsetWidth}px`;  // no reflow while digits change width
+      const tick = (now: number) => {
+        const k = Math.min(1, (now - t0) / 1200), v = Math.round(to * (1 - (1 - k) ** 3));
+        el.textContent = pre + (commas ? v.toLocaleString('en-US') : v) + suf;
+        if (k < 1) requestAnimationFrame(tick); else el.textContent = full;
+      };
+      requestAnimationFrame(tick);
+    }
+  }, { threshold: 0.6 });
+  stats.forEach((s) => sio.observe(s));
+}
