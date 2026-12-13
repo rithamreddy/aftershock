@@ -15,11 +15,11 @@ Checked: December 12-13, 2026. **lead** = named in our build spec, not verified 
 
 ## B. Existing screening methods
 
-| ID | Source | Org / date | URL | Type | Claim supported | Verification |
-|---|---|---|---|---|---|---|
-| S7 | FEMA 154: Rapid Visual Screening of Buildings for Potential Seismic Hazards (workshop slides) | FEMA via CUSEC, 2013-08-22 | http://cusec.org/documents/workshops/cusec/2013/2013.08.22_FEMA154_SSR_Memphis.pdf | Government training | RVS identifies, inventories and ranks potentially hazardous buildings; ROVER digitizes the paper process | excerpt |
-| S8 | RVS of Buildings for Potential Seismic Hazards: A Handbook | FEMA P-154, HSDL listing | https://www.hsdl.org/document/38170 | Government | RVS is a preliminary phase before detailed engineering evaluation | excerpt |
-| S9 | FEMA P-154 Level 1 form (exhibit copy) | Humboldt State RFP exhibit, 2025 | https://www.humboldt.edu/sites/default/files/strategic-business-services/2025-03/rfp-pw25-1-exhibit-o2-seismic-review-addition-1.pdf | Form copy | Level 1 form includes pounding/adjacency and other visible hazards | excerpt |
+| ID | Source | Org / date | URL | Type | Claim supported |
+|---|---|---|---|---|---|
+| S7 | FEMA 154: Rapid Visual Screening of Buildings for Potential Seismic Hazards (workshop slides) | FEMA via CUSEC, 2013-08-22 | http://cusec.org/documents/workshops/cusec/2013/2013.08.22_FEMA154_SSR_Memphis.pdf | Government training | RVS identifies, inventories and ranks potentially hazardous buildings; ROVER digitizes the paper process |
+| S8 | RVS of Buildings for Potential Seismic Hazards: A Handbook | FEMA P-154, HSDL listing | https://www.hsdl.org/document/38170 | Government | RVS is a preliminary phase before detailed engineering evaluation |
+| S9 | FEMA P-154 Level 1 form (exhibit copy) | Humboldt State RFP exhibit, 2025 | https://www.humboldt.edu/sites/default/files/strategic-business-services/2025-03/rfp-pw25-1-exhibit-o2-seismic-review-addition-1.pdf | Form copy | Level 1 form includes pounding/adjacency and other visible hazards |
 
 ## C. Existing AI / computer-vision work
 
