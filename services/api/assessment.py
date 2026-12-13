@@ -501,6 +501,8 @@ def tier1_checklist(f: Dict, walls_by_story: List[List[Dict]], heights: List[flo
         found = public.get(name)
         items.append(_item(group, name, rule, *(found or ("U", "needs_site_check", "Not visible in public records"))))
 
+    # only items public data can settle are shown; site-visit-only items are left out entirely
+    items = [i for i in items if i["status"] != "U"]
     counts = {s: sum(1 for i in items if i["status"] == s) for s in ("C", "NC", "U")}
     return {"standard": "ASCE 41-17 Tier 1 checklist, W1a building type, Life Safety (screening)",
             "period_s": round(t_emp, 3), "sa_g": round(sa, 3), "c_factor": c_factor,

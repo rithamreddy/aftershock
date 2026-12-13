@@ -102,7 +102,7 @@ function render(A, b, S) {
   const t = A.tier1, EV = { documented: "public record", derived: "calculated", representative: "stand-in plan", assumed: "assumed", needs_site_check: "site visit" };
   const L = { NC: "Not met", U: "Unknown", C: "Met" };
   if (t?.items?.length) {
-    $("cnt").textContent = `${t.counts.NC} not met · ${t.counts.U} unknown · ${t.counts.C} met`;
+    $("cnt").textContent = `${t.counts.NC} not met · ${t.counts.C} met · items public records can settle`;
     $("chk").innerHTML = ["NC", "U", "C"].flatMap((s) => t.items.filter((i) => i.status === s)).map((i) => `<tr><td>${esc(i.item)}</td><td><span class="st ${i.status}">${L[i.status]}</span></td><td><small>${esc(i.status === "U" && i.basis === "Not visible in public records" ? i.requirement : i.basis)}</small></td><td><small>${EV[i.evidence] || ""}</small></td></tr>`).join("");
   } else document.querySelector(".chk").hidden = true;
   const onDemand = /^Built on request/.test(b.generated_by?.selection_reason || "");
