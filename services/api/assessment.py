@@ -16,12 +16,25 @@ import os
 from functools import lru_cache
 from typing import Dict, List, Optional
 
+from . import site_checks
 from .physics import build_mass_matrix, build_stiffness_matrix, natural_periods_s
 
 G = 9.80665
 FT_PER_M = 3.28084
 N_PER_LB = 4.44822
 DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "apps", "web", "data")
+# buildings built on request from public records (services/api/ondemand.py); not in git
+ONDEMAND_DIR = os.path.abspath(os.environ.get("AFTERSHOCK_ONDEMAND_DIR") or
+                               os.path.join(os.path.dirname(__file__), "..", "..", "data", "ondemand"))
+
+
+def building_file(building_id: str) -> Optional[str]:
+    """Path of a prepared building file, else of an on-demand one, else None."""
+    for folder in (os.path.join(DATA_DIR, "buildings"), ONDEMAND_DIR):
+        path = os.path.join(folder, f"{building_id}.json")
+        if os.path.exists(path):
+            return path
+    return None
 
 SEISMIC_WEIGHT_KPA = 2.0  # assumed, ~42 psf of floor area incl. walls and finishes
 DRIFT_LIMIT_PCT = 4.0  # P-807 load-drift curves reach zero strength by 4% drift
@@ -464,6 +477,13 @@ def tier1_checklist(f: Dict, walls_by_story: List[List[Dict]], heights: List[flo
                        "Walls with garage doors or large openings are braced with plywood or tied to adjacent walls",
                        status, ev, basis))
 
+    # items public data can settle (services/api/site_checks.py); None leaves the item Unknown
+    fv = lambda k: (f.get(k) or {}).get("value")
+    permits = fv("seismic_permits") or []
+    public = {"Adjacent buildings": site_checks.adjacent_buildings(fv("footprint"), fv("height_m"), fv("block_lot")),
+              "Hillside site": site_checks.hillside_site(fv("footprint")),
+              "Wood sills": site_checks.wood_sills(permits),
+              "Cripple walls": site_checks.cripple_walls(permits)}
     for group, name, rule in (
         ("Basic configuration", "Load path", "Complete load path from roof to foundation"),
         ("Basic configuration", "Adjacent buildings", "Gap to neighbors > 4% of height (pounding)"),
@@ -478,8 +498,11 @@ def tier1_checklist(f: Dict, walls_by_story: List[List[Dict]], heights: List[flo
         ("Connections", "Wood posts", "Posts positively tied to the foundation"),
         ("Connections", "Girder/column connection", "Positive connection between girders and posts"),
     ):
-        items.append(_item(group, name, rule, "U", "needs_site_check", "Not visible in public records"))
+        found = public.get(name)
+        items.append(_item(group, name, rule, *(found or ("U", "needs_site_check", "Not visible in public records"))))
 
+    # only items public data can settle are shown; site-visit-only items are left out entirely
+    items = [i for i in items if i["status"] != "U"]
     counts = {s: sum(1 for i in items if i["status"] == s) for s in ("C", "NC", "U")}
     return {"standard": "ASCE 41-17 Tier 1 checklist, W1a building type, Life Safety (screening)",
             "period_s": round(t_emp, 3), "sa_g": round(sa, 3), "c_factor": c_factor,
@@ -630,7 +653,10 @@ WOOD_TYPES = {"W1", "W1A", "W2"}
 
 @lru_cache(maxsize=64)
 def assess_building(building_id: str, added_plywood_m: float = 0.0) -> Dict:
-    with open(os.path.join(DATA_DIR, "buildings", f"{building_id}.json")) as fh:
+    path = building_file(building_id)
+    if not path:
+        raise FileNotFoundError(building_id)
+    with open(path) as fh:
         b = json.load(fh)
     f = b["fields"]
     val = lambda k: (f.get(k) or {}).get("value")

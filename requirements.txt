@@ -7,3 +7,5 @@ pillow>=10.0.0
 pypdf>=7.0.0
 PyMuPDF>=1.20.0
 numpy>=1.24.0
+shapely>=2.0
+jsonschema>=4.23

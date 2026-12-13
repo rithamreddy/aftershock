@@ -25,6 +25,7 @@ from .pipeline import (
 from .worker import worker
 from . import demo
 from .assessment import assess_building
+from . import ondemand
 from .address_search import search_address as address_search_fn
 
 app = FastAPI(title="AFTERSHOCK", version="1.0.0")
@@ -184,6 +185,28 @@ def address_search(q: str):
 def building_record():
     """Verified San Francisco soft-story property public record (local fixture)."""
     return demo.load_building().model_dump()
+
+
+@app.get("/api/lookup")
+def address_lookup(q: str):
+    """Parcels at any San Francisco address (city address table), marked prepared / ready / not built yet."""
+    if not q or len(q) > 200:
+        raise HTTPException(status_code=422, detail="give an address")
+    try:
+        return {"query": q, "results": ondemand.lookup(q)}
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"city address table unavailable: {exc}")
+
+
+@app.get("/api/buildings/{building_id}")
+def building_file_on_demand(building_id: str):
+    """A building file: prepared, already built, or built now from public records (about 10 s)."""
+    try:
+        return ondemand.get_building(building_id)
+    except ondemand.NotFound as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"could not gather the public records: {exc}")
 
 
 @app.get("/api/assessment/{building_id}")
