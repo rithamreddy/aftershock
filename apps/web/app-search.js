@@ -31,6 +31,16 @@ const searchState = {
   pga: 1.0,
 };
 
+function escapeHtml(text) {
+  if (!text) return "";
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
 async function api(path, opts={}){
   const headers = {};
   if (opts.body && !(opts.body instanceof FormData)) headers["Content-Type"]="application/json";
@@ -60,7 +70,8 @@ app.search = async function(q){
     window.$("searchHint").textContent = data.cached ? "(cached)" : "";
     renderResults(data.results || []);
   } catch(e){
-    window.$("searchHint").textContent = "Search unavailable.";
+    console.error("[app-search]", e);
+    window.$("searchHint").textContent = "Search unavailable: " + (e.message || e);
     window.$("resultsList").innerHTML = "";
     window.$("noMatch").style.display = "block";
     window.$("noMatch").innerHTML = "<div class=\"no-match-icon\">&#128531;</div><h3>No matching San Francisco record found</h3><p>Try another address or upload a floor plan instead.</div>";
