@@ -14,6 +14,10 @@ Checked December 12–13, 2026. Re-check any figure before quoting it publicly.
 | I5 | [Natural Hazard Mitigation Saves, 2019 Report](https://nibs.org/wp-content/uploads/2025/04/mitigationsaves2019_complete.pdf) | National Institute of Building Sciences, 2019 | Mitigation saves up to $13 for every $1 invested |
 | I6 | [Casualty study of the 1994 Northridge earthquake](https://www.iitk.ac.in/nicee/wcee/article/11_979.PDF) | 11th World Conference on Earthquake Engineering, 1996 | 16 people died in one three-story apartment building whose ground floor was a parking garage; those were 16 of the 22 deaths caused by structural failure |
 | I7 | [CAPSS: Earthquake loss estimates for San Francisco](https://www.sparisk.com/pubs/Porter-2009-CAPSS-Loss.pdf) | Community Action Plan for Seismic Safety (K. Porter), 2009 | Behavior of San Francisco's soft-story wood buildings in 1989 (Marina District) and in future scenarios |
+| I8 | [Overview of the HayWired Scenario Societal-Consequences Volume](https://pubs.usgs.gov/sir/2017/5013/vol3/r/sir20175013r.pdf) | USGS (A. M. Wein), 2021 | How a Hayward fault earthquake would affect housing, displacement and recovery |
+| I9 | [Analysis of Communities at Risk in the HayWired Scenario](https://jointventure.org/images/stories/pdf/LJohnson.pdf) | L. A. Johnson | 77,000–152,000 households displaced in the scenario |
+| I10 | [M6.9 October 17, 1989 Loma Prieta Earthquake](https://www.usgs.gov/programs/earthquake-hazards/science/m-69-october-17-1989-loma-prieta-earthquake) | USGS | 63 deaths, 3,757 injuries and about $6 billion in property damage; the strongest Bay Area earthquake since 1906 |
+| I11 | [M6.0 August 24, 2014 South Napa, California](https://www.usgs.gov/programs/earthquake-hazards/science/m60-south-napa-california-earthquake-august-24-2014) | USGS | The most recent damaging Bay Area earthquake, one of the three records the engine uses |
 
 ## 2. Why it is neglected
 
@@ -22,22 +26,25 @@ Checked December 12–13, 2026. Re-check any figure before quoting it publicly.
 | N1 | USGS forecast | I1 | The whole Bay Area | One probability for a whole region |
 | N2 | FEMA Hazus | [Hazus 6.1 Earthquake Model Technical Manual](https://www.fema.gov/sites/default/files/documents/fema_hazus-earthquake-model-technical-manual-6-1.pdf), FEMA, July 2024 | Losses for census blocks and tracts | Never models one building |
 | N3 | FEMA P-154 rapid visual screening | FEMA P-154, *Rapid Visual Screening of Buildings for Potential Seismic Hazards*, 3rd ed., 2015 | A score for one building | Needs a trained screener on the sidewalk, one visit at a time |
-| N4 | San Francisco mandatory soft-story program | SF Building Code ch. 5E; [Soft-Story Properties dataset](https://data.sf.gov/d/beah-shgi) | Wood frame, 3+ stories, 5+ units, built before 1978 | A building that misses any one of the four criteria is outside the law |
-| N5 | San Francisco concrete building screening program | sf.gov, Concrete Building Safety Program | Older concrete buildings: a screening form, due 2027 | Screening only; it does not require retrofits |
-| N6 | Requesting a building's plans | sf.gov, [Apply to get copies of official building plans](https://www.sf.gov/step-by-step--apply-get-copies-official-building-plans) and [Documents you need](https://www.sf.gov/information--documents-you-need-request-official-building-plans) | The building's actual drawings | $152 per plan set, $10.98 per design professional contacted, a notarized owner affidavit, an in-person visit to DBI, and up to 30 days |
-| N7 | Earthquake insurance | California Earthquake Authority, *2024 Market Conditions* (residential data call) | Who carries earthquake coverage | 12.48% of insured California residential policies include earthquake coverage, so about 87% do not (homeowners 14.94%, renters 12.73%, condo owners 14.15%) |
+| N4 | San Francisco mandatory soft-story program | SF Building Code ch. 5E; [Earthquake Safety Implementation Program](https://www.sf.gov/earthquake-safety-implementation-program-esip); [Soft-Story Properties dataset](https://data.sf.gov/d/beah-shgi) | Wood frame, 3+ stories, 5+ units, built before 1978 | A building that misses any one of the four criteria is outside the law |
+| N5 | San Francisco concrete building screening program | [DBI Concrete Building Screening Program](https://www.sf.gov/dbi-concrete-building-screening-program), sf.gov | Older concrete buildings: a screening form, due 2027 | Screening only; it does not require retrofits |
+| N6 | Requesting a building's plans | sf.gov, [Apply to get copies of official building plans](https://www.sf.gov/step-by-step--apply-get-copies-official-building-plans) , [Documents you need](https://www.sf.gov/information--documents-you-need-request-official-building-plans) and [Request public building records](https://www.sf.gov/requestbuildingrecords) | The building's actual drawings | $152 per plan set, $10.98 per design professional contacted, a notarized owner affidavit, an in-person visit to DBI, and up to 30 days |
+| N7 | Earthquake insurance | California Earthquake Authority, *2024 Market Conditions*; [CA Dept. of Insurance residential earthquake coverage study](https://www.insurance.ca.gov/0400-news/0200-studies-reports/0300-earthquake-study/) | Who carries earthquake coverage | 12.48% of insured California residential policies include earthquake coverage, so about 87% do not (homeowners 14.94%, renters 12.73%, condo owners 14.15%) |
 
 ## 3. Engineering standards and references
 
 | ID | Source | Org / date | Used for |
 | --- | --- | --- | --- |
-| E1 | FEMA P-154, *Rapid Visual Screening of Buildings for Potential Seismic Hazards: A Handbook*, 3rd ed. | FEMA, 2015 | Level 1 screening score, modifiers, seismicity regions |
+| E1 | [FEMA P-154, *Rapid Visual Screening of Buildings for Potential Seismic Hazards: A Handbook*, 3rd ed.](https://www.hsdl.org/document/839038) | FEMA, 2015 | Level 1 screening score, modifiers, seismicity regions |
 | E2 | [Hazus 6.1 Earthquake Model Technical Manual](https://www.fema.gov/sites/default/files/documents/fema_hazus-earthquake-model-technical-manual-6-1.pdf) | FEMA, July 2024 | Building types, drift thresholds for damage states, fragility curves |
 | E3 | ASCE 7, *Minimum Design Loads for Buildings and Other Structures*, Table 12.8-2 (as quoted in FEMA P-751) | ASCE / FEMA | Approximate fundamental period |
-| E4 | FEMA P-750, *NEHRP Recommended Seismic Provisions*, Part 1 Table 11.8-1 | FEMA, 2009 | Site amplification factors |
+| E4 | [FEMA P-750, *NEHRP Recommended Seismic Provisions*](https://www.fema.gov/node/nehrp-recommended-seismic-provisions-new-buildings-and-other-structures), Part 1 Table 11.8-1 | FEMA, 2009 | Site amplification factors |
 | E5 | ASCE 41, *Seismic Evaluation and Retrofit of Existing Buildings* | ASCE | Tier 1 checklist; BSE-2N design values |
 | E6 | A. K. Chopra, *Dynamics of Structures* | Pearson | Newmark time integration for multi-story buildings |
 | E7 | [Center for Engineering Strong Motion Data (CESMD)](https://www.strongmotioncenter.org/) | USGS / CGS | Recorded ground motions: Loma Prieta 1989, Northridge 1994, South Napa 2014 |
+| E8 | [FEMA P-807, *Seismic Evaluation and Retrofit of Multi-Unit Wood-Frame Buildings With Weak First Stories*](https://atcouncil.org/files/FEMA%20P-807Indexed.pdf) | FEMA / ATC, 2012 | How weak first stories in wood apartment buildings fail, and how retrofits target them |
+| E9 | [FEMA P-807-1, *Guidance and Recommendations for Soft, Weak, or Open-Front Buildings*](https://femap8071.atcouncil.org/?view=article&id=1:home&catid=2) | FEMA / ATC | Current understanding of soft, weak and open-front buildings |
+| E10 | [Hazus 6.1 Inventory Technical Manual](https://www.fema.gov/sites/default/files/documents/fema_hazus-inventory-technical-manual-6.1.pdf) | FEMA, 2024 | How Hazus classifies building types and occupancy |
 
 ## 4. Data sources
 
