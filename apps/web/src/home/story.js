@@ -39,20 +39,56 @@ function address(t) {
   else paint(F.solid);
 }
 
-// ---- seismograph under the shake card
+// ---- seismograph under the shake card, with axes and a cursor at the playback time
 const seis = document.getElementById('seis');
 function drawSeis(k) {
   const dpr = devicePixelRatio || 1, w = seis.clientWidth, h = seis.clientHeight;
   if (seis.width !== w * dpr) { seis.width = w * dpr; seis.height = h * dpr; }
   const x = seis.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
-  const n = SIM.t.length, half = h / 2 - 8;
-  const plot = (arr, y0, sc, col, lw) => { x.beginPath(); arr.forEach((v, i) => { const px = i / (n - 1) * w, py = y0 - v * sc; i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.strokeStyle = col; x.lineWidth = lw; x.stroke(); };
-  x.font = '11px Geist Mono'; x.fillStyle = MUTE; x.fillText('ground acceleration', 0, 10); x.fillText('ground-story drift', 0, half + 26);
-  plot(SIM.ag, half / 2 + 10, half / 2 / 1.0, INK, .8);
-  plot(SIM.drift0, half + 16 + half / 2, half / 2 / 0.022, RISK, 1.4);
-  x.strokeStyle = FAINT; x.setLineDash([3, 3]); const ye = half + 16 + half / 2 - 0.025 * half / 2 / 0.022; x.beginPath(); x.moveTo(0, ye); x.lineTo(w, ye); x.stroke(); x.setLineDash([]);
-  x.fillStyle = RISK; x.fillText('extensive damage 2.5%', w - 150, ye - 4);
-  if (k != null) { const px = k / (n - 1) * w; x.strokeStyle = INK; x.beginPath(); x.moveTo(px, 0); x.lineTo(px, h); x.stroke(); }
+  const n = SIM.t.length, T = SIM.t[n - 1], L = 40, R = w - 6, B = h - 34, gap = 22, ph = (B - 16 - gap - 16) / 2;
+  const X = (t) => L + t / T * (R - L);
+  // panel: title, zero line, y ticks, trace
+  const panel = (top, title, arr, lim, ticks, fmt, col, lw) => {
+    const y0 = top + 16 + ph / 2, Y = (v) => y0 - v / lim * ph / 2;
+    x.font = '11px Geist'; x.fillStyle = MUTE; x.textAlign = 'left'; x.fillText(title, L, top + 10);
+    x.font = '10px Geist Mono'; x.textAlign = 'right';
+    for (const v of ticks) { x.strokeStyle = v ? '#F0EFEC' : FAINT; x.lineWidth = 1; x.beginPath(); x.moveTo(L, Y(v)); x.lineTo(R, Y(v)); x.stroke(); x.fillStyle = MUTE; x.fillText(fmt(v), L - 6, Y(v) + 3); }
+    x.beginPath(); arr.forEach((v, i) => { const px = X(SIM.t[i]), py = Y(v); i ? x.lineTo(px, py) : x.moveTo(px, py); }); x.strokeStyle = col; x.lineWidth = lw; x.stroke();
+    return Y;
+  };
+  panel(0, 'Ground acceleration (g)', SIM.ag, 1.1, [-1, 0, 1], (v) => v.toFixed(0), INK, .8);
+  const Yd = panel(16 + ph + gap, 'Ground-story drift (%)', SIM.drift0.map((v) => v * 100), 2.8, [-2, 0, 2], (v) => v.toFixed(0), RISK, 1.4);
+  x.strokeStyle = RISK; x.globalAlpha = .5; x.setLineDash([3, 3]); x.beginPath(); x.moveTo(L, Yd(2.5)); x.lineTo(R, Yd(2.5)); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
+  x.font = '10px Geist Mono'; x.fillStyle = RISK; x.textAlign = 'right'; x.fillText('extensive damage 2.5%', R, Yd(2.5) - 4);
+  // time axis
+  x.strokeStyle = FAINT; x.beginPath(); x.moveTo(L, B); x.lineTo(R, B); x.stroke();
+  x.fillStyle = MUTE; x.textAlign = 'center';
+  for (let t = 0; t <= T; t += 5) { x.beginPath(); x.moveTo(X(t), B); x.lineTo(X(t), B + 4); x.stroke(); x.fillText(String(t), X(t), B + 15); }
+  x.font = '11px Geist'; x.fillText('Time (s)', (L + R) / 2, h - 3); x.textAlign = 'left';
+  if (k != null) { const px = X(k); x.strokeStyle = INK; x.lineWidth = 1; x.beginPath(); x.moveTo(px, 0); x.lineTo(px, B); x.stroke(); }
+}
+
+// ---- playback: one clock (pt, seconds into the record) drives the building, bars, readouts and chart
+const NS = SIM.t.length, DUR = SIM.t[NS - 1], STORY_H = 3;
+const driftOf = (u) => u.map((v, q) => Math.abs(v - (q ? u[q - 1] : 0)) / STORY_H);
+const MAXD = SIM.u.reduce((m, u) => driftOf(u).map((d, q) => Math.max(d, m[q])), [0, 0, 0, 0]);
+MAXD.forEach((d, q) => { document.getElementById('mx' + q).textContent = (d * 100).toFixed(2) + '%'; });
+let pt = 0, playing = false, touched = false, last = null, selG = true;
+const pp = document.getElementById('pp'), scrub = document.getElementById('scrub'), scrubT = document.getElementById('scrub-t'), selBtn = document.getElementById('selg');
+const setPlaying = (v) => { playing = v; pp.textContent = v ? 'Pause' : 'Play'; pp.setAttribute('aria-label', v ? 'Pause' : 'Play'); };
+setPlaying(false);
+pp.addEventListener('click', () => { touched = true; if (!playing && pt >= DUR) pt = 0; setPlaying(!playing); });
+document.getElementById('rs').addEventListener('click', () => { touched = true; pt = 0; setPlaying(!reduce2); });
+scrub.addEventListener('input', () => { touched = true; setPlaying(false); pt = +scrub.value; });
+selBtn.addEventListener('click', () => { selG = !selG; selBtn.setAttribute('aria-pressed', String(selG)); });
+// ground story of the render (image px, 1064x924, upright frame); its top moves with the sway
+const GS = { base: [[285, 690], [490, 752], [790, 586]], top: [[790, 491], [490, 657], [285, 595]], sway: [24, 10] };
+function markGround(s) {
+  const k = cv.width / 1064, dx = s * GS.sway[0], dy = s * GS.sway[1];
+  cx.beginPath();
+  GS.base.forEach(([a, b], i) => (i ? cx.lineTo : cx.moveTo).call(cx, a * k, b * k));
+  GS.top.forEach(([a, b]) => cx.lineTo((a + dx) * k, (b + dy) * k));
+  cx.closePath(); cx.fillStyle = 'rgba(232,89,12,.18)'; cx.fill(); cx.strokeStyle = RISK; cx.lineWidth = 2 * k; cx.stroke();
 }
 
 // pose frames run from full sway one way (0) through upright (6) to full sway the other way (12)
@@ -68,25 +104,31 @@ function frame(now) {
     else if (mode === 'model') paint(F.xray);
     else if (mode === 'modes') blend(F.mode, pose(reduce2 ? 0 : Math.sin(2 * Math.PI * t / (0.615 * 4))));
     else if (mode === 'shake') {
-      const n = SIM.t.length, f = reduce2 ? n - 1 : (t * 10) % n, i = Math.floor(f), j = Math.min(n - 1, i + 1), r = f - i;
+      if (playing && last != null) { pt += (now - last) / 1000; if (pt >= DUR) { pt = DUR; setPlaying(false); } }
+      const f = Math.min(NS - 1, pt / 0.1), i = Math.floor(f), j = Math.min(NS - 1, i + 1), r = f - i;
       const u = SIM.u[i].map((v, q) => v + (SIM.u[j][q] - v) * r);
-      blend(F.shake, pose(u[3] / ROOF));
-      const dr = u.map((v, q) => Math.abs(v - (q ? u[q - 1] : 0)) / 3);
-      dr.forEach((d, q) => { document.getElementById('m' + q).style.width = Math.min(100, d / 0.025 * 100) + '%'; document.getElementById('mv' + q).textContent = (d * 100).toFixed(2) + '%'; });
-      document.getElementById('h-t').textContent = SIM.t[i].toFixed(1) + ' s';
+      const sw = u[3] / ROOF;
+      blend(F.shake, pose(sw));
+      if (selG) markGround(Math.max(-1, Math.min(1, sw)));
+      driftOf(u).forEach((d, q) => { document.getElementById('m' + q).style.width = Math.min(100, d / 0.025 * 100) + '%'; document.getElementById('mv' + q).textContent = (d * 100).toFixed(2) + '%'; });
+      document.getElementById('h-t').textContent = pt.toFixed(1) + ' s';
       document.getElementById('h-ag').textContent = (SIM.ag[i] >= 0 ? '+' : '') + SIM.ag[i].toFixed(2) + ' g';
       document.getElementById('h-u').textContent = Math.round(u[3] * 1000) + ' mm';
       const th = Math.abs(SIM.drift0[i]), hh = document.getElementById('h-th'); hh.textContent = (th * 100).toFixed(2) + '%'; hh.classList.toggle('hot', th > 0.01);
-      drawSeis(i);
+      if (document.activeElement !== scrub) scrub.value = pt.toFixed(1);
+      scrubT.textContent = pt.toFixed(1) + ' s';
+      drawSeis(pt);
     }
     else if (mode === 'score') paint(F.scored);
     else if (mode === 'fix') paint(F.fix);
   }
+  last = now;
   requestAnimationFrame(frame);
 }
 const order = ['records', 'model', 'modes', 'shake', 'score', 'fix'];
 const io2 = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) {
   mode = e.target.dataset.s; stage.dataset.s = mode; t0 = performance.now();
+  if (mode === 'shake' && !touched && !reduce2) setPlaying(true);  // starts once on arrival; the controls take over after
   navA.forEach((a, i) => a.classList.toggle('on', order[i] === mode));
 } }, { rootMargin: '-45% 0px -45% 0px' });
 document.querySelectorAll('.story .sc').forEach((el) => io2.observe(el));
