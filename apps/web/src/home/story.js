@@ -93,8 +93,8 @@ function orbit(t) {
     }
   }
   // the building grows out of the burst with an overshoot, revealed bottom to top
-  const s = 0.15 + 0.85 * overshoot(k), top = 510 - 330 * easeOut(k);
-  out += `<defs><clipPath id="rise"><rect x="0" y="${top.toFixed(1)}" width="760" height="660"/></clipPath></defs>`;
+  const s = 0.15 + 0.85 * overshoot(k), top = 510 - 600 * easeOut(k);  // ends above the far roof corner (y ≈ 120)
+  out += `<defs><clipPath id="rise"><rect x="-200" y="${top.toFixed(1)}" width="1160" height="1200"/></clipPath></defs>`;
   return out + `<g clip-path="url(#rise)" opacity="${Math.min(1, k * 3).toFixed(2)}" transform="translate(${CX} ${CY}) scale(${s.toFixed(3)}) translate(${-CX} ${-CY})">${draw([0, 0, 0, 0, 0], { datum: k > 0.85 })}</g>`;
 }
 const peak = [0, 0, 0, 0];
