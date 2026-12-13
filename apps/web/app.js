@@ -1,6 +1,6 @@
 /* AFTERSHOCK app.js — Core utilities shared by app.html and app-search.js */
 
-const API = "http://localhost:8000/api";
+const API = "http://localhost:8000";
 
 const $ = (id) => document.getElementById(id);
 
