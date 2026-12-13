@@ -1,114 +1,265 @@
-# AFTERSHOCK
+# AfterShock
 
-Blind Spot Hackathon 24-hour prototype — an upload-first building-evidence review
-tool with a transparent, tested educational shaking model.
+**AfterShock is a seismic screening engine that fuses nine public datasets into a calibrated
+multi-degree-of-freedom model of any San Francisco building, simulates its response to recorded
+earthquakes with Newmark time-stepping, and converts peak drift into a 0–100 score using Hazus
+fragility curves and FEMA P-154.**
 
-> **Never a safety verdict.** AFTERSHOCK never presents a building as safe or
-> unsafe, never predicts collapse/damage/habitability/failure, and never gives a
-> retrofit design or construction instruction. Shaking output is labeled
-> "Illustrative model output — not a structural safety assessment."
+**Live site:** _coming soon_ · **2-minute video:** _coming soon_ ·
+**[Method](docs/scoring.md)** · **[Data sources](docs/data-sources.md)** · **[Validation](docs/validation.md)** ·
+Built during [Blind Spot](https://www.blindspothack.io/), 12–13 December 2026
 
-## What it does (upload-first MVP)
+![AfterShock's report for 4950 California St: a screening score of 54 out of 100 (High), the Street View photo showing the garage doors, the weakest point (a ground floor with 26 % of the wall strength above it) and a what-if retrofit lowering the score from 54 to 23](docs/img/report.png)
 
-1. Open the app — one-click "Load prepared demo" (verified SF property + sample floor plan) OR upload your own floor-plan/blueprint.
-2. Upload a floor-plan image/PDF and optional evidence images/video.
-3. See a processing progress rail (ingest → render → normalize → parse → review → register → compare → model → report).
-4. View the normalized floor plan with candidate geometry overlaid (walls, doors, windows, uncertain regions).
-5. Human review: accept, edit, delete, or add geometry. Automated candidates vs. human-confirmed are shown separately.
-6. Run a conservative plan-vs-supplied-evidence comparison (documented match / possible discrepancy / not seen / not comparable — never a structural conclusion).
-7. Inspect the assumption ledger (every input: value, units, origin, evidence status, limitation).
-8. Run the illustrative lumped-mass shear-building model only when assumptions are sufficient; see animated relative movement, charts, and units.
-9. Export/view a report preserving evidence, uncertainty, assumptions, and limitations.
+_The report for 4950 California St: score and breakdown, the building as it stands, its weaknesses worst
+first, and what a ground-floor retrofit would change._
 
-No address search, no live APIs, no citywide map, no AI perception as a safety determinant. CubiCasa5K is an optional candidate-geometry provider with a deterministic fallback.
+## For the judges, in 30 seconds
 
-## Verified demo property (local fixture, no live API)
+| | |
+| --- | --- |
+| **The problem** | 58,000 San Franciscans live above an open ground floor (garages, shopfronts), the building type that fails first. In a M7.2 San Andreas earthquake, the city's own study expects 80 % of those buildings to be posted unsafe to occupy and 30 % to collapse: 46,000 people made homeless and 17,000 living in buildings that come down. The Bay Area has a 72 % chance of a M6.7+ earthquake before 2043. |
+| **The blind spot** | Nobody is looking at most of these buildings. The city's soft-story list began as a sidewalk survey by volunteer engineers; its retrofit law covers only buildings that meet all four of its criteria. The records that could tell an owner or tenant where their building stands are split across city, state and federal agencies; one building's plans cost $152 and about 30 days to request. |
+| **The tool** | Type any San Francisco address. AfterShock gathers that building's records from 9 public datasets in seconds, builds a floor-by-floor model, shakes it with three recorded earthquakes and returns a 0–100 screening score with its breakdown, the weaknesses worst first, a Tier 1 checklist and next steps. |
+| **How it works, technically** | **Records → structure.** The address is matched to a parcel; 9 public datasets (assessor roll, soft-story list, two permit systems, LiDAR footprints, USGS soil, CGS hazard zones, fault database, USGS design maps) fill a schema-checked building file where every value carries its source, date and provenance. **Structure → model.** A lumped-mass shear building: one mass per floor, one spring per story. Total stiffness is calibrated so the first-mode period matches ASCE 7's T = C_t·h_n^x; each story's stiffness then scales with its wall density from a matched floor plan (CubiCasa5K stand-ins plus a garage typology), so an open ground floor softens the model the way it softens the building. Rayleigh damping at 5 % in modes 1 and 2. **Model → shaking.** Three recorded earthquakes (Loma Prieta 1989, Northridge 1994, South Napa 2014; CESMD records) are scaled to the site's USGS design shaking and site-class amplification, then integrated with Newmark's average-acceleration method (γ = ½, β = ¼) at Δt = 0.005 s, using a factored tridiagonal solve so each step costs O(stories). **Shaking → score.** Peak interstory drift per story feeds Hazus lognormal fragility curves for P(extensive damage); that is blended 50/50 with FEMA P-154 rapid screening into a 0–100 score. The solver matches closed-form answers within 0.75 %, and a full engine run takes a median of 6.8 ms. |
+| **The evidence** | The scores separate the cases they should: an unretrofitted soft-story building scores **54**; the same building with a what-if retrofit scores **23**, the same as a real building the city lists as retrofitted (**23**); a 2003 wood building scores **0**. |
+| **What it cannot do** | It uses representative floor plans, not each building's own; it cannot see inside walls or foundations; it is a screening aid, not an engineer's evaluation. All limits are [below](#limits-we-know-about). |
 
-**1000 Filbert St, San Francisco, CA 94133** — Parcel `0093010` (Block 0093, Lot 010), Russian Hill, Board District 3.
-- Soft-Story Program: `Work Complete, CFC Issued`, Tier 4 (DataSF `beah-shgi`, data as of 2026-10-07).
-- Building Permits rows exist (DBI `i98e-djp9`); none explicitly describe soft-story retrofit structural work → labeled **Unknown** ("not found in the sources checked").
-- Program inclusion does **not** prove danger, noncompliance, or lack of retrofit.
+## Before the headlines
 
-## Stack
+On 17 January 1994, in Northridge, 16 people died in one three-story apartment building whose ground
+floor was a parking garage. Of the 22 deaths caused purely by structural failure in that earthquake,
+16 were in that one building (WCEE, 1996). In 1989, in San Francisco's Marina District, about 30 % of the
+corner soft-story apartment buildings were red-tagged, and 6 collapsed (CAPSS, 2009).
 
-- Backend: Python FastAPI + uvicorn (stdlib + pydantic, pillow, pypdf).
-- Physics: `services/api/physics.py` — deterministic lumped-mass shear model, Newmark average-acceleration (γ=0.5, β=0.25), SI units.
-- Storage: per-run artifact dirs under `runs/<run_id>/` (run.json, blueprint.json, assumptions.json, comparison.json, model/response.json, report.json).
-- Frontend: homepage in `apps/web/` (Vite + three.js; see `apps/web/README.md`).
-- API: `services/api/` (FastAPI). Sample data: `data/samples/`.
-- Tests: `services/api/tests/test_physics.py`, `services/api/tests/test_pipeline.py` (stdlib unittest).
-- Optional floor-plan inference: CubiCasa5K reference (github.com/CubiCasa/CubiCasa5k) — NOT bundled, NOT required; deterministic baseline + human review is the fallback.
+The same kind of building is still standing, still lived in, in every San Francisco neighborhood. Most
+of the people inside have no way to know whether theirs is one of them, or what was ever done about it.
 
-## Run the app
+**AfterShock reads the records that already exist and shows, for one address at a time, what the
+building is likely to do when the ground moves, before the headlines, not after.**
+
+![The sample building, 4950 California St, modeled with its open ground floor leaning under a recorded earthquake](apps/web/public/steps/scored.jpg)
+
+_4950 California St, a 1923 three-story wood building with a garage ground floor, as AfterShock models
+it: the open ground story (orange) takes almost all of the movement._
+
+## How it meets the four criteria
+
+**Importance.**
+
+*Statistically, it is a question of when.* The USGS puts the chance of at least one M6.7+ earthquake
+in the Bay Area before 2043 at **72 %**, and of a M6.0+ at **98 %** (Fact Sheet 2016-3020).
+
+*Economically, the losses are regional.* The USGS HayWired scenario, a M7.0 on the Hayward Fault,
+estimates **more than $82 billion** in property damage and business disruption, plus fire losses
+approaching **$30 billion** (2016 dollars). San Francisco's soft-story buildings alone are worth about
+**$14 billion** to replace (CAPSS). And **85 %** of insured California homes had no earthquake policy
+from the state insurer in 2024 (California Earthquake Authority): most owners would pay for the damage
+themselves.
+
+*Humanly, it is about who is inside.* HayWired estimates **800 deaths, 18,000 injuries and more than
+2,500 people needing rescue from collapsed buildings**, and up to **152,000 households (about 411,000
+people) displaced**. In San Francisco, the 58,000 people living in soft-story buildings are 8 % of the
+city: in a M7.2 San Andreas earthquake, **46,000 of them would lose their homes**. Concrete buildings, whose
+retrofit standards are voluntary, are expected to account for **half of all structural deaths and
+injuries** in that earthquake (SF CAPSS). Abroad, the pattern is the same: **35,355 buildings collapsed**
+in the 2023 Türkiye earthquakes, with ground floors left open for shopfronts a key cause (AFAD, EERI).
+
+*Meeting today's code is not the finish line.* HayWired estimates that even if every building in the
+region met current code, **0.4 % could collapse and 5 % could be unsafe to occupy**: codes protect
+lives, not buildings. Knowing which building you are in matters either way.
+
+**Neglectedness.**
+
+*No one is looking at most buildings.* What San Francisco knows about its soft-story buildings began with
+**a sidewalk survey of about 4,400 buildings by volunteer structural engineers** (CAPSS, 2009). The
+mandatory retrofit program that followed covers wood buildings with **3+ stories, 5+ homes, built before
+1978**: about 5,000 buildings. Miss one criterion and nothing is required. Concrete buildings have
+**voluntary** standards only. We found no routine, public structural check of the rest of the city's
+existing buildings.
+
+*The records exist, but they are scattered and unread.* To understand one building today, a resident
+would have to piece together:
+
+| What | Where it lives |
+| --- | --- |
+| Year built, stories, construction type, units | Assessor's tax roll |
+| Whether the city flagged it as soft-story, and its status | A separate soft-story program list |
+| Whether any retrofit or bolting was ever done | Two permit systems (legacy DBI and PermitSF) |
+| Height, footprint, neighbors | A LiDAR footprint dataset |
+| Soil, liquefaction and landslide zones, faults | California Geological Survey and USGS maps |
+| How hard the ground will shake there | USGS design-map service |
+| The building's actual plans | A records request: **$152 and about 30 days** |
+
+Nine sources, four agencies, three of them outside the city, and no one whose job is to put them together
+for the people who live there. The city notifies owners on its list; we found no notice for tenants.
+
+![The homepage's "Start with an address" step: a table of the six sources the simulation needs (assessor roll, soft-story list, permits, footprints, floor plan match, strong-motion record), beside an animation of those records orbiting an empty lot before the building is assembled](docs/img/sources.png)
+
+_What AfterShock pulls together for one address. Each document on the right is a separate source._
+
+*The tools that exist need a person or come too late.* FEMA's rapid visual screening (P-154) needs a
+trained screener at each building. Research tools read floor plans or a single street photo, not one
+address for a resident. Post-earthquake inspection is thorough, but it happens after the damage. See
+[Who else is working on this](#who-else-is-working-on-this).
+
+**Build.** A working site, an API and a records pipeline:
+- any San Francisco address is gathered from 9 public datasets on request (2–10 s), with 8 buildings
+  prepared and checked by hand;
+- a TypeScript engine (lumped-mass model, Newmark solver at Δt = 0.005 s, Hazus fragility, FEMA P-154)
+  checked against closed-form answers (within 0.75 %), running in a median of 6.8 ms;
+- a report with an ASCE 41 Tier 1 checklist whose site items (touching neighbors, hillside, foundation
+  bolting) are filled from footprints, USGS elevations and permits;
+- 57 backend tests and 64 engine tests, all passing; the pipeline's suite is documented in
+  [validation.md](docs/validation.md).
+
+**Honesty.** Every input carries its provenance: documented (read from a record), derived (computed from
+records), representative (a stand-in floor plan) or default (a cited typical value). Every published
+coefficient lives in one file, `tables.ts`, with its table and page. Deviations from the method are listed
+in [scoring.md](docs/scoring.md). Records gathered on request say so on the report.
+
+## What we found (18 buildings, 13 December 2026)
+
+| Building | Score | What drives it |
+| --- | --- | --- |
+| 4950 California St, 1923 wood, soft story **not** retrofitted | **54** · High | P-154 takes −0.9 for the soft story; the simulation adds 16 points |
+| Same building, what-if retrofit | **23** · Low | Ground story 3× stiffer: the simulation's share drops to 0.3 points |
+| 1407 Francisco St, 1925 wood, soft story retrofitted (city record) | **23** · Low | Matches the what-if |
+| 1624 Sacramento St, 1908 concrete, 4 stories | **60** · High | Concrete type, and the simulation adds 25 points |
+| 3650 18th St, 2003 wood, 4 stories | **0** · Low | Built after modern codes: P-154 S = 3.8 |
+| 10 addresses gathered on request | 18–26 | Mostly retrofitted soft-story buildings |
+
+![Two report cards side by side: 4950 California St, soft-story program Non-Compliant, scores 54 (High); 1407 Francisco St, soft-story program Work Complete, scores 23 (Low)](docs/img/retrofit-compare.png)
+
+_Two 1920s three-story wood buildings with garage ground floors. Left: not retrofitted, 54. Right: retrofit
+on record with the city, 23._
+
+Scores are averaged over three recorded earthquakes, each scaled to the site's USGS design shaking:
+1989 Loma Prieta M6.9, 1994 Northridge M6.7 and 2014 South Napa M6.0.
+
+Many retrofitted wood buildings land on the same 18–25: with few inputs available from records, the
+P-154 half gives them the same value and the simulation adds little. See [What's next](#whats-next).
+
+## How it works
+
+1. **Find**: the address is matched to a parcel through the city's address system.
+2. **Gather**: the assessor roll, soft-story list, permits, footprint, soil, hazard zones and design
+   shaking are pulled for that parcel; each value keeps its source and date.
+3. **Model**: one mass per floor and one spring per story. Story stiffness follows how much solid wall
+   each floor has, from a matched representative plan, so an open garage makes the ground story soft.
+4. **Shake**: the model is solved every 5 ms under three recorded earthquakes scaled to the site.
+5. **Score**: half FEMA P-154, half the simulated chance of extensive damage in the worst story:
+   `score = round(100 · (½ · clamp(1 − S/3, 0, 1) + ½ · P_ext))`.
+
+![The shake step on the homepage at 5.7 s: playback controls, ground acceleration and ground-story drift charts with a time cursor, a floor-by-floor drift panel showing 1.43 % at the ground story against 0.05–0.17 % above, and the building leaning with its ground story outlined](docs/img/shake.png)
+
+_The shake step at the moment of peak ground-story drift: the ground story moves 1.43 % of its height while
+the floors above barely move. The charts, the drift panel and the building share one playback clock._
 
 ```
-# from the repo root
-# install deps (one-time)
-pip3 install -r requirements.txt
-
-# start the API
-python3 -m uvicorn services.api.main:app --host 127.0.0.1 --port 8000
-
-# homepage
-cd apps/web && npm install && npm run dev
+address ──► parcel (EAS) ──► assessor · soft-story list · permits · footprint · soil · hazard zones · USGS design maps
+                                                         │
+                               building file (every value with source + date + provenance)
+                                                         │
+                 lumped-mass model ◄── representative floor plan (wall density per story)
+                                                         │
+                Newmark, Δt = 0.005 s × 3 recorded earthquakes ──► peak drift ──► Hazus P(extensive)
+                                                         │
+                               FEMA P-154 S ──► 0–100 screening score + Tier 1 checklist + next steps
 ```
 
-No API key needed. The demo property and sample plan ship locally.
+## Measured, not claimed
 
-## Run tests
+- The solver matches the closed-form steady-state answer for a single story within 0.75 % across
+  frequency ratios 0.5–2.0 ([validation.md](docs/validation.md)).
+- A full engine run on an 8-story building under a 40 s record takes a median of 6.8 ms (max 8.5 ms).
+- P-154 and Hazus values were read from the source PDFs and checked against page renders, not typed
+  from memory.
+- The 72 % and the magnitude table (98 / 72 / 51 / 20 %) were checked against USGS Fact Sheet 2016-3020.
+- Floor weights cannot change a drift or a score: stiffness is calibrated to the period, and a test
+  checks this from 0.8 to 9.0 kPa.
 
+## Limits we know about
+
+- Floor plans are representative stand-ins (CubiCasa5K and a garage typology), not each building's plans.
+- It cannot see inside walls, connections, foundations or material condition.
+- Records gathered on request are automatic and not checked by hand.
+- The Tier 1 checklist covers wood-frame buildings only; items that need a site visit are left out.
+- Footprints and roof heights come from 2010 LiDAR and can be rough.
+- One factor scales each record to the site, so frequency content is not site-specific.
+- Street View is a keyless embed; a public launch would need a Maps Embed API key.
+
+## Who else is working on this
+
+- **FEMA P-154 rapid visual screening**: trained screeners score visible features; it ranks buildings for
+  engineers but needs a person at each building.
+- **San Francisco's soft-story program**: required retrofits for about 5,000 listed buildings; buildings
+  outside its four criteria are not covered.
+- **Street-image soft-story detection** (research): flags soft stories from one street photo, with no
+  floor-by-floor measure or shaking.
+- **Floor-plan reading for seismic screening** (research): extracts walls and columns from drawings, but
+  needs the drawings, which cost $152 and 30 days per building in San Francisco.
+- **Post-earthquake inspection**: thorough, but after the damage.
+
+AfterShock's contribution is the combination: public records in, a physical model shaken by real
+earthquakes, and a score that shows its breakdown, for any address, in seconds.
+
+## Run it
+
+```bash
+git clone https://github.com/rithamreddy/aftershock && cd aftershock
+
+# backend
+pip install -r requirements.txt
+python -m uvicorn services.api.main:app --host 127.0.0.1 --port 8000
+
+# frontend (second terminal)
+cd apps/web && npm install && npm run dev        # http://localhost:5173
+
+# tests
+python -m unittest services.api.tests.test_ondemand services.api.tests.test_assessment \
+  services.api.tests.test_physics services.api.tests.test_pipeline   # 57
+cd apps/web && npx vitest run                                          # 64
 ```
-# from the repo root
-python3 -m unittest discover -s services/api/tests
-```
 
-41 tests: physics matrix construction, zero-motion/zero-initial-state, g↔m/s² conversion (null/NaN/∞ safe), hand-checked simple input, repeatability, invalid-input errors, drift correctness, hypothetical-multiplier isolation, time-step metadata, chart-value equality, missing-assumption handling, pipeline ingest/render/normalize/parse/register/compare/model/report, conservative not-comparable classification, model-blocked-without-scale, report prohibited-language guard, demo property verification, API health/building/upload endpoints, address search (local index match, no-match, empty query, no prohibited language).
+Python 3.12+, Node 20+. No API keys.
 
-## Data contracts (versioned JSON)
+**Deploy:** backend on any Python host (start `uvicorn services.api.main:app --host 0.0.0.0 --port $PORT`,
+health check `/api/health`); frontend on Vercel with root `apps/web`. `apps/web/vercel.json` forwards
+`/api/*` to the backend.
 
-- `run.json` — run id, timestamps, input files/hashes, per-step status, warnings/errors, output provenance.
-- `blueprint.json` (schema v1.0) — candidate geometry (wall, room, door, window, column_or_post_candidate, opening, stair_candidate, unknown_mark), source (cubic_candidate/deterministic_baseline/human_added), confidence, human_review status, structural-evidence layer (all Unknown unless documented).
-- `assumptions.json` — assumption ledger: parameter, value, units, origin, evidence status, uncertainty, limitation.
-- `comparison.json` — conservative classifications: documented_match / possible_discrepancy / not_seen / not_comparable, with visibility basis and limitations.
-- `model/response.json` — deterministic simulation inputs + outputs (all with units), status, warnings.
-- `report.json` — 10-section report: input provenance, documented public record, automated interpretation, human confirmed/corrected, comparison, unknowns/gaps, assumptions/units, illustrative output, follow-up questions, limitations & safety boundary.
+## What's next
 
-## CubiCasa5K (optional, not bundled)
+- Feed the facts we already gather into the score: footprint shape (plan irregularity), hillside sites,
+  touching neighbors and liquefaction zones, so similar buildings stop landing on the same number.
+- Read permit descriptions to tell a full soft-story retrofit from partial work.
+- Train a physics-informed neural operator on the Newmark solver's outputs, so the city's whole building
+  stock can be screened at once; the exact solver stays as the reference it is checked against.
+- Let an owner or engineer upload the building's real plans to replace the stand-in.
+- Other cities with open assessor and permit data.
 
-Reference only: https://github.com/CubiCasa/CubiCasa5k — DOI https://doi.org/10.5281/zenodo.2613548 — CC BY-NC-SA 4.0.
+## Built at the hackathon, and with AI
 
-The full ~5.5 GB dataset is NOT downloaded or bundled. The app works completely without it. If compatible CubiCasa code + weights are present in the environment, they may be wired as the `cubicasa` provider; otherwise the `deterministic_baseline` provider generates candidate geometry and the human-review canvas carries the demo. CubiCasa output is candidate floor-plan geometry only — never structural truth, never load-bearing determination.
+- Built during Blind Spot, 12–13 December 2026, by a team of four:
+  Shaunak ([@shaunakrk10](https://github.com/shaunakrk10)), records pipeline;
+  Rithik ([@RithikSamanthula](https://github.com/RithikSamanthula)), engine;
+  Ritham ([@rithamreddy](https://github.com/rithamreddy)), website, report and demo;
+  Aarush ([@2028agupta](https://github.com/2028agupta)), integration and deploy.
+- Written with Claude Code (Anthropic) as a coding agent. The numbers come from public records, published
+  tables and recorded earthquakes, not from a model's judgement.
+- Building renders: Blender. Earthquake records: CESMD. City data: DataSF (ODC PDDL). USGS and CGS data:
+  public domain. CubiCasa5K floor plans: CC BY-NC-SA 4.0. Code: MIT.
 
-CC BY-NC-SA 4.0 attribution retained; license notice shown with any CubiCasa example.
+## Sources
 
-## Safety & honesty boundaries (enforced in code + UI)
-
-- No safety verdict, collapse prediction, risk score, safety rating, failure prediction, or retrofit recommendation anywhere (asserted in `models.assert_no_prohibited_language` on every report).
-- "Illustrative model output — not a structural safety assessment" shown beside shaking output and in the report.
-- "Not validated for this specific building" beside the model.
-- Empty values never imply zero/false/none; unknowns carry an explicit "Unknown" value.
-- Review flags are evidence flags (scale_missing, registration_unavailable, material_unknown, model_not_validated_for_property) — never "red flags"/danger labels.
-- Hypothetical parameters (ground-floor stiffness multiplier) labeled as model-only, not a retrofit.
-- Plan vs. evidence: without scale/registration → "not comparable," never a fabricated alignment.
-- Property record and uploaded case kept separate; an uploaded blueprint is never silently tied to 1000 Filbert St.
-
-## Definition of done (verified)
-
-- Clean install + `python3 -m uvicorn main:app` works.
-- Health endpoint responds.
-- Fresh run creatable; real plan image upload works; PDF first-page path documented.
-- Prepared the demo loads without network.
-- Pipeline status changes visible via progress rail.
-- Normalized plan preview renders; candidate geometry renders.
-- Manual review changes an element; reviewed geometry saved and reloads.
-- Comparison yields conservative classifications; missing scale/registration → not comparable.
-- Physics endpoint deterministic; charts use returned values; every number has units.
-- Assumptions visible; report values match API values.
-- Tests pass from a clean environment (41/41).
-- No prohibited safety-verdict language in user-facing text.
-- README documents setup, data, CubiCasa license, limitations, model equations, fallback mode.
-2:00–2:30 Useful outcome — open report; neutral questions for a qualified professional; end with limitation statement.
-
-## License
-
-City/County of San Francisco data: Open Data Commons PDDL. Prototype code: MIT. CubiCasa5K examples: CC BY-NC-SA 4.0.
+- USGS Fact Sheet 2016-3020, *Earthquake Outlook for the San Francisco Bay Region 2014–2043*:
+  https://pubs.usgs.gov/fs/2016/3020/
+- USGS Fact Sheet 2018-3016, *The HayWired Earthquake Scenario—We Can Outsmart Disaster*:
+  https://pubs.usgs.gov/fs/2018/3016/
+- Porter (2009), *CAPSS soft-story loss estimates*, for San Francisco's Community Action Plan for
+  Seismic Safety: https://www.sparisk.com/pubs/Porter-2009-CAPSS-Loss.pdf
+- Peek-Asa et al., *Casualty patterns in the 1994 Northridge, California earthquake*, 11th WCEE (1996):
+  https://www.iitk.ac.in/nicee/wcee/article/11_979.PDF
+- San Francisco Existing Building Code ch. 5E (soft-story program); SF ordinance 250211 (CAPSS concrete
+  figures); California Earthquake Authority (insurance take-up); AFAD and EERI (Türkiye 2023); sf.gov
+  (plan-request fee)
