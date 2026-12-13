@@ -13,7 +13,7 @@ import os
 import sys
 import unittest
 
-from backend.physics import (  # noqa: E402
+from services.api.physics import (  # noqa: E402
     ModelInputs, ModelResult, simulate, result_to_json, validate_inputs_no_silent_fill,
     build_mass_matrix, build_stiffness_matrix, build_damping_matrix,
     g_to_ms2, ms2_to_g, _newmark_step, _solve_linear, _synthetic_ground_motion,

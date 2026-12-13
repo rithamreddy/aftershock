@@ -8,7 +8,7 @@ runtime status. Regenerate by running the commands below from a clean shell.
 ## 1. Dependency command
 
 ```
-cd /Users/shaunakkanagal/ritham-aftershock
+# from the repo root
 pip3 install fastapi uvicorn python-multipart pillow pypdf PyMuPDF numpy
 ```
 
@@ -17,7 +17,7 @@ Verified Python version: 3.13.
 ## 2. Exact launch command (from repository root)
 
 ```
-python3 -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+python3 -m uvicorn services.api.main:app --host 127.0.0.1 --port 8000
 ```
 
 The homepage is in `apps/web/` (`npm install && npm run dev`).
@@ -25,14 +25,14 @@ The homepage is in `apps/web/` (`npm install && npm run dev`).
 ## 3. Test command and count
 
 ```
-python3 -m unittest discover -s tests
+python3 -m unittest discover -s services/api/tests
 ```
 
 Result: **37 tests, 0 failures** (from clean environment).
 
 Test files:
-- `tests/test_physics.py` — Person B scientific acceptance gate
-- `tests/test_pipeline.py` — pipeline + API integration tests
+- `services/api/tests/test_physics.py` — Person B scientific acceptance gate
+- `services/api/tests/test_pipeline.py` — pipeline + API integration tests
 
 ## 4. Upload smoke-test result (against live server)
 

@@ -32,24 +32,25 @@ No address search, no live APIs, no citywide map, no AI perception as a safety d
 ## Stack
 
 - Backend: Python FastAPI + uvicorn (stdlib + pydantic, pillow, pypdf).
-- Physics: `backend/physics.py` — deterministic lumped-mass shear model, Newmark average-acceleration (γ=0.5, β=0.25), SI units.
+- Physics: `services/api/physics.py` — deterministic lumped-mass shear model, Newmark average-acceleration (γ=0.5, β=0.25), SI units.
 - Storage: per-run artifact dirs under `runs/<run_id>/` (run.json, blueprint.json, assumptions.json, comparison.json, model/response.json, report.json).
 - Frontend: homepage in `apps/web/` (Vite + three.js; see `apps/web/README.md`).
-- Tests: `tests/test_physics.py`, `tests/test_pipeline.py` (stdlib unittest).
+- API: `services/api/` (FastAPI). Sample data: `data/samples/`.
+- Tests: `services/api/tests/test_physics.py`, `services/api/tests/test_pipeline.py` (stdlib unittest).
 - Optional floor-plan inference: CubiCasa5K reference (github.com/CubiCasa/CubiCasa5k) — NOT bundled, NOT required; deterministic baseline + human review is the fallback.
 
 ## Run the app
 
 ```
+# from the repo root
 # install deps (one-time)
-pip3 install fastapi uvicorn python-multipart pillow pypdf
+pip3 install -r requirements.txt
 
-# start backend
-cd backend
-python3 -m uvicorn main:app --host 127.0.0.1 --port 8000
+# start the API
+python3 -m uvicorn services.api.main:app --host 127.0.0.1 --port 8000
 
 # homepage
-cd ../apps/web && npm install && npm run dev
+cd apps/web && npm install && npm run dev
 ```
 
 No API key needed. The demo property and sample plan ship locally.
@@ -57,8 +58,8 @@ No API key needed. The demo property and sample plan ship locally.
 ## Run tests
 
 ```
-cd /Users/shaunakkanagal/ritham-aftershock
-python3 -m unittest discover -s tests
+# from the repo root
+python3 -m unittest discover -s services/api/tests
 ```
 
 37 tests: physics matrix construction, zero-motion/zero-initial-state, g↔m/s² conversion (null/NaN/∞ safe), hand-checked simple input, repeatability, invalid-input errors, drift correctness, hypothetical-multiplier isolation, time-step metadata, chart-value equality, missing-assumption handling, pipeline ingest/render/normalize/parse/register/compare/model/report, conservative not-comparable classification, model-blocked-without-scale, report prohibited-language guard, demo property verification, API health/building/upload endpoints.

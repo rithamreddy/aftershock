@@ -1,7 +1,7 @@
 """AFTERSHOCK demo loader — prepares a one-click demo run without network.
 
 Creates a synthetic illustrative floor-plan image, loads the verified San
-Francisco property record (data/building.json), and stages a prepared demo run.
+Francisco property record (data/samples/building.json), and stages a prepared demo run.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from .storage import RunStorage, default_storage
 from .models import PropertyRecord, PropertyFact, RunJSON
 from .pipeline import stage_ingest
 
-DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
+DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "data", "samples")
 BUILDING_JSON = os.path.join(DATA_DIR, "building.json")
 DEMO_PNG = os.path.join(DATA_DIR, "demo_plan.png")
 
