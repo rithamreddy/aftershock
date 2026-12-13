@@ -62,7 +62,7 @@ No API key needed. The demo property and sample plan ship locally.
 python3 -m unittest discover -s services/api/tests
 ```
 
-37 tests: physics matrix construction, zero-motion/zero-initial-state, g↔m/s² conversion (null/NaN/∞ safe), hand-checked simple input, repeatability, invalid-input errors, drift correctness, hypothetical-multiplier isolation, time-step metadata, chart-value equality, missing-assumption handling, pipeline ingest/render/normalize/parse/register/compare/model/report, conservative not-comparable classification, model-blocked-without-scale, report prohibited-language guard, demo property verification, API health/building/upload endpoints.
+41 tests: physics matrix construction, zero-motion/zero-initial-state, g↔m/s² conversion (null/NaN/∞ safe), hand-checked simple input, repeatability, invalid-input errors, drift correctness, hypothetical-multiplier isolation, time-step metadata, chart-value equality, missing-assumption handling, pipeline ingest/render/normalize/parse/register/compare/model/report, conservative not-comparable classification, model-blocked-without-scale, report prohibited-language guard, demo property verification, API health/building/upload endpoints, address search (local index match, no-match, empty query, no prohibited language).
 
 ## Data contracts (versioned JSON)
 
@@ -104,7 +104,7 @@ CC BY-NC-SA 4.0 attribution retained; license notice shown with any CubiCasa exa
 - Comparison yields conservative classifications; missing scale/registration → not comparable.
 - Physics endpoint deterministic; charts use returned values; every number has units.
 - Assumptions visible; report values match API values.
-- Tests pass from a clean environment (37/37).
+- Tests pass from a clean environment (41/41).
 - No prohibited safety-verdict language in user-facing text.
 - README documents setup, data, CubiCasa license, limitations, model equations, fallback mode.
 

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "source_title": "Local prepared building index (offline)",
+  "source_url": "https://data.sf.gov/resource/wv5m-vpq2.json",
+  "source_checked_at": "2026-12-12",
+  "note": "Local offline index of verified San Francisco soft-story properties. Not a substitute for live DataSF queries.",
+  "buildings": [
+    {
+      "id": "sf-0481-001",
+      "address": "1407 FRANCISCO ST, SAN FRANCISCO CA",
+      "parcel_number": "0481001",
+      "block": "0481",
+      "lot": "001",
+      "year_built": "1925",
+      "stories": "3.0",
+      "units": "1.0",
+      "neighborhood": "Russian Hill",
+      "source": "local_index",
+      "source_title": "San Francisco Assessor Roll / Soft-Story Properties",
+      "source_url": "https://data.sf.gov/resource/wv5m-vpq2.json",
+      "match_type": "local",
+      "floor_plans": [],
+      "soft_story_program_status": "Work Complete, CFC Issued",
+      "soft_story_tier": "3",
+      "data_as_of": "2026-10-07"
+    }
+  ]
+}
