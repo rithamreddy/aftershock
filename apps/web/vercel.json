@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://aftershock-cdbj.onrender.com/api/:path*" }
+  ]
+}
